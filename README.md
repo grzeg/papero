@@ -12,7 +12,7 @@
 
 An online store and, at the same time, a business showcase for an entrepreneur who wants to sell workshop furniture. It is a full e-commerce platform built on a headless CMS, with both a sales and a promotion layer.
 
-The project is also a portfolio piece: it shows my approach to building e-commerce solutions end to end. It is being developed as part of the [10xDevs](https://10xdevs.pl) course.
+The project is also a portfolio piece: it shows my approach to building e-commerce solutions end to end.
 
 ### Goals
 
@@ -51,7 +51,7 @@ Grzegorz Martowski, [GitHub](https://github.com/grzeg)
 
 Projekt sklepu internetowego i jednocześnie wizytówki przedsiębiorcy, który chce sprzedawać meble warsztatowe. To pełna platforma e-commerce oparta o headless CMS, z częścią sprzedażową i promocyjną.
 
-Projekt pełni też rolę portfolio: pokazuje moje podejście do budowania rozwiązań e-commerce od początku do końca. Powstaje w ramach kursu [10xDevs](https://10xdevs.pl).
+Projekt pełni też rolę portfolio: pokazuje moje podejście do budowania rozwiązań e-commerce od początku do końca.
 
 ### Cele
 
