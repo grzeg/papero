@@ -1,7 +1,7 @@
 'use server';
 
 import {mutate} from '@/platform/vendure/api';
-import {SetOrderShippingAddressMutation, SetOrderBillingAddressMutation, SetOrderShippingMethodMutation, AddPaymentToOrderMutation, TransitionOrderToStateMutation, SetCustomerForOrderMutation} from '@/features/checkout/graphql';
+import {SetOrderShippingAddressMutation, SetOrderBillingAddressMutation, SetOrderShippingMethodMutation, AddPaymentToOrderMutation, TransitionOrderToStateMutation, SetCustomerForOrderMutation, CreateStripePaymentIntentMutation} from '@/features/checkout/graphql';
 import {revalidatePath, updateTag} from 'next/cache';
 import {redirect} from '@/platform/i18n/navigation';
 import {getLocale} from 'next-intl/server';
@@ -66,7 +66,9 @@ export async function transitionToArrangingPayment() {
         {useAuthToken: true}
     );
 
-    if (result.data.transitionOrderToState?.__typename === 'OrderStateTransitionError') {
+    // Ponowna próba płatności: zamówienie już czeka na wpłatę.
+    if (result.data.transitionOrderToState?.__typename === 'OrderStateTransitionError'
+        && result.data.transitionOrderToState.fromState !== 'ArrangingPayment') {
         const errorResult = result.data.transitionOrderToState;
         throw new Error(
             `Failed to transition order state: ${errorResult.errorCode} - ${errorResult.message}`
@@ -75,6 +77,18 @@ export async function transitionToArrangingPayment() {
 
     const locale = await getLocale();
     revalidatePath(`/${locale}/checkout`);
+}
+
+/**
+ * Przygotowuje płatność Stripe dla aktywnego zamówienia. Nie dodaje wpłaty:
+ * zamówienie staje się opłacone dopiero po webhooku Stripe.
+ */
+export async function startStripePayment() {
+    await transitionToArrangingPayment();
+
+    const result = await mutate(CreateStripePaymentIntentMutation, {}, {useAuthToken: true});
+
+    return result.data.createStripePaymentIntent;
 }
 
 export async function placeOrder(paymentMethodCode: string) {

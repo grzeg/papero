@@ -19,6 +19,9 @@
     "qty": "Menge: {quantity}",
     "total": "Gesamt",
     "shippingAddress": "Lieferadresse",
-    "continueShopping": "Weiter einkaufen"
+    "continueShopping": "Weiter einkaufen",
+    "paymentPendingTitle": "Wir warten auf die Zahlungsbestätigung",
+    "paymentPendingText": "Bestellung {code} ist noch nicht bezahlt. Diese Seite wird aktualisiert, sobald der Zahlungsanbieter die Zahlung bestätigt.",
+    "backToCheckout": "Zahlung fehlgeschlagen? Zurück zur Kasse"
   }
 }

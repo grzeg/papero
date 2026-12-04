@@ -57,6 +57,8 @@
     "noPaymentMethod": "Keine Zahlungsmethode ausgewählt",
     "placeOrder": "Bestellung aufgeben",
     "completeAllSteps": "Bitte schließen Sie alle vorherigen Schritte ab, bevor Sie Ihre Bestellung aufgeben",
+    "paymentFailed": "Die Zahlung ist fehlgeschlagen. Bitte versuche es erneut.",
+    "paymentUnavailable": "Die Zahlung ist derzeit nicht verfügbar.",
     "orderSummary": "Bestellübersicht",
     "qty": "Menge: {quantity}",
     "subtotal": "Zwischensumme",

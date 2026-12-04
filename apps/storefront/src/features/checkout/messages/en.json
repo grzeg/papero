@@ -57,6 +57,8 @@
     "noPaymentMethod": "No payment method selected",
     "placeOrder": "Place Order",
     "completeAllSteps": "Please complete all previous steps before placing your order",
+    "paymentFailed": "The payment failed. Please try again.",
+    "paymentUnavailable": "Payment is currently unavailable.",
     "orderSummary": "Order Summary",
     "qty": "Qty: {quantity}",
     "subtotal": "Subtotal",

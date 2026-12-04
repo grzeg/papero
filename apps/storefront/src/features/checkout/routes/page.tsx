@@ -53,6 +53,7 @@ export default async function CheckoutPage() {
                 countries={countries}
                 shippingMethods={shippingMethods}
                 paymentMethods={paymentMethods}
+                stripePublishableKey={process.env.STRIPE_PUBLISHABLE_KEY}
             >
                 <CheckoutFlow/>
             </CheckoutProvider>

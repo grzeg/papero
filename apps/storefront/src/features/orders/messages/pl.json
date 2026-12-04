@@ -19,6 +19,9 @@
     "qty": "Ilość: {quantity}",
     "total": "Razem",
     "shippingAddress": "Adres dostawy",
-    "continueShopping": "Kontynuuj zakupy"
+    "continueShopping": "Kontynuuj zakupy",
+    "paymentPendingTitle": "Czekamy na potwierdzenie wpłaty",
+    "paymentPendingText": "Zamówienie {code} nie jest jeszcze opłacone. Ta strona odświeży się po potwierdzeniu od operatora płatności.",
+    "backToCheckout": "Płatność się nie udała? Wróć do zamówienia"
   }
 }

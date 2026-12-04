@@ -57,6 +57,8 @@
     "noPaymentMethod": "Nie wybrano sposobu płatności",
     "placeOrder": "Zamawiam i płacę",
     "completeAllSteps": "Uzupełnij wszystkie poprzednie kroki, zanim złożysz zamówienie",
+    "paymentFailed": "Płatność się nie udała. Spróbuj ponownie.",
+    "paymentUnavailable": "Płatność jest teraz niedostępna.",
     "orderSummary": "Podsumowanie",
     "qty": "Ilość: {quantity}",
     "subtotal": "Wartość produktów",
