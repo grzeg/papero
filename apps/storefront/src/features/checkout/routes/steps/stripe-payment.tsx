@@ -1,6 +1,6 @@
 'use client';
 
-import {FormEvent, useState} from 'react';
+import {FormEvent, useEffect, useState} from 'react';
 import {Elements, PaymentElement, useElements, useStripe} from '@stripe/react-stripe-js';
 import {loadStripe, type Stripe, type StripeElementLocale} from '@stripe/stripe-js';
 import {Loader2} from 'lucide-react';
@@ -8,34 +8,53 @@ import {useLocale, useTranslations} from 'next-intl';
 import {Button} from '@/components/ui/button';
 import {getPathname} from '@/platform/i18n/navigation';
 import {useCheckout} from '../checkout-provider';
-import {startStripePayment} from '../actions';
+import {createStripePaymentIntent, lockOrderForStripePayment} from '../actions';
 
 let stripePromise: Promise<Stripe | null> | undefined;
 
 export default function StripePayment({publishableKey}: {publishableKey: string}) {
+    const t = useTranslations('Checkout');
     const locale = useLocale();
     const {order} = useCheckout();
+    const amount = order.totalWithTax;
+    const [intent, setIntent] = useState<{amount: number; clientSecret: string | null}>();
     stripePromise ??= loadStripe(publishableKey);
+
+    useEffect(() => {
+        let active = true;
+        createStripePaymentIntent()
+            .catch((cause) => {
+                console.error('Error creating Stripe PaymentIntent:', cause);
+                return null;
+            })
+            .then((clientSecret) => {
+                if (active) setIntent({amount, clientSecret});
+            });
+        return () => {
+            active = false;
+        };
+    }, [amount]);
+
+    if (intent?.amount !== amount) {
+        return <Loader2 className="mx-auto h-6 w-6 animate-spin" aria-label={t('paymentLoading')}/>;
+    }
+
+    if (!intent.clientSecret) {
+        return <p role="alert" className="text-sm text-destructive">{t('paymentUnavailable')}</p>;
+    }
 
     return (
         <Elements
+            key={intent.clientSecret}
             stripe={stripePromise}
-            options={{
-                // PaymentIntent powstaje dopiero po kliknięciu "zapłać".
-                mode: 'payment',
-                amount: order.totalWithTax,
-                currency: order.currencyCode.toLowerCase(),
-                // Ta sama lista co w konfiguracji StripePlugin na serwerze.
-                allowedPaymentMethodTypes: ['blik', 'p24'],
-                locale: locale as StripeElementLocale,
-            }}
+            options={{clientSecret: intent.clientSecret, locale: locale as StripeElementLocale}}
         >
-            <StripeForm/>
+            <StripeForm clientSecret={intent.clientSecret}/>
         </Elements>
     );
 }
 
-function StripeForm() {
+function StripeForm({clientSecret}: {clientSecret: string}) {
     const t = useTranslations('Checkout');
     const locale = useLocale();
     const stripe = useStripe();
@@ -57,12 +76,14 @@ function StripeForm() {
                 return;
             }
 
-            const clientSecret = await startStripePayment();
+            if (!await lockOrderForStripePayment(clientSecret)) {
+                setError(t('paymentAmountChanged'));
+                return;
+            }
             const returnPath = getPathname({href: `/order-confirmation/${order.code}`, locale});
             // Przy powodzeniu przeglądarka przechodzi na return_url.
             const result = await stripe.confirmPayment({
                 elements,
-                clientSecret,
                 confirmParams: {return_url: new URL(returnPath, window.location.origin).href},
             });
             setError(result.error.message ?? t('paymentFailed'));

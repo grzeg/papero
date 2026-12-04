@@ -59,6 +59,8 @@
     "completeAllSteps": "Please complete all previous steps before placing your order",
     "paymentFailed": "The payment failed. Please try again.",
     "paymentUnavailable": "Payment is currently unavailable.",
+    "paymentLoading": "Loading payment",
+    "paymentAmountChanged": "The order total has changed. Reload the page.",
     "orderSummary": "Order Summary",
     "qty": "Qty: {quantity}",
     "subtotal": "Subtotal",

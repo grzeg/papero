@@ -77,8 +77,10 @@ export const config: VendureConfig = {
         // Klucz API i sekret webhooka wtyczka trzyma w metodzie płatności w bazie.
         // Wpisuje je tam z .env: npm run stripe:setup -w server
         StripePlugin.init({
-            // Tylko BLIK i Przelewy24 (W12). Formularz w sklepie używa tej samej listy.
+            // Tylko BLIK i Przelewy24 (W12). Stripe nie przyjmuje tej listy razem
+            // z automatic_payment_methods, które wtyczka ustawia domyślnie.
             paymentIntentCreateParams: () => ({
+                automatic_payment_methods: undefined,
                 allowed_payment_method_types: ['blik', 'p24'],
             }),
         }),

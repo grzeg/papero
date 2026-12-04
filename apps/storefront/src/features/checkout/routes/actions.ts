@@ -80,15 +80,24 @@ export async function transitionToArrangingPayment() {
 }
 
 /**
- * Przygotowuje płatność Stripe dla aktywnego zamówienia. Nie dodaje wpłaty:
- * zamówienie staje się opłacone dopiero po webhooku Stripe.
+ * Tworzy PaymentIntent dla aktywnego zamówienia albo zwraca istniejący dla tej
+ * samej kwoty. Formularz potrzebuje go od razu, bo BLIK nie działa w Payment
+ * Element bez gotowego PaymentIntent. Zamówienia jeszcze nie blokuje.
  */
-export async function startStripePayment() {
-    await transitionToArrangingPayment();
-
+export async function createStripePaymentIntent() {
     const result = await mutate(CreateStripePaymentIntentMutation, {}, {useAuthToken: true});
 
     return result.data.createStripePaymentIntent;
+}
+
+/**
+ * Blokuje zamówienie przed płatnością. Zwraca false, gdy kwota zmieniła się od
+ * wyświetlenia formularza. Wpłaty nie dodaje: robi to dopiero webhook Stripe.
+ */
+export async function lockOrderForStripePayment(clientSecret: string) {
+    await transitionToArrangingPayment();
+
+    return await createStripePaymentIntent() === clientSecret;
 }
 
 export async function placeOrder(paymentMethodCode: string) {
