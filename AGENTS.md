@@ -2,6 +2,9 @@
 
 This project was generated with `@vendure/create`.
 
+## Conventions
+Everything in the repository is in English: code, identifiers, comments, logs, tests, docs and file names. Only chat with the user is in the user's language. Text the product shows to its users stays in the product's language.
+
 ## Workspace Layout
 
 - Vendure backend: `apps/server`
