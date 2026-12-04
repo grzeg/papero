@@ -28,6 +28,10 @@ const eslintConfig = [
       "out/**",
       "build/**",
       "next-env.d.ts",
+      // Generowane przez Payload
+      "src/migrations/**",
+      "src/payload-types.ts",
+      "src/app/(payload)/**",
     ],
   },
   ...featureNames.map((feature) => ({

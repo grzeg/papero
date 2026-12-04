@@ -26,9 +26,13 @@ function resolveImport(source, specifier) {
     return null;
 }
 
+// Pliki w (payload) kopiuje i generuje Payload. Nie są shimami tras sklepu.
+const payloadRoot = path.join(appRoot, '(payload)');
+
 test('Next.js app files remain re-export shims', async () => {
     const violations = [];
     for (const file of await findSourceFiles(appRoot)) {
+        if (file.startsWith(payloadRoot + path.sep)) continue;
         const content = await readFile(file, 'utf8');
         const scriptKind = file.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
         const source = ts.createSourceFile(file, content, ts.ScriptTarget.Latest, true, scriptKind);

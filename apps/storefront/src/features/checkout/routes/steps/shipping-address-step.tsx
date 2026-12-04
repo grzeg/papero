@@ -36,6 +36,8 @@ export default function ShippingAddressStep({ onComplete }: ShippingAddressStepP
   const [loading, setLoading] = useState(false);
   const [useSameForBilling, setUseSameForBilling] = useState(true);
 
+  const defaultCountryCode = countries.find(c => c.code === 'PL')?.code || countries[0]?.code || 'PL';
+
   const getDefaultFormValues = (): Partial<AddressFormData> => {
     const customerFullName = order.customer
       ? `${order.customer.firstName} ${order.customer.lastName}`.trim()
@@ -49,14 +51,14 @@ export default function ShippingAddressStep({ onComplete }: ShippingAddressStepP
         city: order.shippingAddress.city || '',
         province: order.shippingAddress.province || '',
         postalCode: order.shippingAddress.postalCode || '',
-        countryCode: countries.find(c => c.name === order.shippingAddress?.country)?.code || countries[0]?.code || 'PL',
+        countryCode: countries.find(c => c.name === order.shippingAddress?.country)?.code || defaultCountryCode,
         phoneNumber: order.shippingAddress.phoneNumber || order.customer?.phoneNumber || '',
         company: order.shippingAddress.company || '',
       };
     }
     return {
       fullName: customerFullName,
-      countryCode: countries[0]?.code || 'PL',
+      countryCode: defaultCountryCode,
       phoneNumber: order.customer?.phoneNumber || '',
     };
   };

@@ -2,6 +2,7 @@
   "name": "storefront",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev --port 3001",
     "build": "next build",
@@ -14,11 +15,19 @@
     "upgrade:verify": "node scripts/storefront-upgrade.mjs verify",
     "upgrade:finalize": "node scripts/storefront-upgrade.mjs finalize",
     "upgrade:validate": "node scripts/validate-upgrades.mjs",
-    "upgrade:release": "node scripts/storefront-release.mjs"
+    "upgrade:release": "node scripts/storefront-release.mjs",
+    "payload": "payload",
+    "generate:types": "payload generate:types",
+    "generate:importmap": "payload generate:importmap"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
     "@hookform/resolvers": "^5.4.0",
+    "@payloadcms/db-postgres": "3.94.2",
+    "@payloadcms/next": "3.94.2",
+    "@payloadcms/richtext-lexical": "3.94.2",
+    "@payloadcms/translations": "3.94.2",
+    "@payloadcms/ui": "3.94.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
@@ -31,6 +40,7 @@
     "next": "^16.3.0",
     "next-intl": "^4.13.4",
     "next-themes": "^0.4.6",
+    "payload": "3.94.2",
     "react": "^19.2.8",
     "react-day-picker": "^10.0.1",
     "react-dom": "^19.2.8",
