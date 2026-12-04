@@ -7,6 +7,7 @@ import { Card } from '@/components/ui/card';
 import { CreditCard } from 'lucide-react';
 import { useCheckout } from '../checkout-provider';
 import {useTranslations} from 'next-intl';
+import StripePayment from './stripe-payment';
 
 interface PaymentStepProps {
   onComplete: () => void;
@@ -14,7 +15,7 @@ interface PaymentStepProps {
 
 export default function PaymentStep({ onComplete }: PaymentStepProps) {
   const t = useTranslations('Checkout');
-  const { paymentMethods, selectedPaymentMethodCode, setSelectedPaymentMethodCode } = useCheckout();
+  const { paymentMethods, selectedPaymentMethodCode, setSelectedPaymentMethodCode, stripePublishableKey } = useCheckout();
 
   const handleContinue = () => {
     if (!selectedPaymentMethodCode) return;
@@ -52,13 +53,20 @@ export default function PaymentStep({ onComplete }: PaymentStepProps) {
         ))}
       </RadioGroup>
 
-      <Button
-        onClick={handleContinue}
-        disabled={!selectedPaymentMethodCode}
-        className="w-full"
-      >
-        {t('continueToReview')}
-      </Button>
+      {/* Stripe płaci się od razu w tym kroku. Kod metody nadaje skrypt stripe:setup. */}
+      {selectedPaymentMethodCode !== 'stripe' ? (
+        <Button
+          onClick={handleContinue}
+          disabled={!selectedPaymentMethodCode}
+          className="w-full"
+        >
+          {t('continueToReview')}
+        </Button>
+      ) : stripePublishableKey ? (
+        <StripePayment publishableKey={stripePublishableKey} />
+      ) : (
+        <p role="alert" className="text-sm text-destructive">{t('paymentUnavailable')}</p>
+      )}
     </div>
   );
 }

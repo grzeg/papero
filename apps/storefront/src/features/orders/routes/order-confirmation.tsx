@@ -10,6 +10,15 @@ import {getRouteLocale} from '@/platform/i18n/server';
 import {getTranslations} from 'next-intl/server';
 import {query} from '@/platform/vendure/api';
 import {graphql} from '@/platform/vendure/graphql';
+import {PaymentPending} from './payment-pending';
+
+const GetPendingOrderQuery = graphql(`
+    query GetPendingOrder {
+        activeOrder {
+            code
+        }
+    }
+`);
 
 const GetOrderByCodeQuery = graphql(`
     query GetOrderByCode($code: String!) {
@@ -58,6 +67,13 @@ export async function OrderConfirmation({paramsPromise}: OrderConfirmationProps)
     const {code} = await paramsPromise;
     const locale = await getRouteLocale();
     const t = await getTranslations({locale, namespace: 'OrderConfirmation'});
+
+    // Zamówienie wciąż aktywne, czyli bez wpłaty. Gość i tak nie odczyta go
+    // przez orderByCode, dopóki nie zostanie złożone.
+    const {data: pending} = await query(GetPendingOrderQuery, {}, {useAuthToken: true});
+    if (pending.activeOrder?.code === code) {
+        return <PaymentPending code={code}/>;
+    }
 
     const {data} = await query(GetOrderByCodeQuery, {code}, {useAuthToken: true});
     const order = data.orderByCode;

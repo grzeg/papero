@@ -1,7 +1,7 @@
 'use server';
 
 import {mutate} from '@/platform/vendure/api';
-import {SetOrderShippingAddressMutation, SetOrderBillingAddressMutation, SetOrderShippingMethodMutation, AddPaymentToOrderMutation, TransitionOrderToStateMutation, SetCustomerForOrderMutation} from '@/features/checkout/graphql';
+import {SetOrderShippingAddressMutation, SetOrderBillingAddressMutation, SetOrderShippingMethodMutation, AddPaymentToOrderMutation, TransitionOrderToStateMutation, SetCustomerForOrderMutation, CreateStripePaymentIntentMutation} from '@/features/checkout/graphql';
 import {revalidatePath, updateTag} from 'next/cache';
 import {redirect} from '@/platform/i18n/navigation';
 import {getLocale} from 'next-intl/server';
@@ -66,7 +66,9 @@ export async function transitionToArrangingPayment() {
         {useAuthToken: true}
     );
 
-    if (result.data.transitionOrderToState?.__typename === 'OrderStateTransitionError') {
+    // Ponowna próba płatności: zamówienie już czeka na wpłatę.
+    if (result.data.transitionOrderToState?.__typename === 'OrderStateTransitionError'
+        && result.data.transitionOrderToState.fromState !== 'ArrangingPayment') {
         const errorResult = result.data.transitionOrderToState;
         throw new Error(
             `Failed to transition order state: ${errorResult.errorCode} - ${errorResult.message}`
@@ -75,6 +77,27 @@ export async function transitionToArrangingPayment() {
 
     const locale = await getLocale();
     revalidatePath(`/${locale}/checkout`);
+}
+
+/**
+ * Tworzy PaymentIntent dla aktywnego zamówienia albo zwraca istniejący dla tej
+ * samej kwoty. Formularz potrzebuje go od razu, bo BLIK nie działa w Payment
+ * Element bez gotowego PaymentIntent. Zamówienia jeszcze nie blokuje.
+ */
+export async function createStripePaymentIntent() {
+    const result = await mutate(CreateStripePaymentIntentMutation, {}, {useAuthToken: true});
+
+    return result.data.createStripePaymentIntent;
+}
+
+/**
+ * Blokuje zamówienie przed płatnością. Zwraca false, gdy kwota zmieniła się od
+ * wyświetlenia formularza. Wpłaty nie dodaje: robi to dopiero webhook Stripe.
+ */
+export async function lockOrderForStripePayment(clientSecret: string) {
+    await transitionToArrangingPayment();
+
+    return await createStripePaymentIntent() === clientSecret;
 }
 
 export async function placeOrder(paymentMethodCode: string) {

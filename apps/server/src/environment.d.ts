@@ -18,6 +18,8 @@ declare global {
             DB_USERNAME: string;
             DB_PASSWORD: string;
             DB_SCHEMA: string;
+            STRIPE_SECRET_KEY?: string;
+            STRIPE_WEBHOOK_SECRET?: string;
         }
     }
 }

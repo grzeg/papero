@@ -6,6 +6,7 @@ import {
     VendureConfig,
 } from '@vendure/core';
 import { defaultEmailHandlers, EmailPlugin, FileBasedTemplateLoader } from '@vendure/email-plugin';
+import { StripePlugin } from '@vendure-community/stripe-plugin';
 import { AssetServerPlugin } from '@vendure/asset-server-plugin';
 import { DashboardPlugin } from '@vendure/dashboard/plugin';
 import { GraphiqlPlugin } from '@vendure/graphiql-plugin';
@@ -72,6 +73,16 @@ export const config: VendureConfig = {
             // be guessed correctly, but for production it will usually need
             // to be set manually to match your production url.
             assetUrlPrefix: IS_DEV ? undefined : 'https://www.my-shop.com/assets/',
+        }),
+        // Klucz API i sekret webhooka wtyczka trzyma w metodzie płatności w bazie.
+        // Wpisuje je tam z .env: npm run stripe:setup -w server
+        StripePlugin.init({
+            // Tylko BLIK i Przelewy24 (W12). Stripe nie przyjmuje tej listy razem
+            // z automatic_payment_methods, które wtyczka ustawia domyślnie.
+            paymentIntentCreateParams: () => ({
+                automatic_payment_methods: undefined,
+                allowed_payment_method_types: ['blik', 'p24'],
+            }),
         }),
         DefaultSchedulerPlugin.init(),
         DefaultJobQueuePlugin.init({ useDatabaseForBuffer: true }),

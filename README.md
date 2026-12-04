@@ -131,6 +131,32 @@ Adresy:
 
 Pusta baza Vendure nie ma produktów. Dane przykładowe dodaje `npx @vendure/create` przy tworzeniu projektu, a własne dane wprowadzimy w etapie 2.
 
+#### Płatność Stripe (tryb testowy)
+
+Potrzebne: konto Stripe z włączonymi BLIK i Przelewy24, [Stripe CLI](https://docs.stripe.com/stripe-cli), kanał Vendure z walutą PLN, produkt i sposób dostawy.
+
+1. Zaloguj Stripe CLI (`stripe login`) i odczytaj sekret webhooka:
+
+   ```bash
+   stripe listen --print-secret
+   ```
+
+2. Wpisz `STRIPE_SECRET_KEY` i `STRIPE_WEBHOOK_SECRET` w `apps/server/.env`, a `STRIPE_PUBLISHABLE_KEY` w `apps/storefront/.env.local`. Tylko klucze testowe.
+
+3. Zapisz metodę płatności w bazie (powtórz po każdej zmianie kluczy):
+
+   ```bash
+   npm run stripe:setup -w server
+   ```
+
+4. Uruchom `npm run dev`, a w drugim oknie przekazywanie webhooków:
+
+   ```bash
+   stripe listen --events payment_intent.succeeded,payment_intent.payment_failed --forward-to localhost:3000/payments/stripe
+   ```
+
+Zamówienie staje się opłacone tylko po webhooku. Ponowne wysłanie zdarzenia (`stripe events resend <id>`) nie dodaje drugiej wpłaty.
+
 Sprawdzenia, takie same jak w CI:
 
 ```bash
