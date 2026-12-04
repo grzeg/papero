@@ -5,7 +5,9 @@ This project was generated with `@vendure/create`.
 ## Workspace Layout
 
 - Vendure backend: `apps/server`
-- Next.js storefront: `apps/storefront`
+- Next.js storefront: `apps/storefront` (shop routes in `src/app/(shop)`, Payload CMS admin in `src/app/(payload)`, config in `src/payload.config.ts`)
+- Local Postgres: `npm run db:up` (root `docker-compose.yml`, databases `vendure` and `payload`)
+- No customer accounts: the shop is guest checkout only. Do not reintroduce account or sign-in routes.
 - Start both apps: `npm run dev`
 - Start only the server: `npm run dev:server`
 - Start only the storefront: `npm run dev:storefront`
@@ -31,4 +33,5 @@ This project was generated with `@vendure/create`.
 ## Quality Checks
 
 - Run `npm run build` after changing backend code.
+- Run `npm run lint`, `npm run check-types` and `npm test` from the repo root before opening a PR.
 - Run targeted tests for the package or feature you changed.

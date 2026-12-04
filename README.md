@@ -37,6 +37,18 @@ The project is also a portfolio piece: it shows my approach to building e-commer
 - Hosting and deployments
 - Client requirements and expectations (conversation with the owner)
 
+### Local development
+
+Requirements: Node.js 24, npm 11, Docker. Details in the Polish section below.
+
+```bash
+cp apps/server/.env.example apps/server/.env
+cp apps/storefront/.env.example apps/storefront/.env.local
+npm ci
+npm run db:up
+npm run dev
+```
+
 ### Author
 
 Grzegorz Martowski, [GitHub](https://github.com/grzeg)
@@ -75,6 +87,64 @@ Projekt pełni też rolę portfolio: pokazuje moje podejście do budowania rozwi
 - Stack frontendowy
 - Hosting i wdrożenia
 - Wymagania i oczekiwania klienta (rozmowa z właścicielem)
+
+### Uruchomienie lokalne
+
+Wymagania: Node.js 24, npm 11, Docker.
+
+1. Skopiuj pliki z ustawieniami i wpisz własne hasła i sekrety:
+
+   ```bash
+   cp apps/server/.env.example apps/server/.env
+   cp apps/storefront/.env.example apps/storefront/.env.local
+   ```
+
+   Hasło w `PAYLOAD_DATABASE_URL` jest takie samo jak `DB_PASSWORD`.
+
+2. Zainstaluj zależności i uruchom Postgres w Dockerze:
+
+   ```bash
+   npm ci
+   npm run db:up
+   ```
+
+3. Przy pierwszym uruchomieniu przygotuj bazę Payload:
+
+   ```bash
+   npm run payload -w storefront -- migrate
+   ```
+
+4. Uruchom serwer Vendure i sklep:
+
+   ```bash
+   npm run dev
+   ```
+
+Adresy:
+
+| Co | Adres |
+|---|---|
+| Sklep | http://localhost:3001 |
+| Panel treści (Payload) | http://localhost:3001/admin |
+| Panel sklepu (Vendure) | http://localhost:3000/dashboard |
+| Shop API | http://localhost:3000/shop-api |
+
+Pusta baza Vendure nie ma produktów. Dane przykładowe dodaje `npx @vendure/create` przy tworzeniu projektu, a własne dane wprowadzimy w etapie 2.
+
+Sprawdzenia, takie same jak w CI:
+
+```bash
+npm run lint
+npm run check-types
+npm test
+```
+
+### Układ repozytorium
+
+- `apps/server`: Vendure, czyli API sklepu, worker i panel sklepu.
+- `apps/storefront`: Next.js ze sklepem (`src/app/(shop)`) i panelem Payload (`src/app/(payload)`, konfiguracja w `src/payload.config.ts`).
+- `docker-compose.yml`: Postgres do pracy lokalnej, z bazami `vendure` i `payload`.
+- `docs`: wymagania, wybór technologii i plan prac.
 
 ### Autor
 
