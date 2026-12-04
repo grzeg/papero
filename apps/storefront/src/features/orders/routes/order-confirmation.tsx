@@ -1,6 +1,6 @@
 import {Button} from '@/components/ui/button';
 import {Card, CardContent, CardHeader, CardTitle} from '@/components/ui/card';
-import {Check, ShoppingBag, ClipboardList} from 'lucide-react';
+import {Check, ShoppingBag} from 'lucide-react';
 import { Link } from '@/platform/i18n/navigation';
 import Image from 'next/image';
 import {Separator} from '@/components/ui/separator';
@@ -155,10 +155,6 @@ export async function OrderConfirmation({paramsPromise}: OrderConfirmationProps)
                     <Button nativeButton={false} render={<Link href="/" />} className="flex-1" size="lg">
                         <ShoppingBag className="mr-2 h-4 w-4" />
                         {t('continueShopping')}
-                    </Button>
-                    <Button nativeButton={false} render={<Link href="/account/orders" />} variant="outline" className="flex-1" size="lg">
-                        <ClipboardList className="mr-2 h-4 w-4" />
-                        {t('viewOrders')}
                     </Button>
                 </div>
             </div>

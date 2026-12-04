@@ -19,7 +19,6 @@
     "qty": "Qty: {quantity}",
     "total": "Total",
     "shippingAddress": "Shipping Address",
-    "continueShopping": "Continue Shopping",
-    "viewOrders": "View Orders"
+    "continueShopping": "Continue Shopping"
   }
 }

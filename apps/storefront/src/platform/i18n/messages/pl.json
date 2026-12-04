@@ -1,0 +1,13 @@
+{
+  "Common": {
+    "loading": "Ładowanie...",
+    "sku": "Kod",
+    "siteDescription": "Meble warsztatowe w sklepie {siteName}. Solidne wykonanie, jasne wymiary i nośność."
+  },
+  "Errors": {
+    "unexpectedError": "Wystąpił nieoczekiwany błąd. Spróbuj ponownie.",
+    "emailRequired": "Podaj adres e-mail",
+    "invalidEmail": "Podaj prawidłowy adres e-mail",
+    "failedAddToCart": "Nie udało się dodać produktu do koszyka"
+  }
+}

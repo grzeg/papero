@@ -1,0 +1,21 @@
+{
+  "NotFound": {
+    "title": "Nie znaleziono strony",
+    "message": "Strona nie istnieje, została przeniesiona albo jest chwilowo niedostępna.",
+    "goHome": "Strona główna",
+    "browseProducts": "Zobacz produkty",
+    "popularCollections": "Popularne kategorie"
+  },
+  "Footer": {
+    "description": "Sklep z meblami warsztatowymi.",
+    "categories": "Kategorie",
+    "customer": "Dla klienta",
+    "shopAll": "Wszystkie produkty",
+    "vendure": "Vendure",
+    "github": "GitHub",
+    "documentation": "Dokumentacja",
+    "sourceCode": "Kod źródłowy",
+    "copyright": "Wszelkie prawa zastrzeżone.",
+    "poweredBy": "Działa na"
+  }
+}

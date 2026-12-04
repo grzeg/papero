@@ -72,22 +72,6 @@ export async function Footer() {
                                     {t('shopAll')}
                                 </NavigationLink>
                             </li>
-                            <li>
-                                <NavigationLink
-                                    href="/account/orders"
-                                    className="hover:text-foreground transition-colors"
-                                >
-                                    {t('orders')}
-                                </NavigationLink>
-                            </li>
-                            <li>
-                                <NavigationLink
-                                    href="/account/profile"
-                                    className="hover:text-foreground transition-colors"
-                                >
-                                    {t('account')}
-                                </NavigationLink>
-                            </li>
                         </ul>
                     </div>
 

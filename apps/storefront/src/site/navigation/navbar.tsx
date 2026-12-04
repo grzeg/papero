@@ -2,14 +2,12 @@ import Image from "next/image";
 import {NavigationLink} from '@/site/navigation/navigation-link';
 import {NavbarCollections} from '@/site/navigation/navbar/navbar-collections';
 import {NavbarCart} from '@/site/navigation/navbar/navbar-cart';
-import {NavbarUser} from '@/site/navigation/navbar/navbar-user';
 import {ThemeSwitcher} from '@/site/navigation/navbar/theme-switcher';
 import {LanguagePicker} from '@/site/navigation/navbar/language-picker';
 import {CurrencyPickerWrapper} from '@/site/navigation/navbar/currency-picker-wrapper';
 import {MobileNavWrapper} from '@/site/navigation/navbar/mobile-nav-wrapper';
 import {Suspense} from "react";
 import {SearchInput} from '@/site/navigation/search-input';
-import {NavbarUserSkeleton} from '@/site/navigation/skeletons/navbar-user-skeleton';
 import {SearchInputSkeleton} from '@/site/navigation/skeletons/search-input-skeleton';
 
 export function Navbar() {
@@ -47,9 +45,6 @@ export function Navbar() {
                         </Suspense>
                         <Suspense>
                             <NavbarCart/>
-                        </Suspense>
-                        <Suspense fallback={<NavbarUserSkeleton />}>
-                            <NavbarUser/>
                         </Suspense>
                     </div>
                 </div>

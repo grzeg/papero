@@ -1,5 +1,3 @@
-import {accountMessageLoaders} from '@/features/account/messages';
-import {authenticationMessageLoaders} from '@/features/authentication/messages';
 import {cartMessageLoaders} from '@/features/cart/messages';
 import {checkoutMessageLoaders} from '@/features/checkout/messages';
 import {collectionsMessageLoaders} from '@/features/collections/messages';
@@ -17,8 +15,6 @@ import {navigationMessageLoaders} from '@/site/navigation/messages';
 import {siteMessageLoaders} from '@/site/messages';
 
 const registrations: MessageLoaders[] = [
-    accountMessageLoaders,
-    authenticationMessageLoaders,
     cartMessageLoaders,
     checkoutMessageLoaders,
     collectionsMessageLoaders,

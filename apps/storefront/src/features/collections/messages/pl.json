@@ -1,0 +1,7 @@
+{
+  "Collection": {
+    "home": "Strona główna",
+    "collectionNotFound": "Nie znaleziono kategorii",
+    "browseCollectionAt": "Zobacz kategorię {name} w sklepie {siteName}"
+  }
+}

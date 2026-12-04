@@ -16,30 +16,21 @@ type CheckoutStep = 'contact' | 'shipping' | 'delivery' | 'payment' | 'review';
 
 export default function CheckoutFlow() {
   const t = useTranslations('Checkout');
-  const { order, isGuest } = useCheckout();
+  const { order } = useCheckout();
 
-  const getStepOrder = (): CheckoutStep[] => {
-    if (isGuest) {
-      return ['contact', 'shipping', 'delivery', 'payment', 'review'];
-    }
-    return ['shipping', 'delivery', 'payment', 'review'];
-  };
-
-  const stepOrder = getStepOrder();
+  const stepOrder: CheckoutStep[] = ['contact', 'shipping', 'delivery', 'payment', 'review'];
 
   const getInitialState = () => {
     const completed = new Set<CheckoutStep>();
     let current: CheckoutStep = stepOrder[0];
 
-    if (isGuest) {
-      if (order.customer?.emailAddress) {
-        completed.add('contact');
-        current = 'shipping';
-      }
+    if (order.customer?.emailAddress) {
+      completed.add('contact');
+      current = 'shipping';
     }
 
     if (order.shippingAddress?.streetLine1 && order.shippingAddress?.country) {
-      if (!isGuest || completed.has('contact')) {
+      if (completed.has('contact')) {
         completed.add('shipping');
         current = 'delivery';
       }
@@ -143,29 +134,27 @@ export default function CheckoutFlow() {
           }}
           className="space-y-4"
         >
-          {isGuest && (
-            <AccordionItem value="contact" className="border rounded-lg px-6">
-              <AccordionTrigger className="hover:no-underline">
-                <div className="flex items-center gap-3">
-                  <div className={`flex items-center justify-center w-8 h-8 rounded-full text-sm font-semibold ${
-                    completedSteps.has('contact')
-                      ? 'bg-green-500 text-white'
-                      : currentStep === 'contact'
-                      ? 'bg-primary text-primary-foreground'
-                      : 'bg-muted text-muted-foreground'
-                  }`}>
-                    {completedSteps.has('contact') ? '✓' : getStepNumber('contact')}
-                  </div>
-                  <span className="text-lg font-semibold">{t('contactInformation')}</span>
+          <AccordionItem value="contact" className="border rounded-lg px-6">
+            <AccordionTrigger className="hover:no-underline">
+              <div className="flex items-center gap-3">
+                <div className={`flex items-center justify-center w-8 h-8 rounded-full text-sm font-semibold ${
+                  completedSteps.has('contact')
+                    ? 'bg-green-500 text-white'
+                    : currentStep === 'contact'
+                    ? 'bg-primary text-primary-foreground'
+                    : 'bg-muted text-muted-foreground'
+                }`}>
+                  {completedSteps.has('contact') ? '✓' : getStepNumber('contact')}
                 </div>
-              </AccordionTrigger>
-              <AccordionContent className="pt-4">
-                <ContactStep
-                  onComplete={() => handleStepComplete('contact')}
-                />
-              </AccordionContent>
-            </AccordionItem>
-          )}
+                <span className="text-lg font-semibold">{t('contactInformation')}</span>
+              </div>
+            </AccordionTrigger>
+            <AccordionContent className="pt-4">
+              <ContactStep
+                onComplete={() => handleStepComplete('contact')}
+              />
+            </AccordionContent>
+          </AccordionItem>
 
           <AccordionItem
             value="shipping"

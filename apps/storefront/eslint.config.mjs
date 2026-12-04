@@ -1,8 +1,6 @@
 import nextTypescript from "eslint-config-next/typescript";
 
 const featureNames = [
-  "account",
-  "authentication",
   "cart",
   "checkout",
   "collections",

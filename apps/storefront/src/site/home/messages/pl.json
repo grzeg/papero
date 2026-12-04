@@ -1,0 +1,29 @@
+{
+  "Hero": {
+    "title": "Meble warsztatowe,",
+    "titleHighlight": "które wytrzymają",
+    "subtitle": "Stoły, regały i szafki do warsztatu. Z podanym wymiarem i nośnością.",
+    "shopNow": "Zobacz produkty",
+    "viewCollections": "Zobacz kategorie"
+  },
+  "Home": {
+    "pageTitle": "Meble warsztatowe",
+    "description": "Stoły, regały i szafki warsztatowe z podanym wymiarem i nośnością. Kup bez zakładania konta.",
+    "ogDescription": "Stoły, regały i szafki warsztatowe z podanym wymiarem i nośnością.",
+    "whyShopWithUs": "Dlaczego warto u nas kupić",
+    "features": {
+      "highQuality": {
+        "title": "Solidne wykonanie",
+        "description": "Meble robione z myślą o ciężkiej pracy"
+      },
+      "bestPrices": {
+        "title": "Uczciwe ceny",
+        "description": "Cena brutto z dostawą widoczna przed płatnością"
+      },
+      "fastDelivery": {
+        "title": "Dostawa",
+        "description": "Wysyłka kurierem lub odbiór osobisty"
+      }
+    }
+  }
+}

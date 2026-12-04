@@ -19,7 +19,6 @@
     "qty": "Menge: {quantity}",
     "total": "Gesamt",
     "shippingAddress": "Lieferadresse",
-    "continueShopping": "Weiter einkaufen",
-    "viewOrders": "Bestellungen ansehen"
+    "continueShopping": "Weiter einkaufen"
   }
 }

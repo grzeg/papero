@@ -2,7 +2,6 @@
 
 import {mutate} from '@/platform/vendure/api';
 import {SetOrderShippingAddressMutation, SetOrderBillingAddressMutation, SetOrderShippingMethodMutation, AddPaymentToOrderMutation, TransitionOrderToStateMutation, SetCustomerForOrderMutation} from '@/features/checkout/graphql';
-import {CreateCustomerAddressMutation} from '@/features/account/graphql';
 import {revalidatePath, updateTag} from 'next/cache';
 import {redirect} from '@/platform/i18n/navigation';
 import {getLocale} from 'next-intl/server';
@@ -58,22 +57,6 @@ export async function setShippingMethod(shippingMethodId: string) {
 
     const locale = await getLocale();
     revalidatePath(`/${locale}/checkout`);
-}
-
-export async function createCustomerAddress(address: AddressInput) {
-    const result = await mutate(
-        CreateCustomerAddressMutation,
-        {input: address},
-        {useAuthToken: true}
-    );
-
-    if (!result.data.createCustomerAddress) {
-        throw new Error('Failed to create customer address');
-    }
-
-    const locale = await getLocale();
-    revalidatePath(`/${locale}/checkout`);
-    return result.data.createCustomerAddress;
 }
 
 export async function transitionToArrangingPayment() {

@@ -38,15 +38,7 @@ export default function ContactStep({ onComplete }: ContactStepProps) {
 
     switch (error.errorCode) {
       case 'EMAIL_CONFLICT':
-        return (
-          <>
-            {t('emailConflict')}{' '}
-            <Link href="/sign-in?redirectTo=/checkout" className="underline hover:no-underline">
-              {t('emailConflictSignIn')}
-            </Link>{' '}
-            {t('emailConflictSuffix')}
-          </>
-        );
+        return t('emailConflict');
       case 'GUEST_CHECKOUT_DISABLED':
         return t('guestCheckoutDisabled');
       case 'NO_ACTIVE_ORDER':
@@ -86,13 +78,6 @@ export default function ContactStep({ onComplete }: ContactStepProps) {
 
   return (
     <div className="space-y-6">
-      <p className="text-sm text-muted-foreground">
-        {t('alreadyHaveAccount')}{' '}
-        <Link href="/sign-in?redirectTo=/checkout" className="text-primary underline hover:no-underline">
-          {t('signInLink')}
-        </Link>
-      </p>
-
       {error && !error.success && (
         <Alert variant="destructive">
           <AlertCircle className="h-4 w-4" />
