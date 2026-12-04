@@ -1,0 +1,24 @@
+# Baza do pracy lokalnej. Hasła bierze z apps/server/.env:
+#   npm run db:up
+name: 'papero'
+
+services:
+    postgres_db:
+        image: postgres:16-alpine
+        volumes:
+            - postgres_db_data:/var/lib/postgresql/data
+            - ./docker/postgres:/docker-entrypoint-initdb.d:ro
+        ports:
+            - "${DB_PORT:-6543}:5432"
+        environment:
+            POSTGRES_DB: ${DB_NAME:-vendure}
+            POSTGRES_USER: ${DB_USERNAME:-vendure}
+            POSTGRES_PASSWORD: ${DB_PASSWORD:?Ustaw DB_PASSWORD w apps/server/.env}
+            PAYLOAD_DB_NAME: ${PAYLOAD_DB_NAME:-payload}
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+            interval: 5s
+            retries: 10
+
+volumes:
+    postgres_db_data:

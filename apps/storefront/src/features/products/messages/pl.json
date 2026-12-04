@@ -1,0 +1,50 @@
+{
+  "Product": {
+    "inStock": "Dostępny",
+    "outOfStock": "Niedostępny",
+    "addToCart": "Dodaj do koszyka",
+    "addedToCart": "Dodano do koszyka",
+    "adding": "Dodawanie...",
+    "selectOptions": "Wybierz wariant",
+    "addedToCartMessage": "Dodano do koszyka",
+    "addedToCartDescription": "{name} jest w koszyku",
+    "errorTitle": "Błąd",
+    "errorAddToCart": "Nie udało się dodać produktu do koszyka",
+    "sku": "Kod: {sku}",
+    "from": "Od",
+    "noImage": "Brak zdjęcia",
+    "featuredProducts": "Polecane produkty",
+    "relatedProducts": "Podobne produkty",
+    "viewAllProducts": "Zobacz wszystkie produkty",
+    "notFound": "Nie znaleziono produktu",
+    "home": "Strona główna",
+    "noProductsFound": "Nie znaleziono produktów",
+    "shopProductAt": "Kup {name} w sklepie {siteName}",
+    "productCount": "{count, plural, one {# produkt} few {# produkty} many {# produktów} other {# produktu}}",
+    "trustBadges": {
+      "fastShipping": "Szybka wysyłka",
+      "freeReturns": "Darmowe zwroty",
+      "secureCheckout": "Bezpieczne zamówienie",
+      "guarantee": "30 dni gwarancji"
+    },
+    "faq": {
+      "title": "Częste pytania",
+      "shipping": {
+        "question": "Jakie są sposoby dostawy?",
+        "answer": "Wysyłamy kurierem (5–7 dni roboczych) lub ekspresowo (2–3 dni robocze). Koszt dostawy widać w zamówieniu przed płatnością."
+      },
+      "returns": {
+        "question": "Jak zwrócić produkt?",
+        "answer": "Zwroty przyjmujemy w ciągu 30 dni od zakupu. Produkt musi być nieużywany i w oryginalnym opakowaniu. Napisz do nas, aby rozpocząć zwrot."
+      },
+      "tracking": {
+        "question": "Jak śledzić zamówienie?",
+        "answer": "Gdy wyślemy zamówienie, dostaniesz e-mail z numerem przesyłki i linkiem do śledzenia."
+      },
+      "international": {
+        "question": "Czy wysyłacie za granicę?",
+        "answer": "Tak, do wybranych krajów. Koszt i czas dostawy zależą od kraju. Dokładny koszt widać w zamówieniu przed płatnością."
+      }
+    }
+  }
+}

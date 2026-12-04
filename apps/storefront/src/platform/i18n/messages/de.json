@@ -1,0 +1,13 @@
+{
+  "Common": {
+    "loading": "Wird geladen...",
+    "sku": "Art.-Nr.",
+    "siteDescription": "Entdecken Sie die besten Produkte bei {siteName}. Qualitätsprodukte, wettbewerbsfähige Preise und schnelle Lieferung."
+  },
+  "Errors": {
+    "unexpectedError": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es erneut.",
+    "emailRequired": "E-Mail-Adresse ist erforderlich",
+    "invalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+    "failedAddToCart": "Artikel konnte nicht zum Warenkorb hinzugefügt werden"
+  }
+}

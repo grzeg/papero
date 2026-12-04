@@ -1,0 +1,22 @@
+{
+  "Cart": {
+    "title": "Koszyk",
+    "empty": "Koszyk jest pusty",
+    "emptyMessage": "Dodaj produkty do koszyka, aby zacząć",
+    "continueShopping": "Kontynuuj zakupy",
+    "each": "szt.",
+    "orderSummary": "Podsumowanie",
+    "subtotal": "Wartość produktów",
+    "shipping": "Dostawa",
+    "calculatedAtCheckout": "Obliczana przy zamówieniu",
+    "total": "Razem",
+    "proceedToCheckout": "Przejdź do zamówienia",
+    "secureCheckout": "Bezpieczne zamówienie",
+    "promotionCode": "Kod rabatowy",
+    "enterDiscountCode": "Wpisz kod rabatowy poniżej",
+    "remove": "Usuń",
+    "enterCode": "Wpisz kod",
+    "apply": "Zastosuj",
+    "sku": "Kod: {sku}"
+  }
+}

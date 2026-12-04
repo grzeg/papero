@@ -1,0 +1,12 @@
+{
+  "Navigation": {
+    "openMenu": "Menü öffnen",
+    "menu": "Menü",
+    "searchProducts": "Produkte suchen...",
+    "shopAll": "Alle Produkte",
+    "collections": "Kategorien",
+    "shoppingCart": "Warenkorb",
+    "switchLanguage": "Sprache wechseln",
+    "switchCurrency": "Währung wechseln"
+  }
+}

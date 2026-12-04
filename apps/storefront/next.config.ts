@@ -1,0 +1,26 @@
+import {NextConfig} from 'next';
+import createNextIntlPlugin from 'next-intl/plugin';
+import {withPayload} from '@payloadcms/next/withPayload';
+
+const withNextIntl = createNextIntlPlugin('./src/site/i18n/request.ts');
+
+const nextConfig: NextConfig = {
+    cacheComponents: true,
+    images: {
+        // This is necessary to display images from your local Vendure instance
+        dangerouslyAllowLocalIP: true,
+        remotePatterns: [
+            {
+                hostname: 'readonlydemo.vendure.io',
+            },
+            {
+                hostname: 'demo.vendure.io'
+            },
+            {
+                hostname: 'localhost'
+            }
+        ],
+    }
+};
+
+export default withPayload(withNextIntl(nextConfig), {devBundleServerPackages: false});

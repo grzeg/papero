@@ -1,0 +1,22 @@
+{
+  "Sort": {
+    "nameAsc": "Nazwa: A–Z",
+    "nameDesc": "Nazwa: Z–A",
+    "priceAsc": "Cena: od najniższej",
+    "priceDesc": "Cena: od najwyższej",
+    "placeholder": "Sortuj"
+  },
+  "Filters": {
+    "title": "Filtry",
+    "clearAll": "Wyczyść wszystko",
+    "filtersButton": "Filtry"
+  },
+  "Search": {
+    "title": "Szukaj",
+    "pageTitle": "Szukaj produktów",
+    "resultsFor": "Wyniki dla „{query}”",
+    "resultsTitle": "Wyniki dla „{query}”",
+    "metaDescription": "Produkty pasujące do „{query}” w sklepie {siteName}",
+    "metaCatalogDescription": "Szukaj w katalogu sklepu {siteName}"
+  }
+}

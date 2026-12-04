@@ -1,0 +1,13 @@
+{
+  "Common": {
+    "loading": "Loading...",
+    "sku": "SKU",
+    "siteDescription": "Shop the best products at {siteName}. Quality products, competitive prices, and fast delivery."
+  },
+  "Errors": {
+    "unexpectedError": "An unexpected error occurred. Please try again.",
+    "emailRequired": "Email address is required",
+    "invalidEmail": "Please enter a valid email address",
+    "failedAddToCart": "Failed to add item to cart"
+  }
+}

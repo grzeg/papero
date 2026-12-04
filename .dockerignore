@@ -1,0 +1,12 @@
+.git
+.idea
+**/node_modules
+**/dist
+**/.next
+**/.env
+**/.env.*
+!**/.env.example
+**/*.log
+apps/server/static/assets
+apps/server/static/email/test-emails
+apps/server/src/gql

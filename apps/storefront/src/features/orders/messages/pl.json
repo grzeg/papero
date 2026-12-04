@@ -1,0 +1,24 @@
+{
+  "OrderStatus": {
+    "AddingItems": "W koszyku",
+    "ArrangingPayment": "Oczekuje na płatność",
+    "PaymentAuthorized": "Płatność autoryzowana",
+    "PaymentSettled": "Opłacone",
+    "PartiallyShipped": "Częściowo wysłane",
+    "Shipped": "Wysłane",
+    "PartiallyDelivered": "Częściowo doręczone",
+    "Delivered": "Doręczone",
+    "Cancelled": "Anulowane"
+  },
+  "OrderConfirmation": {
+    "pageTitle": "Potwierdzenie zamówienia",
+    "orderConfirmed": "Zamówienie przyjęte!",
+    "thankYou": "Dziękujemy za zamówienie. Numer zamówienia to",
+    "emailConfirmation": "Wyślemy Ci e-mail ze szczegółami zamówienia i informacją o wysyłce.",
+    "orderSummary": "Podsumowanie",
+    "qty": "Ilość: {quantity}",
+    "total": "Razem",
+    "shippingAddress": "Adres dostawy",
+    "continueShopping": "Kontynuuj zakupy"
+  }
+}
