@@ -1,4 +1,5 @@
 import {
+    configureDefaultOrderProcess,
     dummyPaymentHandler,
     DefaultJobQueuePlugin,
     DefaultSchedulerPlugin,
@@ -11,6 +12,7 @@ import { AssetServerPlugin } from '@vendure/asset-server-plugin';
 import { DashboardPlugin } from '@vendure/dashboard/plugin';
 import { GraphiqlPlugin } from '@vendure/graphiql-plugin';
 import { CatalogPlugin } from './plugins/catalog/catalog.plugin';
+import { OrderLifecyclePlugin } from './plugins/order-lifecycle/order-lifecycle.plugin';
 import { OrderRulesPlugin } from './plugins/order-rules/order-rules.plugin';
 import 'dotenv/config';
 import path from 'path';
@@ -60,6 +62,10 @@ export const config: VendureConfig = {
         username: process.env.DB_USERNAME,
         password: process.env.DB_PASSWORD,
     },
+    orderOptions: {
+        // W13: owner closes the order by hand. Pickup has no shipment to check.
+        process: [configureDefaultOrderProcess({ checkFulfillmentStates: false })],
+    },
     paymentOptions: {
         paymentMethodHandlers: [dummyPaymentHandler],
     },
@@ -70,6 +76,7 @@ export const config: VendureConfig = {
         GraphiqlPlugin.init(),
         CatalogPlugin,
         OrderRulesPlugin,
+        OrderLifecyclePlugin,
         AssetServerPlugin.init({
             route: 'assets',
             assetUploadDir: path.join(__dirname, '../static/assets'),
