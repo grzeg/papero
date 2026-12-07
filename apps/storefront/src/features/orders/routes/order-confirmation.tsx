@@ -73,8 +73,8 @@ export async function OrderConfirmation({paramsPromise}: OrderConfirmationProps)
     const locale = await getRouteLocale();
     const t = await getTranslations({locale, namespace: 'OrderConfirmation'});
 
-    // Zamówienie wciąż aktywne, czyli bez wpłaty. Gość i tak nie odczyta go
-    // przez orderByCode, dopóki nie zostanie złożone.
+    // Order still active, so unpaid. A guest cannot read it through orderByCode
+    // until it is placed anyway.
     const {data: pending} = await query(GetPendingOrderQuery, {}, {useAuthToken: true});
     if (pending.activeOrder?.code === code) {
         return <PaymentPending code={code}/>;

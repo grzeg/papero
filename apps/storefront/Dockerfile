@@ -1,7 +1,7 @@
-# Budowa z katalogu głównego repo:
+# Build from the repo root:
 #   docker build -f apps/storefront/Dockerfile \
 #     --build-arg VENDURE_SHOP_API_URL=https://example.com/shop-api -t papero-storefront .
-# Next.js w czasie budowy pobiera dane z Shop API, więc adres musi działać.
+# Next.js fetches from the Shop API at build time, so the URL must be reachable.
 FROM node:24
 
 WORKDIR /usr/src/app
@@ -23,7 +23,7 @@ ENV VENDURE_SHOP_API_URL=$VENDURE_SHOP_API_URL \
     NEXT_TELEMETRY_DISABLED=1
 RUN npm run build --workspace storefront
 
-# PAYLOAD_SECRET, PAYLOAD_DATABASE_URL i REVALIDATION_SECRET podaj przy uruchomieniu.
+# Pass PAYLOAD_SECRET, PAYLOAD_DATABASE_URL and REVALIDATION_SECRET at run time.
 ENV NODE_ENV=production
 WORKDIR /usr/src/app/apps/storefront
 EXPOSE 3000
