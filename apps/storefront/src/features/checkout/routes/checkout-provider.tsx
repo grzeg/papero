@@ -31,6 +31,7 @@ interface CheckoutContextType {
   countries: Country[];
   shippingMethods: ShippingMethod[];
   paymentMethods: PaymentMethod[];
+  stripePublishableKey?: string;
   selectedPaymentMethodCode: string | null;
   setSelectedPaymentMethodCode: (code: string | null) => void;
 }
@@ -43,6 +44,7 @@ interface CheckoutProviderProps {
   countries: Country[];
   shippingMethods: ShippingMethod[];
   paymentMethods: PaymentMethod[];
+  stripePublishableKey?: string;
 }
 
 export function CheckoutProvider({
@@ -51,6 +53,7 @@ export function CheckoutProvider({
   countries,
   shippingMethods,
   paymentMethods,
+  stripePublishableKey,
 }: CheckoutProviderProps) {
   const [selectedPaymentMethodCode, setSelectedPaymentMethodCode] = useState<string | null>(
     paymentMethods.length === 1 ? paymentMethods[0].code : null
@@ -63,6 +66,7 @@ export function CheckoutProvider({
               countries,
         shippingMethods,
         paymentMethods,
+        stripePublishableKey,
         selectedPaymentMethodCode,
         setSelectedPaymentMethodCode,
             }}
