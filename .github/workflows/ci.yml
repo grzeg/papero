@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   checks:
-    name: Lint, typy, testy
+    name: Lint, types, tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -28,7 +28,7 @@ jobs:
       - run: npm test
 
   docker:
-    name: Obraz ${{ matrix.app }}
+    name: Image ${{ matrix.app }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -43,8 +43,8 @@ jobs:
           file: apps/${{ matrix.app }}/Dockerfile
           push: false
           tags: papero-${{ matrix.app }}:ci
-          # Sklep w czasie budowy pobiera dane z Shop API. Do czasu wdrożenia (etap 9)
-          # CI używa publicznego demo Vendure, tak jak CI startera.
+          # The storefront fetches from the Shop API at build time. Until deployment (stage 9)
+          # CI uses the public Vendure demo, like the starter's CI does.
           build-args: |
             VENDURE_SHOP_API_URL=https://readonlydemo.vendure.io/shop-api
           cache-from: type=gha,scope=${{ matrix.app }}

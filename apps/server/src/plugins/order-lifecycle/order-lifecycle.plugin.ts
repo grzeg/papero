@@ -88,7 +88,7 @@ export const orderLifecycleProcess: OrderProcess<'ReadyForPickup'> = {
 /** W4, W13: an order that reached payment and got no payment in 48 hours is cancelled and its stock freed. */
 export const cancelUnpaidOrdersTask = new ScheduledTask({
     id: 'cancel-unpaid-orders',
-    description: `Anuluje zamówienia bez wpłaty po ${HOLD_HOURS} godzinach i zwalnia sztuki`,
+    description: `Cancels unpaid orders after ${HOLD_HOURS} hours and releases the stock`,
     schedule: cron => cron.every(10).minutes(),
     async execute({ injector }) {
         const ctx = await injector.get(RequestContextService).create({ apiType: 'admin' });

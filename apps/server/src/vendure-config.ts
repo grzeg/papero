@@ -85,11 +85,11 @@ export const config: VendureConfig = {
             // to be set manually to match your production url.
             assetUrlPrefix: IS_DEV ? undefined : 'https://www.my-shop.com/assets/',
         }),
-        // Klucz API i sekret webhooka wtyczka trzyma w metodzie płatności w bazie.
-        // Wpisuje je tam z .env: npm run stripe:setup -w server
+        // The plugin keeps the API key and webhook secret on the payment method in the database.
+        // Copy them there from .env: npm run stripe:setup -w server
         StripePlugin.init({
-            // Tylko BLIK i Przelewy24 (W12). Stripe nie przyjmuje tej listy razem
-            // z automatic_payment_methods, które wtyczka ustawia domyślnie.
+            // BLIK and Przelewy24 only (W12). Stripe rejects this list together with
+            // automatic_payment_methods, which the plugin sets by default.
             paymentIntentCreateParams: () => ({
                 automatic_payment_methods: undefined,
                 allowed_payment_method_types: ['blik', 'p24'],

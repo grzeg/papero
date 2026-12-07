@@ -33,7 +33,7 @@ export default buildConfig({
             connectionString: process.env.PAYLOAD_DATABASE_URL || '',
         },
         migrationDir: path.resolve(dirname, 'migrations'),
-        // Lokalnie Payload sam dopasowuje schemat bazy. Na serwerze uruchamia migracje przy starcie.
+        // Locally Payload syncs the database schema itself. On a server it runs migrations at startup.
         prodMigrations: migrations,
     }),
 });

@@ -58,10 +58,10 @@ async function setupShipping() {
         for (const input of methods) {
             const { items } = await shippingMethods.findAll(ctx, { filter: { code: { eq: input.code } } });
             if (items.length) {
-                console.log(`Metoda dostawy "${input.code}" już jest. Bez zmian.`);
+                console.log(`Shipping method "${input.code}" exists. No change.`);
             } else {
                 await shippingMethods.create(ctx, input);
-                console.log(`Metoda dostawy "${input.code}" dodana.`);
+                console.log(`Shipping method "${input.code}" added.`);
             }
         }
     } finally {

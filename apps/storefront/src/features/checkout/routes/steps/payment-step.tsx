@@ -53,7 +53,7 @@ export default function PaymentStep({ onComplete }: PaymentStepProps) {
         ))}
       </RadioGroup>
 
-      {/* Stripe płaci się od razu w tym kroku. Kod metody nadaje skrypt stripe:setup. */}
+      {/* Stripe is paid right in this step. The stripe:setup script sets the method code. */}
       {selectedPaymentMethodCode !== 'stripe' ? (
         <Button
           onClick={handleContinue}
