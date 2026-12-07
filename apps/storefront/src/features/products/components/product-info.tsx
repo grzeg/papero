@@ -12,12 +12,14 @@ import {addToCart} from '@/features/products/add-to-cart';
 import {toast} from 'sonner';
 import {Price} from '@/features/pricing/price';
 import {useTranslations} from 'next-intl';
+import {ProductSpecs, type ProductSpecsData} from '@/features/products/components/product-specs';
 
 interface ProductInfoProps {
     product: {
         id: string;
         name: string;
         description: string;
+        customFields?: ProductSpecsData | null;
         variants: Array<{
             id: string;
             name: string;
@@ -158,6 +160,8 @@ export function ProductInfo({product, searchParams, currencyCode}: ProductInfoPr
             <div className="prose prose-sm max-w-none text-muted-foreground">
                 <div dangerouslySetInnerHTML={{__html: product.description}}/>
             </div>
+
+            <ProductSpecs specs={product.customFields}/>
 
             {/* Option Groups */}
             {product.optionGroups.length > 0 && (

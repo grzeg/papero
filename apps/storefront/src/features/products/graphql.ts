@@ -30,6 +30,16 @@ export const GetProductDetailQuery = graphql(`
             name
             description
             slug
+            customFields {
+                widthCm
+                depthCm
+                heightCm
+                loadCapacityKg
+                availability
+                leadTimeDays
+                requiresAssembly
+                shippingClass
+            }
             assets {
                 id
                 preview

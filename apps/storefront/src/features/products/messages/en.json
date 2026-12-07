@@ -45,6 +45,22 @@
         "question": "Do you offer international shipping?",
         "answer": "Yes! We ship to over 50 countries worldwide. International shipping rates and delivery times vary by location. You can see the exact cost at checkout before completing your purchase."
       }
+    },
+    "specs": {
+      "title": "Product details",
+      "dimensions": "Dimensions (W × D × H)",
+      "dimensionsValue": "{width} × {depth} × {height} cm",
+      "loadCapacity": "Load capacity",
+      "loadCapacityValue": "{kg} kg",
+      "availability": "Availability",
+      "inStock": "Ready to ship",
+      "madeToOrder": "Made to order, {days, plural, one {# day} other {# days}} to make",
+      "assembly": "Assembly",
+      "requiresAssembly": "Requires assembly",
+      "assembled": "Ready to use",
+      "shipping": "Delivery",
+      "parcel": "Parcel",
+      "pallet": "Pallet"
     }
   }
 }

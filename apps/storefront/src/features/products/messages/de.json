@@ -45,6 +45,22 @@
         "question": "Bieten Sie internationalen Versand an?",
         "answer": "Ja! Wir versenden in über 50 Länder weltweit. Die internationalen Versandkosten und Lieferzeiten variieren je nach Standort. Die genauen Kosten sehen Sie an der Kasse, bevor Sie Ihren Einkauf abschließen."
       }
+    },
+    "specs": {
+      "title": "Produktdaten",
+      "dimensions": "Maße (B × T × H)",
+      "dimensionsValue": "{width} × {depth} × {height} cm",
+      "loadCapacity": "Tragfähigkeit",
+      "loadCapacityValue": "{kg} kg",
+      "availability": "Verfügbarkeit",
+      "inStock": "Sofort lieferbar",
+      "madeToOrder": "Auf Bestellung, Fertigung {days, plural, one {# Tag} other {# Tage}}",
+      "assembly": "Montage",
+      "requiresAssembly": "Muss montiert werden",
+      "assembled": "Gebrauchsfertig",
+      "shipping": "Versand",
+      "parcel": "Paket",
+      "pallet": "Palette"
     }
   }
 }

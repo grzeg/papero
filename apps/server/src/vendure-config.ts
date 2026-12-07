@@ -10,6 +10,7 @@ import { StripePlugin } from '@vendure-community/stripe-plugin';
 import { AssetServerPlugin } from '@vendure/asset-server-plugin';
 import { DashboardPlugin } from '@vendure/dashboard/plugin';
 import { GraphiqlPlugin } from '@vendure/graphiql-plugin';
+import { CatalogPlugin } from './plugins/catalog/catalog.plugin';
 import 'dotenv/config';
 import path from 'path';
 
@@ -66,6 +67,7 @@ export const config: VendureConfig = {
     customFields: {},
     plugins: [
         GraphiqlPlugin.init(),
+        CatalogPlugin,
         AssetServerPlugin.init({
             route: 'assets',
             assetUploadDir: path.join(__dirname, '../static/assets'),

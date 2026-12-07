@@ -45,6 +45,22 @@
         "question": "Czy wysyłacie za granicę?",
         "answer": "Tak, do wybranych krajów. Koszt i czas dostawy zależą od kraju. Dokładny koszt widać w zamówieniu przed płatnością."
       }
+    },
+    "specs": {
+      "title": "Dane produktu",
+      "dimensions": "Wymiary (szer. × gł. × wys.)",
+      "dimensionsValue": "{width} × {depth} × {height} cm",
+      "loadCapacity": "Nośność",
+      "loadCapacityValue": "{kg} kg",
+      "availability": "Dostępność",
+      "inStock": "Od ręki",
+      "madeToOrder": "Na zamówienie, wykonanie {days, plural, one {# dzień} other {# dni}}",
+      "assembly": "Montaż",
+      "requiresAssembly": "Do złożenia",
+      "assembled": "Gotowy do użycia",
+      "shipping": "Dostawa",
+      "parcel": "Paczka kurierska",
+      "pallet": "Paleta"
     }
   }
 }
