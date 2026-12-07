@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Check } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import ContactStep from './steps/contact-step';
@@ -9,54 +9,60 @@ import DeliveryStep from './steps/delivery-step';
 import PaymentStep from './steps/payment-step';
 import ReviewStep from './steps/review-step';
 import OrderSummary from './order-summary';
-import { useCheckout } from './checkout-provider';
+import { useCheckout, PICKUP_METHOD_CODE } from './checkout-provider';
 import {useTranslations} from 'next-intl';
 
-type CheckoutStep = 'contact' | 'shipping' | 'delivery' | 'payment' | 'review';
+type CheckoutStep = 'contact' | 'delivery' | 'shipping' | 'payment' | 'review';
+
+// The delivery method comes before the address, because pickup needs no address (W8).
+const ALL_STEPS: CheckoutStep[] = ['contact', 'delivery', 'shipping', 'payment', 'review'];
+
+function stepsFor(isPickup: boolean): CheckoutStep[] {
+  return isPickup ? ALL_STEPS.filter((step) => step !== 'shipping') : ALL_STEPS;
+}
 
 export default function CheckoutFlow() {
   const t = useTranslations('Checkout');
   const { order } = useCheckout();
 
-  const stepOrder: CheckoutStep[] = ['contact', 'shipping', 'delivery', 'payment', 'review'];
+  const [isPickup, setIsPickup] = useState(
+    () => order.shippingLines[0]?.shippingMethod.code === PICKUP_METHOD_CODE,
+  );
+  const stepOrder = stepsFor(isPickup);
 
   const getInitialState = () => {
+    const done: Record<CheckoutStep, boolean> = {
+      contact: Boolean(order.customer?.emailAddress && order.customer.phoneNumber),
+      delivery: order.shippingLines.length > 0,
+      shipping: Boolean(order.shippingAddress?.streetLine1 && order.shippingAddress.country),
+      payment: false,
+      review: false,
+    };
     const completed = new Set<CheckoutStep>();
-    let current: CheckoutStep = stepOrder[0];
-
-    if (order.customer?.emailAddress) {
-      completed.add('contact');
-      current = 'shipping';
+    for (const step of stepOrder) {
+      if (!done[step]) return { completed, current: step };
+      completed.add(step);
     }
-
-    if (order.shippingAddress?.streetLine1 && order.shippingAddress?.country) {
-      if (completed.has('contact')) {
-        completed.add('shipping');
-        current = 'delivery';
-      }
-    }
-
-    if (order.shippingLines && order.shippingLines.length > 0) {
-      if (completed.has('shipping')) {
-        completed.add('delivery');
-        current = 'payment';
-      }
-    }
-
-    return { completed, current };
+    return { completed, current: stepOrder[stepOrder.length - 1] };
   };
 
   const initialState = getInitialState();
   const [currentStep, setCurrentStep] = useState<CheckoutStep>(initialState.current);
   const [completedSteps, setCompletedSteps] = useState<Set<CheckoutStep>>(initialState.completed);
 
-  const handleStepComplete = (step: CheckoutStep) => {
+  const handleStepComplete = (step: CheckoutStep, steps: CheckoutStep[] = stepOrder) => {
     setCompletedSteps(prev => new Set([...prev, step]));
 
-    const currentIndex = stepOrder.indexOf(step);
-    if (currentIndex < stepOrder.length - 1) {
-      setCurrentStep(stepOrder[currentIndex + 1]);
+    const currentIndex = steps.indexOf(step);
+    if (currentIndex < steps.length - 1) {
+      setCurrentStep(steps[currentIndex + 1]);
     }
+  };
+
+  const handleDeliveryComplete = (methodCode: string) => {
+    const pickup = methodCode === PICKUP_METHOD_CODE;
+    setIsPickup(pickup);
+    handleStepComplete('delivery', stepsFor(pickup));
   };
 
   const canAccessStep = (step: CheckoutStep): boolean => {
@@ -78,6 +84,22 @@ export default function CheckoutFlow() {
     delivery: t('steps.delivery'),
     payment: t('steps.payment'),
     review: t('steps.review'),
+  };
+
+  const stepTitles: Record<CheckoutStep, string> = {
+    contact: t('contactInformation'),
+    shipping: t('shippingAddress'),
+    delivery: t('deliveryMethod'),
+    payment: t('paymentMethod'),
+    review: t('reviewAndPlaceOrder'),
+  };
+
+  const stepContent: Record<CheckoutStep, ReactNode> = {
+    contact: <ContactStep onComplete={() => handleStepComplete('contact')} />,
+    delivery: <DeliveryStep onComplete={handleDeliveryComplete} />,
+    shipping: <ShippingAddressStep onComplete={() => handleStepComplete('shipping')} />,
+    payment: <PaymentStep onComplete={() => handleStepComplete('payment')} />,
+    review: <ReviewStep onEditStep={setCurrentStep} />,
   };
 
   return (
@@ -134,141 +156,32 @@ export default function CheckoutFlow() {
           }}
           className="space-y-4"
         >
-          <AccordionItem value="contact" className="border rounded-lg px-6">
-            <AccordionTrigger className="hover:no-underline">
-              <div className="flex items-center gap-3">
-                <div className={`flex items-center justify-center w-8 h-8 rounded-full text-sm font-semibold ${
-                  completedSteps.has('contact')
-                    ? 'bg-green-500 text-white'
-                    : currentStep === 'contact'
-                    ? 'bg-primary text-primary-foreground'
-                    : 'bg-muted text-muted-foreground'
-                }`}>
-                  {completedSteps.has('contact') ? '✓' : getStepNumber('contact')}
-                </div>
-                <span className="text-lg font-semibold">{t('contactInformation')}</span>
-              </div>
-            </AccordionTrigger>
-            <AccordionContent className="pt-4">
-              <ContactStep
-                onComplete={() => handleStepComplete('contact')}
-              />
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem
-            value="shipping"
-            className="border rounded-lg px-6"
-            disabled={!canAccessStep('shipping')}
-          >
-            <AccordionTrigger
-              className="hover:no-underline"
-              disabled={!canAccessStep('shipping')}
+          {stepOrder.map((step) => (
+            <AccordionItem
+              key={step}
+              value={step}
+              className="border rounded-lg px-6"
+              disabled={!canAccessStep(step)}
             >
-              <div className="flex items-center gap-3">
-                <div className={`flex items-center justify-center w-8 h-8 rounded-full text-sm font-semibold ${
-                  completedSteps.has('shipping')
-                    ? 'bg-green-500 text-white'
-                    : currentStep === 'shipping'
-                    ? 'bg-primary text-primary-foreground'
-                    : 'bg-muted text-muted-foreground'
-                }`}>
-                  {completedSteps.has('shipping') ? '✓' : getStepNumber('shipping')}
+              <AccordionTrigger className="hover:no-underline" disabled={!canAccessStep(step)}>
+                <div className="flex items-center gap-3">
+                  <div className={`flex items-center justify-center w-8 h-8 rounded-full text-sm font-semibold ${
+                    completedSteps.has(step)
+                      ? 'bg-green-500 text-white'
+                      : currentStep === step
+                      ? 'bg-primary text-primary-foreground'
+                      : 'bg-muted text-muted-foreground'
+                  }`}>
+                    {completedSteps.has(step) ? '✓' : getStepNumber(step)}
+                  </div>
+                  <span className="text-lg font-semibold">{stepTitles[step]}</span>
                 </div>
-                <span className="text-lg font-semibold">{t('shippingAddress')}</span>
-              </div>
-            </AccordionTrigger>
-            <AccordionContent className="pt-4">
-              <ShippingAddressStep
-                onComplete={() => handleStepComplete('shipping')}
-              />
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem
-            value="delivery"
-            className="border rounded-lg px-6"
-            disabled={!canAccessStep('delivery')}
-          >
-            <AccordionTrigger
-              className="hover:no-underline"
-              disabled={!canAccessStep('delivery')}
-            >
-              <div className="flex items-center gap-3">
-                <div className={`flex items-center justify-center w-8 h-8 rounded-full text-sm font-semibold ${
-                  completedSteps.has('delivery')
-                    ? 'bg-green-500 text-white'
-                    : currentStep === 'delivery'
-                    ? 'bg-primary text-primary-foreground'
-                    : 'bg-muted text-muted-foreground'
-                }`}>
-                  {completedSteps.has('delivery') ? '✓' : getStepNumber('delivery')}
-                </div>
-                <span className="text-lg font-semibold">{t('deliveryMethod')}</span>
-              </div>
-            </AccordionTrigger>
-            <AccordionContent className="pt-4">
-              <DeliveryStep
-                onComplete={() => handleStepComplete('delivery')}
-              />
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem
-            value="payment"
-            className="border rounded-lg px-6"
-            disabled={!canAccessStep('payment')}
-          >
-            <AccordionTrigger
-              className="hover:no-underline"
-              disabled={!canAccessStep('payment')}
-            >
-              <div className="flex items-center gap-3">
-                <div className={`flex items-center justify-center w-8 h-8 rounded-full text-sm font-semibold ${
-                  completedSteps.has('payment')
-                    ? 'bg-green-500 text-white'
-                    : currentStep === 'payment'
-                    ? 'bg-primary text-primary-foreground'
-                    : 'bg-muted text-muted-foreground'
-                }`}>
-                  {completedSteps.has('payment') ? '✓' : getStepNumber('payment')}
-                </div>
-                <span className="text-lg font-semibold">{t('paymentMethod')}</span>
-              </div>
-            </AccordionTrigger>
-            <AccordionContent className="pt-4">
-              <PaymentStep
-                onComplete={() => handleStepComplete('payment')}
-              />
-            </AccordionContent>
-          </AccordionItem>
-
-          <AccordionItem
-            value="review"
-            className="border rounded-lg px-6"
-            disabled={!canAccessStep('review')}
-          >
-            <AccordionTrigger
-              className="hover:no-underline"
-              disabled={!canAccessStep('review')}
-            >
-              <div className="flex items-center gap-3">
-                <div className={`flex items-center justify-center w-8 h-8 rounded-full text-sm font-semibold ${
-                  currentStep === 'review'
-                    ? 'bg-primary text-primary-foreground'
-                    : 'bg-muted text-muted-foreground'
-                }`}>
-                  {getStepNumber('review')}
-                </div>
-                <span className="text-lg font-semibold">{t('reviewAndPlaceOrder')}</span>
-              </div>
-            </AccordionTrigger>
-            <AccordionContent className="pt-4">
-              <ReviewStep
-                onEditStep={setCurrentStep}
-              />
-            </AccordionContent>
-          </AccordionItem>
+              </AccordionTrigger>
+              <AccordionContent className="pt-4">
+                {stepContent[step]}
+              </AccordionContent>
+            </AccordionItem>
+          ))}
         </Accordion>
       </div>
 

@@ -5,21 +5,21 @@ import { Button } from '@/components/ui/button';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Card } from '@/components/ui/card';
-import { Loader2, Truck } from 'lucide-react';
+import { Loader2, Store, Truck } from 'lucide-react';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Price } from '@/features/pricing/price';
 import { useRouter } from '@/platform/i18n/navigation';
-import { useCheckout } from '../checkout-provider';
+import { useCheckout, COURIER_METHOD_CODE, PICKUP_METHOD_CODE } from '../checkout-provider';
 import { setShippingMethod as setShippingMethodAction } from '../actions';
-import {useTranslations, useLocale} from 'next-intl';
-import {toIntlLocale} from '@/platform/i18n/locale-utils';
+import {useTranslations} from 'next-intl';
 
 interface DeliveryStepProps {
-  onComplete: () => void;
+  /** Called with the chosen method's code, so the flow can skip the address for pickup. */
+  onComplete: (methodCode: string) => void;
 }
 
 export default function DeliveryStep({ onComplete }: DeliveryStepProps) {
   const t = useTranslations('Checkout');
-  const locale = useLocale();
-  const intlLocale = toIntlLocale(locale);
   const router = useRouter();
   const { shippingMethods, order } = useCheckout();
   const [selectedMethodId, setSelectedMethodId] = useState<string | null>(() => {
@@ -37,7 +37,7 @@ export default function DeliveryStep({ onComplete }: DeliveryStepProps) {
     try {
       await setShippingMethodAction(selectedMethodId);
       router.refresh();
-      onComplete();
+      onComplete(shippingMethods.find((m) => m.id === selectedMethodId)?.code ?? '');
     } catch (error) {
       console.error('Error setting shipping method:', error);
     } finally {
@@ -53,9 +53,18 @@ export default function DeliveryStep({ onComplete }: DeliveryStepProps) {
     );
   }
 
+  // W9: above the delivery limit the courier is not eligible, only pickup is.
+  const courierUnavailable = !shippingMethods.some((m) => m.code === COURIER_METHOD_CODE);
+
   return (
     <div className="space-y-6">
       <h3 className="font-semibold">{t('selectShippingMethod')}</h3>
+
+      {courierUnavailable && (
+        <Alert>
+          <AlertDescription>{t('deliveryLimitExceeded')}</AlertDescription>
+        </Alert>
+      )}
 
       <RadioGroup value={selectedMethodId || ''} onValueChange={setSelectedMethodId}>
         {shippingMethods.map((method) => (
@@ -64,7 +73,9 @@ export default function DeliveryStep({ onComplete }: DeliveryStepProps) {
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3 flex-1">
                   <RadioGroupItem value={method.id} id={method.id} />
-                  <Truck className="h-5 w-5 text-muted-foreground" />
+                  {method.code === PICKUP_METHOD_CODE
+                    ? <Store className="h-5 w-5 text-muted-foreground" />
+                    : <Truck className="h-5 w-5 text-muted-foreground" />}
                   <div>
                     <p className="font-medium">{method.name}</p>
                     {method.description && (
@@ -78,10 +89,7 @@ export default function DeliveryStep({ onComplete }: DeliveryStepProps) {
                   <p className="font-semibold">
                     {method.priceWithTax === 0
                       ? t('free')
-                      : (method.priceWithTax / 100).toLocaleString(intlLocale, {
-                          style: 'currency',
-                          currency: 'USD',
-                        })}
+                      : <Price value={method.priceWithTax} currencyCode={order.currencyCode} />}
                   </p>
                 </div>
               </div>
@@ -96,7 +104,7 @@ export default function DeliveryStep({ onComplete }: DeliveryStepProps) {
         className="w-full"
       >
         {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-        {t('continueToPayment')}
+        {t('continue')}
       </Button>
     </div>
   );

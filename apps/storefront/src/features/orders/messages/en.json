@@ -22,6 +22,7 @@
     "continueShopping": "Continue Shopping",
     "paymentPendingTitle": "Waiting for payment confirmation",
     "paymentPendingText": "Order {code} is not paid yet. This page will update once the payment provider confirms the payment.",
-    "backToCheckout": "Payment failed? Return to checkout"
+    "backToCheckout": "Payment failed? Return to checkout",
+    "deliveryMethod": "Delivery method"
   }
 }

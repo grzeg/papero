@@ -11,6 +11,7 @@ import { AssetServerPlugin } from '@vendure/asset-server-plugin';
 import { DashboardPlugin } from '@vendure/dashboard/plugin';
 import { GraphiqlPlugin } from '@vendure/graphiql-plugin';
 import { CatalogPlugin } from './plugins/catalog/catalog.plugin';
+import { OrderRulesPlugin } from './plugins/order-rules/order-rules.plugin';
 import 'dotenv/config';
 import path from 'path';
 
@@ -68,6 +69,7 @@ export const config: VendureConfig = {
     plugins: [
         GraphiqlPlugin.init(),
         CatalogPlugin,
+        OrderRulesPlugin,
         AssetServerPlugin.init({
             route: 'assets',
             assetUploadDir: path.join(__dirname, '../static/assets'),

@@ -46,6 +46,11 @@ const GetOrderByCodeQuery = graphql(`
                 quantity
                 linePriceWithTax
             }
+            shippingLines {
+                shippingMethod {
+                    name
+                }
+            }
             shippingAddress {
                 fullName
                 streetLine1
@@ -147,7 +152,19 @@ export async function OrderConfirmation({paramsPromise}: OrderConfirmationProps)
                     </CardContent>
                 </Card>
 
-                {order.shippingAddress && (
+                {order.shippingLines[0] && (
+                    <Card className="mb-8">
+                        <CardHeader>
+                            <CardTitle>{t('deliveryMethod')}</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="font-medium">{order.shippingLines[0].shippingMethod.name}</p>
+                        </CardContent>
+                    </Card>
+                )}
+
+                {/* Pickup orders have no address (W8). */}
+                {order.shippingAddress?.streetLine1 && (
                     <Card className="mb-8">
                         <CardHeader>
                             <CardTitle>{t('shippingAddress')}</CardTitle>

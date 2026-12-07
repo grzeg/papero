@@ -26,7 +26,12 @@ export async function addToCart(variantId: string, quantity = 1) {
             updateTag('active-order');
             return {success: true, order: result.data.addItemToOrder};
         }
-        return {success: false, error: result.data.addItemToOrder.message};
+        const failure = result.data.addItemToOrder;
+        // Our own rules (W3, W9) explain themselves in interceptorError.
+        return {
+            success: false,
+            error: failure.__typename === 'OrderInterceptorError' ? failure.interceptorError : failure.message,
+        };
     } catch {
         return {success: false, error: t('failedAddToCart')};
     }

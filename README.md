@@ -131,6 +131,16 @@ Adresy:
 
 Pusta baza Vendure nie ma produktów. Dane przykładowe dodaje `npx @vendure/create` przy tworzeniu projektu, a własne dane wprowadzimy w etapie 2.
 
+#### Dostawa i limity sztuk
+
+Załóż dwa sposoby dostawy, „Dostawa” i „Odbiór osobisty”:
+
+```bash
+npm run shipping:setup -w server
+```
+
+Skrypt nie zmienia sposobu, który już istnieje, więc nie nadpisze stawek ustawionych w panelu. Stawki za paczkę (30 zł) i paletę (200 zł) są testowe. Właściciel zmienia je w panelu sklepu, w ustawieniach sposobu „Dostawa”. Oba limity sztuk (testowo 3 z dostawą i 10 w zamówieniu) zmienia w ustawieniach kanału.
+
 #### Płatność Stripe (tryb testowy)
 
 Potrzebne: konto Stripe z włączonymi BLIK i Przelewy24, [Stripe CLI](https://docs.stripe.com/stripe-cli), kanał Vendure z walutą PLN, produkt i sposób dostawy.

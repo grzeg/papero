@@ -17,6 +17,8 @@
     "remove": "Entfernen",
     "enterCode": "Code eingeben",
     "apply": "Einlösen",
-    "sku": "Art.-Nr.: {sku}"
+    "sku": "Art.-Nr.: {sku}",
+    "orderLimitReached": "Eine Bestellung kann höchstens {limit} Stück enthalten. Für größere Bestellungen schreiben Sie uns.",
+    "deliveryLimitExceeded": "Wir liefern höchstens {limit} Stück. Schreiben Sie uns oder wählen Sie Selbstabholung."
   }
 }

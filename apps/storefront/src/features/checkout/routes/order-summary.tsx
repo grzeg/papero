@@ -10,6 +10,7 @@ import { OrderLine } from './types';
 import { useCheckout } from './checkout-provider';
 import { Price } from '@/features/pricing/price';
 import {useTranslations} from 'next-intl';
+import {LeadTimeNote} from '@/features/products/lead-time-note';
 
 function OrderSummaryContent({ order, t }: { order: ReturnType<typeof useCheckout>['order']; t: ReturnType<typeof useTranslations<'Checkout'>> }) {
   return (
@@ -78,12 +79,16 @@ function OrderSummaryContent({ order, t }: { order: ReturnType<typeof useCheckou
         <div className="flex justify-between text-sm">
           <span className="text-muted-foreground">{t('shipping')}</span>
           <span>
-            {order.shippingWithTax > 0
-              ? <Price value={order.shippingWithTax} currencyCode={order.currencyCode} />
-              : t('toBeCalculated')}
+            {order.shippingLines.length === 0
+              ? t('toBeCalculated')
+              : order.shippingWithTax > 0
+                ? <Price value={order.shippingWithTax} currencyCode={order.currencyCode} />
+                : t('free')}
           </span>
         </div>
       </div>
+
+      <LeadTimeNote products={order.lines.map(line => line.productVariant.product.customFields)} />
 
       <Separator />
 

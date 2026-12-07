@@ -1,7 +1,7 @@
 'use server';
 
 import {mutate} from '@/platform/vendure/api';
-import {SetOrderShippingAddressMutation, SetOrderBillingAddressMutation, SetOrderShippingMethodMutation, AddPaymentToOrderMutation, TransitionOrderToStateMutation, SetCustomerForOrderMutation, CreateStripePaymentIntentMutation} from '@/features/checkout/graphql';
+import {SetOrderShippingAddressMutation, SetOrderBillingAddressMutation, SetOrderShippingMethodMutation, AddPaymentToOrderMutation, TransitionOrderToStateMutation, SetCustomerForOrderMutation, CreateStripePaymentIntentMutation, SetOrderCustomFieldsMutation} from '@/features/checkout/graphql';
 import {revalidatePath, updateTag} from 'next/cache';
 import {redirect} from '@/platform/i18n/navigation';
 import {getLocale} from 'next-intl/server';
@@ -59,24 +59,26 @@ export async function setShippingMethod(shippingMethodId: string) {
     revalidatePath(`/${locale}/checkout`);
 }
 
-export async function transitionToArrangingPayment() {
+/**
+ * Moves the order to payment. Returns why the server refused (W8, W9, W11),
+ * or null when the order is waiting for payment.
+ */
+export async function transitionToArrangingPayment(): Promise<string | null> {
     const result = await mutate(
         TransitionOrderToStateMutation,
         {state: 'ArrangingPayment'},
         {useAuthToken: true}
     );
 
-    // Ponowna próba płatności: zamówienie już czeka na wpłatę.
-    if (result.data.transitionOrderToState?.__typename === 'OrderStateTransitionError'
-        && result.data.transitionOrderToState.fromState !== 'ArrangingPayment') {
-        const errorResult = result.data.transitionOrderToState;
-        throw new Error(
-            `Failed to transition order state: ${errorResult.errorCode} - ${errorResult.message}`
-        );
+    const transition = result.data.transitionOrderToState;
+    // A payment retry: the order is already waiting for payment.
+    if (transition?.__typename === 'OrderStateTransitionError' && transition.fromState !== 'ArrangingPayment') {
+        return transition.transitionError || transition.message;
     }
 
     const locale = await getLocale();
     revalidatePath(`/${locale}/checkout`);
+    return null;
 }
 
 /**
@@ -94,15 +96,21 @@ export async function createStripePaymentIntent() {
  * Blokuje zamówienie przed płatnością. Zwraca false, gdy kwota zmieniła się od
  * wyświetlenia formularza. Wpłaty nie dodaje: robi to dopiero webhook Stripe.
  */
-export async function lockOrderForStripePayment(clientSecret: string) {
-    await transitionToArrangingPayment();
+export async function lockOrderForStripePayment(
+    clientSecret: string,
+): Promise<{ok: true} | {ok: false; reason: 'amountChanged'} | {ok: false; reason: 'refused'; message: string}> {
+    const refused = await transitionToArrangingPayment();
+    if (refused) return {ok: false, reason: 'refused', message: refused};
 
-    return await createStripePaymentIntent() === clientSecret;
+    return await createStripePaymentIntent() === clientSecret
+        ? {ok: true}
+        : {ok: false, reason: 'amountChanged'};
 }
 
 export async function placeOrder(paymentMethodCode: string) {
     // First, transition the order to ArrangingPayment state
-    await transitionToArrangingPayment();
+    const refused = await transitionToArrangingPayment();
+    if (refused) throw new Error(refused);
 
     // Prepare metadata based on payment method
     const metadata: Record<string, unknown> = {};
@@ -147,7 +155,7 @@ interface GuestCustomerInput {
     emailAddress: string;
     firstName: string;
     lastName: string;
-    phoneNumber?: string;
+    phoneNumber: string;
 }
 
 export type SetCustomerForOrderResult =
@@ -185,4 +193,34 @@ export async function setCustomerForOrder(
         default:
             return { success: false, errorCode: 'UNKNOWN', message: 'Unknown error' };
     }
+}
+
+export interface OrderDetailsInput {
+    wantsInvoice: boolean;
+    invoiceNip: string;
+    invoiceCompanyName: string;
+    referralSource: string;
+}
+
+/**
+ * W11 and W20a: invoice data and "Skąd o nas wiesz?". The server checks the NIP;
+ * an error is returned for the form to show.
+ */
+export async function setOrderDetails(input: OrderDetailsInput): Promise<{success: true} | {success: false; message: string}> {
+    const customFields = {
+        wantsInvoice: input.wantsInvoice,
+        invoiceNip: input.wantsInvoice ? input.invoiceNip.replace(/^\s*PL/i, '').replace(/[\s-]/g, '') : null,
+        invoiceCompanyName: input.wantsInvoice ? input.invoiceCompanyName.trim() : null,
+        referralSource: input.referralSource || null,
+    };
+    try {
+        const result = await mutate(SetOrderCustomFieldsMutation, {input: {customFields}}, {useAuthToken: true});
+        const order = result.data.setOrderCustomFields;
+        if (order.__typename !== 'Order') return {success: false, message: order.message};
+    } catch (cause) {
+        return {success: false, message: cause instanceof Error ? cause.message : String(cause)};
+    }
+    const locale = await getLocale();
+    revalidatePath(`/${locale}/checkout`);
+    return {success: true};
 }

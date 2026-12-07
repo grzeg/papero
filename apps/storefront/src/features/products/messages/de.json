@@ -61,6 +61,10 @@
       "shipping": "Versand",
       "parcel": "Paket",
       "pallet": "Palette"
+    },
+    "leadTime": {
+      "none": "Alle Produkte sind sofort lieferbar.",
+      "days": "Die ganze Bestellung wird versandt, wenn alles fertig ist: bis zu {days, plural, one {# Tag} other {# Tage}} nach der Bestellung."
     }
   }
 }

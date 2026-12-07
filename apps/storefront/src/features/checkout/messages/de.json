@@ -45,7 +45,6 @@
     "selectShippingMethod": "Versandart wählen",
     "noShippingMethods": "Keine Versandarten verfügbar. Bitte überprüfen Sie Ihre Adresse.",
     "free": "KOSTENLOS",
-    "continueToPayment": "Weiter zur Zahlung",
     "selectPaymentMethod": "Zahlungsmethode wählen",
     "noPaymentMethods": "Keine Zahlungsmethoden verfügbar.",
     "continueToReview": "Weiter zur Überprüfung",
@@ -68,6 +67,21 @@
     "toBeCalculated": "Wird noch berechnet",
     "total": "Gesamt",
     "item": "Artikel",
-    "items": "Artikel"
+    "items": "Artikel",
+    "wantsInvoice": "Ich brauche eine Rechnung",
+    "invoiceNip": "Steuernummer (NIP) *",
+    "invoiceNipRequired": "Steuernummer eingeben",
+    "invalidNip": "Diese Steuernummer ist ungültig. Prüfen Sie die Ziffern.",
+    "invoiceCompanyName": "Firmenname *",
+    "invoiceCompanyNameRequired": "Firmennamen eingeben",
+    "referralSource": "Wie haben Sie von uns erfahren? (optional)",
+    "referralNone": "Keine Angabe",
+    "referral": {
+      "google": "Google",
+      "ad": "Werbung",
+      "referral": "Empfehlung",
+      "other": "Sonstiges"
+    },
+    "deliveryLimitExceeded": "Diese Stückzahl liefern wir nicht. Schreiben Sie uns oder wählen Sie Selbstabholung."
   }
 }

@@ -76,8 +76,9 @@ function StripeForm({clientSecret}: {clientSecret: string}) {
                 return;
             }
 
-            if (!await lockOrderForStripePayment(clientSecret)) {
-                setError(t('paymentAmountChanged'));
+            const lock = await lockOrderForStripePayment(clientSecret);
+            if (!lock.ok) {
+                setError(lock.reason === 'refused' ? lock.message : t('paymentAmountChanged'));
                 return;
             }
             const returnPath = getPathname({href: `/order-confirmation/${order.code}`, locale});

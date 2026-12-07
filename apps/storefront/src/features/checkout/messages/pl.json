@@ -45,7 +45,6 @@
     "selectShippingMethod": "Wybierz sposób dostawy",
     "noShippingMethods": "Brak sposobów dostawy. Sprawdź adres.",
     "free": "GRATIS",
-    "continueToPayment": "Przejdź do płatności",
     "selectPaymentMethod": "Wybierz sposób płatności",
     "noPaymentMethods": "Brak sposobów płatności.",
     "continueToReview": "Przejdź do podsumowania",
@@ -68,6 +67,21 @@
     "toBeCalculated": "Do obliczenia",
     "total": "Razem",
     "item": "produkt",
-    "items": "produkty"
+    "items": "produkty",
+    "wantsInvoice": "Chcę fakturę",
+    "invoiceNip": "NIP *",
+    "invoiceNipRequired": "Podaj NIP",
+    "invalidNip": "Ten NIP jest nieprawidłowy. Sprawdź cyfry.",
+    "invoiceCompanyName": "Nazwa firmy *",
+    "invoiceCompanyNameRequired": "Podaj nazwę firmy",
+    "referralSource": "Skąd o nas wiesz? (nieobowiązkowe)",
+    "referralNone": "Nie podam",
+    "referral": {
+      "google": "Google",
+      "ad": "Reklama",
+      "referral": "Polecenie",
+      "other": "Inne"
+    },
+    "deliveryLimitExceeded": "Przy tej liczbie sztuk nie wysyłamy z dostawą. Napisz do nas albo wybierz odbiór osobisty."
   }
 }

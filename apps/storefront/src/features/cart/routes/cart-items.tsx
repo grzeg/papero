@@ -9,6 +9,7 @@ import {getTranslations} from 'next-intl/server';
 type ActiveOrder = {
     id: string;
     currencyCode: string;
+    totalQuantity: number;
     lines: Array<{
         id: string;
         quantity: number;
@@ -29,7 +30,10 @@ type ActiveOrder = {
     }>;
 };
 
-export async function CartItems({activeOrder}: { activeOrder: ActiveOrder | null }) {
+export async function CartItems({activeOrder, orderQuantityLimit}: {
+    activeOrder: ActiveOrder | null;
+    orderQuantityLimit?: number | null;
+}) {
     const t = await getTranslations('Cart');
     if (!activeOrder || activeOrder.lines.length === 0) {
         return (
@@ -118,6 +122,7 @@ export async function CartItems({activeOrder}: { activeOrder: ActiveOrder | null
                                         variant="ghost"
                                         size="icon"
                                         className="h-9 w-9 rounded-full transition-all duration-200 hover:bg-background"
+                                        disabled={orderQuantityLimit != null && activeOrder.totalQuantity >= orderQuantityLimit}
                                     >
                                         <Plus className="h-4 w-4"/>
                                     </Button>

@@ -2,6 +2,12 @@ import {graphql} from '@/platform/vendure/graphql';
 
 export const GetActiveOrderQuery = graphql(`
     query GetActiveOrder {
+        activeChannel {
+            customFields {
+                deliveryQuantityLimit
+                orderQuantityLimit
+            }
+        }
         activeOrder {
             id
             code
@@ -33,6 +39,10 @@ export const GetActiveOrderQuery = graphql(`
                             id
                             preview
                         }
+                        customFields {
+                            availability
+                            leadTimeDays
+                        }
                     }
                 }
                 unitPriceWithTax
@@ -63,6 +73,9 @@ export const AddToCartMutation = graphql(`
             ... on ErrorResult {
                 errorCode
                 message
+            }
+            ... on OrderInterceptorError {
+                interceptorError
             }
         }
     }
@@ -97,6 +110,9 @@ export const AdjustCartItemMutation = graphql(`
             ... on ErrorResult {
                 errorCode
                 message
+            }
+            ... on OrderInterceptorError {
+                interceptorError
             }
         }
     }

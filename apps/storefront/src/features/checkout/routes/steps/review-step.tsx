@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Loader2, MapPin, Truck, CreditCard, Edit, Mail } from 'lucide-react';
-import { useCheckout } from '../checkout-provider';
+import { useCheckout, PICKUP_METHOD_CODE } from '../checkout-provider';
 import { placeOrder as placeOrderAction } from '../actions';
 import { Price } from '@/features/pricing/price';
 import {useTranslations} from 'next-intl';
@@ -17,6 +17,9 @@ export default function ReviewStep({ onEditStep }: ReviewStepProps) {
   const { order, paymentMethods, selectedPaymentMethodCode } = useCheckout();
   const [loading, setLoading] = useState(false);
 
+  // W8: pickup needs no address.
+  const isPickup = order.shippingLines[0]?.shippingMethod.code === PICKUP_METHOD_CODE;
+  const missingAddress = !isPickup && !order.shippingAddress?.streetLine1;
   const selectedPaymentMethod = paymentMethods.find(
     (method) => method.code === selectedPaymentMethodCode
   );
@@ -67,12 +70,13 @@ export default function ReviewStep({ onEditStep }: ReviewStepProps) {
         )}
 
         {/* Shipping Address */}
+        {!isPickup && (
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             <MapPin className="h-5 w-5 text-muted-foreground" />
             <h4 className="font-medium">{t('shippingAddress')}</h4>
           </div>
-          {order.shippingAddress ? (
+          {order.shippingAddress?.streetLine1 ? (
             <div className="text-sm space-y-3">
               <div>
                 <p className="font-medium">{order.shippingAddress.fullName}</p>
@@ -99,6 +103,7 @@ export default function ReviewStep({ onEditStep }: ReviewStepProps) {
             <p className="text-sm text-muted-foreground">{t('noShippingAddress')}</p>
           )}
         </div>
+        )}
 
         {/* Delivery Method */}
         <div className="space-y-3">
@@ -161,7 +166,7 @@ export default function ReviewStep({ onEditStep }: ReviewStepProps) {
 
       <Button
         onClick={handlePlaceOrder}
-        disabled={loading || !order.shippingAddress || !order.shippingLines?.length || !selectedPaymentMethodCode}
+        disabled={loading || missingAddress || !order.shippingLines?.length || !selectedPaymentMethodCode}
         size="lg"
         className="w-full"
       >
@@ -169,7 +174,7 @@ export default function ReviewStep({ onEditStep }: ReviewStepProps) {
         {t('placeOrder')}
       </Button>
 
-      {(!order.shippingAddress || !order.shippingLines?.length || !selectedPaymentMethodCode) && (
+      {(missingAddress || !order.shippingLines?.length || !selectedPaymentMethodCode) && (
         <p className="text-sm text-destructive text-center">
           {t('completeAllSteps')}
         </p>

@@ -61,6 +61,10 @@
       "shipping": "Dostawa",
       "parcel": "Paczka kurierska",
       "pallet": "Paleta"
+    },
+    "leadTime": {
+      "none": "Wszystkie produkty są od ręki.",
+      "days": "Wysyłka całości, gdy wszystko będzie gotowe: do {days, plural, one {# dnia} other {# dni}} od zamówienia."
     }
   }
 }
