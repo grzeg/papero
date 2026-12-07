@@ -61,6 +61,10 @@
       "shipping": "Delivery",
       "parcel": "Parcel",
       "pallet": "Pallet"
+    },
+    "leadTime": {
+      "none": "All products are ready to ship.",
+      "days": "The whole order ships when everything is ready: up to {days, plural, one {# day} other {# days}} after ordering."
     }
   }
 }

@@ -17,6 +17,8 @@
     "remove": "Remove",
     "enterCode": "Enter code",
     "apply": "Apply",
-    "sku": "SKU: {sku}"
+    "sku": "SKU: {sku}",
+    "orderLimitReached": "An order can have at most {limit} items. For a larger order, contact us.",
+    "deliveryLimitExceeded": "We deliver at most {limit} items. Contact us or choose pickup."
   }
 }

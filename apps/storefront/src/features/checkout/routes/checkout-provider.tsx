@@ -3,6 +3,11 @@
 import { createContext, useContext, ReactNode, useState } from 'react';
 import { CheckoutOrder } from './types';
 
+/** Code of the pickup shipping method (W8), set by `npm run shipping:setup -w server`. */
+export const PICKUP_METHOD_CODE = 'pickup';
+/** Code of the courier shipping method (W7, W9). */
+export const COURIER_METHOD_CODE = 'courier';
+
 interface Country {
   id: string;
   code: string;

@@ -45,7 +45,6 @@
     "selectShippingMethod": "Select shipping method",
     "noShippingMethods": "No shipping methods available. Please check your address.",
     "free": "FREE",
-    "continueToPayment": "Continue to payment",
     "selectPaymentMethod": "Select payment method",
     "noPaymentMethods": "No payment methods available.",
     "continueToReview": "Continue to review",
@@ -68,6 +67,21 @@
     "toBeCalculated": "To be calculated",
     "total": "Total",
     "item": "item",
-    "items": "items"
+    "items": "items",
+    "wantsInvoice": "I need an invoice",
+    "invoiceNip": "Tax ID (NIP) *",
+    "invoiceNipRequired": "Enter the tax ID",
+    "invalidNip": "This tax ID is not valid. Check the digits.",
+    "invoiceCompanyName": "Company name *",
+    "invoiceCompanyNameRequired": "Enter the company name",
+    "referralSource": "How did you hear about us? (optional)",
+    "referralNone": "Prefer not to say",
+    "referral": {
+      "google": "Google",
+      "ad": "Advertisement",
+      "referral": "Recommendation",
+      "other": "Other"
+    },
+    "deliveryLimitExceeded": "We cannot deliver this many items. Contact us or choose pickup."
   }
 }

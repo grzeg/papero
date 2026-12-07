@@ -21,6 +21,7 @@ export async function Cart() {
     });
 
     const activeOrder = data.activeOrder;
+    const limits = data.activeChannel.customFields;
 
     if (!activeOrder || activeOrder.lines.length === 0) {
         return <CartItems activeOrder={null}/>;
@@ -28,10 +29,10 @@ export async function Cart() {
 
     return (
         <div className="grid lg:grid-cols-3 gap-8">
-            <CartItems activeOrder={activeOrder}/>
+            <CartItems activeOrder={activeOrder} orderQuantityLimit={limits?.orderQuantityLimit}/>
 
             <div className="lg:col-span-1">
-                <OrderSummary activeOrder={activeOrder}/>
+                <OrderSummary activeOrder={activeOrder} limits={limits}/>
                 <PromotionCode activeOrder={activeOrder}/>
             </div>
         </div>

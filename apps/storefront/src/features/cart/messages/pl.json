@@ -17,6 +17,8 @@
     "remove": "Usuń",
     "enterCode": "Wpisz kod",
     "apply": "Zastosuj",
-    "sku": "Kod: {sku}"
+    "sku": "Kod: {sku}",
+    "orderLimitReached": "Zamówienie może mieć najwyżej {limit} szt. Przy większym zamówieniu napisz do nas.",
+    "deliveryLimitExceeded": "Z dostawą wysyłamy najwyżej {limit} szt. Napisz do nas albo wybierz odbiór osobisty."
   }
 }

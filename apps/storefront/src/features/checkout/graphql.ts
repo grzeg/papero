@@ -15,6 +15,12 @@ export const GetActiveOrderForCheckoutQuery = graphql(`
             totalWithTax
             currencyCode
             couponCodes
+            customFields {
+                wantsInvoice
+                invoiceNip
+                invoiceCompanyName
+                referralSource
+            }
             customer {
                 id
                 firstName
@@ -47,6 +53,7 @@ export const GetActiveOrderForCheckoutQuery = graphql(`
             shippingLines {
                 shippingMethod {
                     id
+                    code
                     name
                     description
                 }
@@ -69,6 +76,10 @@ export const GetActiveOrderForCheckoutQuery = graphql(`
                         featuredAsset {
                             id
                             preview
+                        }
+                        customFields {
+                            availability
+                            leadTimeDays
                         }
                     }
                 }
@@ -276,5 +287,20 @@ export const SetCustomerForOrderMutation = graphql(`
 export const CreateStripePaymentIntentMutation = graphql(`
     mutation CreateStripePaymentIntent {
         createStripePaymentIntent
+    }
+`);
+
+export const SetOrderCustomFieldsMutation = graphql(`
+    mutation SetOrderCustomFields($input: UpdateOrderInput!) {
+        setOrderCustomFields(input: $input) {
+            __typename
+            ... on Order {
+                id
+            }
+            ... on ErrorResult {
+                errorCode
+                message
+            }
+        }
     }
 `);
