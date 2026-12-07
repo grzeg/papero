@@ -15,7 +15,8 @@
     "start:worker": "node ./dist/index-worker.js",
     "start": "vendure start all",
     "stripe:setup": "ts-node src/scripts/stripe-setup.ts",
-    "check-types": "tsc --noEmit"
+    "check-types": "tsc --noEmit",
+    "test": "node --test \"src/**/*.test.ts\""
   },
   "dependencies": {
     "@vendure-community/stripe-plugin": "2.0.0",
