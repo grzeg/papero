@@ -5,12 +5,15 @@ import {
     DefaultSearchPlugin,
     VendureConfig,
 } from '@vendure/core';
-import { defaultEmailHandlers, EmailPlugin, FileBasedTemplateLoader } from '@vendure/email-plugin';
+import { adminPasswordResetHandler, EmailPlugin, FileBasedTemplateLoader } from '@vendure/email-plugin';
 import { StripePlugin } from '@vendure-community/stripe-plugin';
 import { AssetServerPlugin } from '@vendure/asset-server-plugin';
 import { DashboardPlugin } from '@vendure/dashboard/plugin';
 import { GraphiqlPlugin } from '@vendure/graphiql-plugin';
 import { CatalogPlugin } from './plugins/catalog/catalog.plugin';
+import { OrderEmailsPlugin, orderEmailHandlers } from './plugins/order-emails/order-emails.plugin';
+import { OrderLifecyclePlugin } from './plugins/order-lifecycle/order-lifecycle.plugin';
+import { OrderPaymentPlugin } from './plugins/order-payment/order-payment.plugin';
 import { OrderRulesPlugin } from './plugins/order-rules/order-rules.plugin';
 import 'dotenv/config';
 import path from 'path';
@@ -70,6 +73,7 @@ export const config: VendureConfig = {
         GraphiqlPlugin.init(),
         CatalogPlugin,
         OrderRulesPlugin,
+        OrderLifecyclePlugin,
         AssetServerPlugin.init({
             route: 'assets',
             assetUploadDir: path.join(__dirname, '../static/assets'),
@@ -88,6 +92,8 @@ export const config: VendureConfig = {
                 allowed_payment_method_types: ['blik', 'p24'],
             }),
         }),
+        OrderPaymentPlugin,
+        OrderEmailsPlugin,
         DefaultSchedulerPlugin.init(),
         DefaultJobQueuePlugin.init({ useDatabaseForBuffer: true }),
         DefaultSearchPlugin.init({ bufferUpdates: false, indexStockStatus: true }),
@@ -99,25 +105,28 @@ export const config: VendureConfig = {
                 outputPath: path.join(__dirname, '../static/email/test-emails'),
                 route: 'mailbox',
             } : {
-                // No email transport is configured yet, so emails are written to this directory
-                // and not sent. Replace this with an SMTP, SES or other transport before you go
-                // live: https://docs.vendure.io/reference/core-plugins/email-plugin/
-                // This is the same directory that dev mode uses. Nothing serves it over HTTP.
-                transport: {
-                    type: 'file',
-                    outputPath: path.join(__dirname, '../static/email/test-emails'),
-                },
+                // W15: mail goes out through Resend over SMTP. Without a key it is only
+                // written to this directory, as in dev. Nothing serves the directory.
+                transport: process.env.RESEND_API_KEY
+                    ? {
+                        type: 'smtp',
+                        host: 'smtp.resend.com',
+                        port: 465,
+                        secure: true,
+                        auth: { user: 'resend', pass: process.env.RESEND_API_KEY },
+                    }
+                    : {
+                        type: 'file',
+                        outputPath: path.join(__dirname, '../static/email/test-emails'),
+                    },
             }),
-            handlers: defaultEmailHandlers,
+            // No customer accounts: only the admin reset handler is kept from the defaults.
+            handlers: [adminPasswordResetHandler, ...orderEmailHandlers],
             templateLoader: new FileBasedTemplateLoader(path.join(__dirname, '../static/email/templates')),
             globalTemplateVars: {
-                // The following variables will change depending on your storefront implementation.
-                // These point at the storefront created alongside this server, on the port it
-                // was assigned. Change them if you move the storefront elsewhere.
-                fromAddress: '"example" <noreply@example.com>',
-                verifyEmailAddressUrl: 'http://localhost:3001/verify',
-                passwordResetUrl: 'http://localhost:3001/reset-password',
-                changeEmailAddressUrl: 'http://localhost:3001/account/verify-email',
+                fromAddress: process.env.MAIL_FROM ?? '"Papero" <noreply@example.com>',
+                // Base of the links in mails. Locally the storefront runs on port 3001.
+                storefrontUrl: process.env.STOREFRONT_URL ?? 'http://localhost:3001',
                 // The URL of the password reset page of the Vendure Dashboard.
                 adminPasswordResetUrl: `http://localhost:${serverPort}/dashboard/reset-password`
             },

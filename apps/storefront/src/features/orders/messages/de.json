@@ -23,6 +23,14 @@
     "paymentPendingTitle": "Wir warten auf die Zahlungsbestätigung",
     "paymentPendingText": "Bestellung {code} ist noch nicht bezahlt. Diese Seite wird aktualisiert, sobald der Zahlungsanbieter die Zahlung bestätigt.",
     "backToCheckout": "Zahlung fehlgeschlagen? Zurück zur Kasse",
-    "deliveryMethod": "Versandart"
+    "deliveryMethod": "Versandart",
+    "payTitle": "Bestellung wartet auf Zahlung",
+    "payText": "Bestellung {code} ist noch nicht bezahlt. Bezahle, damit wir sie bearbeiten.",
+    "payButton": "Bezahlen",
+    "payLoading": "Zahlung wird geladen",
+    "payUnavailable": "Die Zahlung ist gerade nicht verfügbar.",
+    "payFailed": "Zahlung fehlgeschlagen. Bitte versuche es erneut.",
+    "cancelledTitle": "Bestellung storniert",
+    "cancelledText": "Bestellung {code} wurde storniert und kann nicht mehr bezahlt werden. Eingehendes Geld erstatten wir vollständig. Bitte bestelle neu."
   }
 }

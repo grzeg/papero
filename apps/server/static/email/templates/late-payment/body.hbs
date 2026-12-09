@@ -1,0 +1,14 @@
+{{> header title="Wpłata po anulowaniu zamówienia" }}
+
+<mj-section>
+    <mj-column>
+        <mj-text>
+            <p>Dzień dobry {{ order.customer.firstName }},</p>
+            <p>Twoja wpłata do zamówienia <strong>{{ order.code }}</strong> dotarła do nas, ale zamówienie nie może zostać opłacone. Jest anulowane albo kwota się nie zgadza.</p>
+            <p>Zwrócimy całą kwotę na to samo źródło płatności. Zwykle trwa to kilka dni roboczych.</p>
+            <p>Jeśli nadal chcesz kupić ten produkt, złóż nowe zamówienie.</p>
+        </mj-text>
+    </mj-column>
+</mj-section>
+
+{{> footer }}

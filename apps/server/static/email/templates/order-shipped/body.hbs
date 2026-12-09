@@ -1,0 +1,17 @@
+{{> header title="Zamówienie wysłane" }}
+
+<mj-section>
+    <mj-column>
+        <mj-text>
+            <p>Dzień dobry {{ order.customer.firstName }},</p>
+            <p>Zamówienie <strong>{{ order.code }}</strong> zostało wysłane.</p>
+            {{#if trackingCode}}<p>Numer przesyłki: <strong>{{ trackingCode }}</strong></p>{{/if}}
+        </mj-text>
+        {{#if trackingUrl}}
+        <mj-button href="{{ trackingUrl }}">Śledź przesyłkę</mj-button>
+        {{/if}}
+        <mj-button href="{{ storefrontUrl }}/pl/order-confirmation/{{ order.code }}" background-color="#555">Zobacz zamówienie</mj-button>
+    </mj-column>
+</mj-section>
+
+{{> footer }}

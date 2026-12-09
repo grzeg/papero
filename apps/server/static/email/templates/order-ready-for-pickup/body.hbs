@@ -1,0 +1,14 @@
+{{> header title="Zamówienie gotowe do odbioru" }}
+
+<mj-section>
+    <mj-column>
+        <mj-text>
+            <p>Dzień dobry {{ order.customer.firstName }},</p>
+            <p>Zamówienie <strong>{{ order.code }}</strong> jest gotowe do odbioru osobistego.</p>
+            <p>Przy odbiorze podaj numer zamówienia.</p>
+        </mj-text>
+        <mj-button href="{{ storefrontUrl }}/pl/order-confirmation/{{ order.code }}">Zobacz zamówienie</mj-button>
+    </mj-column>
+</mj-section>
+
+{{> footer }}

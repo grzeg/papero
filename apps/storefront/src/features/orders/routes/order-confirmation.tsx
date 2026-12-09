@@ -11,14 +11,7 @@ import {getTranslations} from 'next-intl/server';
 import {query} from '@/platform/vendure/api';
 import {graphql} from '@/platform/vendure/graphql';
 import {PaymentPending} from './payment-pending';
-
-const GetPendingOrderQuery = graphql(`
-    query GetPendingOrder {
-        activeOrder {
-            code
-        }
-    }
-`);
+import {PayOrder} from './pay-order';
 
 const GetOrderByCodeQuery = graphql(`
     query GetOrderByCode($code: String!) {
@@ -66,25 +59,55 @@ const GetOrderByCodeQuery = graphql(`
 
 interface OrderConfirmationProps {
     paramsPromise: Promise<{ locale: string; code: string }>;
+    searchParamsPromise: Promise<{ payment_intent?: string | string[] }>;
 }
 
-export async function OrderConfirmation({paramsPromise}: OrderConfirmationProps) {
+export async function OrderConfirmation({paramsPromise, searchParamsPromise}: OrderConfirmationProps) {
     const {code} = await paramsPromise;
+    const {payment_intent: returnedFromPayment} = await searchParamsPromise;
     const locale = await getRouteLocale();
     const t = await getTranslations({locale, namespace: 'OrderConfirmation'});
-
-    // Zamówienie wciąż aktywne, czyli bez wpłaty. Gość i tak nie odczyta go
-    // przez orderByCode, dopóki nie zostanie złożone.
-    const {data: pending} = await query(GetPendingOrderQuery, {}, {useAuthToken: true});
-    if (pending.activeOrder?.code === code) {
-        return <PaymentPending code={code}/>;
-    }
 
     const {data} = await query(GetOrderByCodeQuery, {code}, {useAuthToken: true});
     const order = data.orderByCode;
 
     if (!order) {
         notFound();
+    }
+
+    // Sam powrót z płatności niczego nie opłaca (W12): czekamy na webhook.
+    if (order.state === 'ArrangingPayment' && returnedFromPayment) {
+        return <PaymentPending code={code}/>;
+    }
+
+    // Okno płatności zamknięte albo link z maila (W12).
+    if (order.state === 'ArrangingPayment') {
+        const publishableKey = process.env.STRIPE_PUBLISHABLE_KEY;
+        return (
+            <div className="container mx-auto px-4 py-16 max-w-xl space-y-6">
+                <div className="space-y-2 text-center">
+                    <h1 className="text-3xl font-bold">{t('payTitle')}</h1>
+                    <p className="text-muted-foreground">{t('payText', {code})}</p>
+                    <p className="text-lg font-semibold">
+                        <Price value={order.totalWithTax} currencyCode={order.currencyCode}/>
+                    </p>
+                </div>
+                {publishableKey
+                    ? <PayOrder code={code} publishableKey={publishableKey}/>
+                    : <p role="alert" className="text-sm text-destructive">{t('payUnavailable')}</p>}
+            </div>
+        );
+    }
+
+    // Link do zapłaty nie działa po anulowaniu (W12).
+    if (order.state === 'Cancelled') {
+        return (
+            <div className="container mx-auto px-4 py-16 max-w-xl text-center space-y-6">
+                <h1 className="text-3xl font-bold">{t('cancelledTitle')}</h1>
+                <p className="text-muted-foreground">{t('cancelledText', {code})}</p>
+                <Button nativeButton={false} render={<Link href="/"/>}>{t('continueShopping')}</Button>
+            </div>
+        );
     }
 
     return (

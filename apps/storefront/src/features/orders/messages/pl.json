@@ -23,6 +23,14 @@
     "paymentPendingTitle": "Czekamy na potwierdzenie wpłaty",
     "paymentPendingText": "Zamówienie {code} nie jest jeszcze opłacone. Ta strona odświeży się po potwierdzeniu od operatora płatności.",
     "backToCheckout": "Płatność się nie udała? Wróć do zamówienia",
-    "deliveryMethod": "Sposób dostawy"
+    "deliveryMethod": "Sposób dostawy",
+    "payTitle": "Zamówienie czeka na wpłatę",
+    "payText": "Zamówienie {code} nie jest opłacone. Zapłać, a przyjmiemy je do realizacji.",
+    "payButton": "Zapłać",
+    "payLoading": "Ładowanie płatności",
+    "payUnavailable": "Płatność jest teraz niedostępna.",
+    "payFailed": "Płatność się nie udała. Spróbuj ponownie.",
+    "cancelledTitle": "Zamówienie anulowane",
+    "cancelledText": "Zamówienie {code} zostało anulowane i nie można go opłacić. Jeśli wpłacisz pieniądze, oddamy całość. Złóż nowe zamówienie."
   }
 }
