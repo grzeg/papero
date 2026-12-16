@@ -23,6 +23,14 @@
     "paymentPendingTitle": "Waiting for payment confirmation",
     "paymentPendingText": "Order {code} is not paid yet. This page will update once the payment provider confirms the payment.",
     "backToCheckout": "Payment failed? Return to checkout",
-    "deliveryMethod": "Delivery method"
+    "deliveryMethod": "Delivery method",
+    "payTitle": "Order awaiting payment",
+    "payText": "Order {code} is not paid yet. Pay to have it processed.",
+    "payButton": "Pay",
+    "payLoading": "Loading payment",
+    "payUnavailable": "Payment is unavailable right now.",
+    "payFailed": "Payment failed. Please try again.",
+    "cancelledTitle": "Order cancelled",
+    "cancelledText": "Order {code} was cancelled and can no longer be paid. If money reaches us, we refund it in full. Please place a new order."
   }
 }
