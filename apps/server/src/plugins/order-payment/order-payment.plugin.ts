@@ -116,7 +116,8 @@ export class PaymentWatcher implements OnApplicationBootstrap {
         const intent = event.data.object as { id: string; metadata: { orderCode?: string } };
         const orderCode = intent.metadata.orderCode;
         if (!orderCode) return;
-        const order = await this.connection.getRepository(ctx, Order).findOne({ where: { code: orderCode }, relations: { customer: true } });
+        // Loaded with its lines: the email event serialises the whole order.
+        const order = await this.orderService.findOneByCode(ctx, orderCode);
         if (!order) return;
         const payment = await this.connection
             .getRepository(ctx, Payment)

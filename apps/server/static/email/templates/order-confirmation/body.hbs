@@ -57,11 +57,11 @@
     </mj-column>
     <mj-column>
         <mj-text css-class="callout-large"><strong>Data</strong></mj-text>
-        <mj-text css-class="callout-small">{{ formatDate order.orderPlacedAt }}</mj-text>
+        <mj-text css-class="callout-small">{{ formatDate order.orderPlacedAt 'dd.mm.yyyy' }}</mj-text>
     </mj-column>
     <mj-column>
         <mj-text css-class="callout-large"><strong>Razem</strong></mj-text>
-        <mj-text css-class="callout-small">{{ formatMoney order.total order.currencyCode 'pl' }}</mj-text>
+        <mj-text css-class="callout-small">{{ formatMoney order.totalWithTax order.currencyCode 'pl' }}</mj-text>
     </mj-column>
 </mj-section>
 
