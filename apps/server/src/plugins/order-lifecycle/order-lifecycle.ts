@@ -13,6 +13,8 @@ export function isHoldExpired(heldAt: Date | null | undefined, now: Date): boole
 export interface FulfilmentContext {
     isPickup: boolean;
     fromState: string;
+    /** When the goods reached the customer. Delivery needs it before the order is closed. */
+    deliveredAt?: Date | null;
 }
 
 /**
@@ -20,7 +22,7 @@ export interface FulfilmentContext {
  * The state map already allows both only after payment; this keeps each order on its own path.
  * Returns a message when the move is not allowed.
  */
-export function fulfilmentProblem(toState: string, { isPickup, fromState }: FulfilmentContext): string | undefined {
+export function fulfilmentProblem(toState: string, { isPickup, fromState, deliveredAt }: FulfilmentContext): string | undefined {
     if (toState === 'ReadyForPickup' && !isPickup) {
         return 'Tylko zamówienie z odbiorem osobistym może być gotowe do odbioru.';
     }
@@ -29,6 +31,9 @@ export function fulfilmentProblem(toState: string, { isPickup, fromState }: Fulf
     }
     if (toState === 'Delivered' && fromState !== 'Shipped' && fromState !== 'ReadyForPickup') {
         return 'Zamówienie kończy się po wysłaniu albo po wydaniu z odbioru.';
+    }
+    if (toState === 'Delivered' && !isPickup && !deliveredAt) {
+        return 'Wpisz datę doręczenia, zanim zakończysz zamówienie.';
     }
     return undefined;
 }

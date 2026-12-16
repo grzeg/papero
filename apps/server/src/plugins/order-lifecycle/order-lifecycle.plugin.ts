@@ -30,6 +30,8 @@ declare module '@vendure/core/dist/entity/custom-entity-fields' {
     interface CustomOrderFields {
         /** When the stock of this order was taken. Empty when no stock is held. */
         stockHeldAt: Date | null;
+        /** W13: the day the customer got the goods (delivery) or took them (pickup). */
+        deliveredAt: Date | null;
     }
 }
 
@@ -69,11 +71,19 @@ export const orderLifecycleProcess: OrderProcess<'ReadyForPickup'> = {
     },
     async onTransitionStart(fromState, toState, { ctx, order }) {
         if (!['ReadyForPickup', 'Shipped', 'PartiallyShipped', 'Delivered'].includes(toState)) return;
-        return fulfilmentProblem(toState, { fromState, isPickup: await isPickupOrder(order, ctx) });
+        return fulfilmentProblem(toState, {
+            fromState,
+            isPickup: await isPickupOrder(order, ctx),
+            deliveredAt: order.customFields.deliveredAt,
+        });
     },
     async onTransitionEnd(fromState, toState, { ctx, order }) {
         if (toState === 'ArrangingPayment' && fromState === 'AddingItems') {
             order.customFields.stockHeldAt = new Date();
+        }
+        // Pickup is closed at the handover, so that moment is the date.
+        if (toState === 'Delivered' && !order.customFields.deliveredAt) {
+            order.customFields.deliveredAt = new Date();
         }
         if (fromState === 'ArrangingPayment' && (toState === 'AddingItems' || toState === 'Cancelled')) {
             await stockMovements.createReleasesForOrderLines(
@@ -123,6 +133,13 @@ export const cancelUnpaidOrdersTask = new ScheduledTask({
             readonly: true,
             label: pl('Sztuki zajęte od'),
             description: pl('Od tej chwili liczy się 48 godzin na wpłatę.'),
+        });
+        config.customFields.Order.push({
+            name: 'deliveredAt',
+            type: 'datetime',
+            nullable: true,
+            label: pl('Data doręczenia'),
+            description: pl('Przy dostawie wpisz datę przed zakończeniem zamówienia. Przy odbiorze uzupełni się sama.'),
         });
         config.orderOptions.stockAllocationStrategy = new HoldStockAtPaymentStrategy();
         config.orderOptions.process.push(orderLifecycleProcess);
