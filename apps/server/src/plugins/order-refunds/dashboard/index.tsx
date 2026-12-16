@@ -83,13 +83,8 @@ function RefundForm({ order, refunds }: { order: OrderView; refunds: Refund[] })
     const refundedOf = (id: string) => refunds.filter(refund => refund.orderLineId === id);
 
     return (
-        <form
-            className="space-y-3"
-            onSubmit={event => {
-                event.preventDefault();
-                save.mutate({ orderLineId: lineId, quantity: Number(quantity), amount: toMinorUnits(amount), restock });
-            }}
-        >
+        // Not a <form>: the order page already wraps blocks in one, and nested forms are invalid.
+        <div className="space-y-3">
             <div className="space-y-1">
                 <Label htmlFor="refund-line">Pozycja</Label>
                 <select
@@ -133,13 +128,19 @@ function RefundForm({ order, refunds }: { order: OrderView; refunds: Refund[] })
                 <Checkbox id="refund-restock" checked={restock} onCheckedChange={value => setRestock(value === true)} />
                 <Label htmlFor="refund-restock">Sztuki wracają do oferty</Label>
             </div>
-            <Button type="submit" disabled={save.isPending || !lineId || !amount}>
+            <Button
+                type="button"
+                disabled={save.isPending || !lineId || !amount}
+                onClick={() =>
+                    save.mutate({ orderLineId: lineId, quantity: Number(quantity), amount: toMinorUnits(amount), restock })
+                }
+            >
                 Zapisz zwrot
             </Button>
             <p className="text-muted-foreground text-xs">
                 Najpierw zwróć pieniądze w panelu operatora płatności, potem zapisz je tutaj.
             </p>
-        </form>
+        </div>
     );
 }
 
