@@ -15,6 +15,7 @@ import { CatalogPlugin } from './plugins/catalog/catalog.plugin';
 import { OrderEmailsPlugin, orderEmailHandlers } from './plugins/order-emails/order-emails.plugin';
 import { OrderLifecyclePlugin } from './plugins/order-lifecycle/order-lifecycle.plugin';
 import { OrderPaymentPlugin } from './plugins/order-payment/order-payment.plugin';
+import { OrderRefundsPlugin } from './plugins/order-refunds/order-refunds.plugin';
 import { OrderRulesPlugin } from './plugins/order-rules/order-rules.plugin';
 import 'dotenv/config';
 import path from 'path';
@@ -98,6 +99,7 @@ export const config: VendureConfig = {
             }),
         }),
         OrderPaymentPlugin,
+        OrderRefundsPlugin,
         OrderEmailsPlugin,
         DefaultSchedulerPlugin.init(),
         DefaultJobQueuePlugin.init({ useDatabaseForBuffer: true }),

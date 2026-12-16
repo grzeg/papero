@@ -23,7 +23,16 @@ test('W13: ready for pickup only for pickup, shipping only for delivery', () => 
 });
 
 test('W13: done only after shipping or handover', () => {
-    assert.equal(fulfilmentProblem('Delivered', { isPickup: false, fromState: 'Shipped' }), undefined);
+    assert.equal(
+        fulfilmentProblem('Delivered', { isPickup: false, fromState: 'Shipped', deliveredAt: at('2026-12-05T10:00:00Z') }),
+        undefined,
+    );
     assert.equal(fulfilmentProblem('Delivered', { isPickup: true, fromState: 'ReadyForPickup' }), undefined);
     assert.ok(fulfilmentProblem('Delivered', { isPickup: false, fromState: 'PaymentSettled' }));
+});
+
+test('W13: delivery is closed with a delivery date, pickup without one', () => {
+    assert.match(fulfilmentProblem('Delivered', { isPickup: false, fromState: 'Shipped' }) ?? '', /datę doręczenia/);
+    assert.match(fulfilmentProblem('Delivered', { isPickup: false, fromState: 'Shipped', deliveredAt: null }) ?? '', /datę/);
+    assert.equal(fulfilmentProblem('Delivered', { isPickup: true, fromState: 'ReadyForPickup' }), undefined);
 });
