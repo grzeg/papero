@@ -9,7 +9,7 @@ import {refreshPayment} from './refresh-payment';
 
 const REFRESH_MS = 3000;
 
-/** Powrót z płatności przed webhookiem. Sam powrót niczego nie opłaca (W12). */
+/** Back from payment before the webhook. Returning alone pays nothing (W12). */
 export function PaymentPending({code}: {code: string}) {
     const t = useTranslations('OrderConfirmation');
 

@@ -82,9 +82,9 @@ export async function transitionToArrangingPayment(): Promise<string | null> {
 }
 
 /**
- * Tworzy PaymentIntent dla aktywnego zamówienia albo zwraca istniejący dla tej
- * samej kwoty. Formularz potrzebuje go od razu, bo BLIK nie działa w Payment
- * Element bez gotowego PaymentIntent. Zamówienia jeszcze nie blokuje.
+ * Creates a PaymentIntent for the active order, or returns the existing one for
+ * the same amount. The form needs it up front, because BLIK does not work in the
+ * Payment Element without one. Does not lock the order yet.
  */
 export async function createStripePaymentIntent() {
     const result = await mutate(CreateStripePaymentIntentMutation, {}, {useAuthToken: true});
@@ -93,8 +93,8 @@ export async function createStripePaymentIntent() {
 }
 
 /**
- * Blokuje zamówienie przed płatnością. Zwraca false, gdy kwota zmieniła się od
- * wyświetlenia formularza. Wpłaty nie dodaje: robi to dopiero webhook Stripe.
+ * Locks the order before payment. Returns false if the amount changed since the
+ * form was shown. Does not add the payment: only the Stripe webhook does that.
  */
 export async function lockOrderForStripePayment(
     clientSecret: string,

@@ -1,28 +1,24 @@
 import {
-    CustomOrderStates,
-    ID,
     Injector,
     LanguageCode,
-    Logger,
     Order,
     OrderProcess,
     OrderService,
-    Payment,
+    OrderState,
     PluginCommonModule,
-    ProductVariant,
-    ProductVariantService,
-    RequestContext,
+    RequestContextService,
     ScheduledTask,
     ShippingMethod,
     StockAllocationStrategy,
-    StockLevelService,
+    StockMovementService,
     TransactionalConnection,
     VendurePlugin,
-    OrderState,
+    isGraphQlErrorResult,
+    Logger,
 } from '@vendure/core';
-import { In, LessThanOrEqual } from 'typeorm';
+import { LessThanOrEqual } from 'typeorm';
 import { PICKUP_METHOD_CODE } from '../order-rules/order-rules';
-import { fulfilmentProblem, StockDemand, stockProblem, UNPAID_ORDER_HOURS } from './order-lifecycle';
+import { fulfilmentProblem, HOLD_HOURS } from './order-lifecycle';
 
 declare module '@vendure/core' {
     interface CustomOrderStates {
@@ -32,144 +28,103 @@ declare module '@vendure/core' {
 
 declare module '@vendure/core/dist/entity/custom-entity-fields' {
     interface CustomOrderFields {
-        awaitingPaymentSince: Date | null;
+        /** When the stock of this order was taken. Empty when no stock is held. */
+        stockHeldAt: Date | null;
     }
 }
 
-const LOG_CONTEXT = 'OrderLifecycle';
+const pl = (value: string) => [{ languageCode: LanguageCode.pl, value }];
+const loggerCtx = 'OrderLifecyclePlugin';
 
 let connection: TransactionalConnection;
-let stockLevelService: StockLevelService;
-let productVariantService: ProductVariantService;
-let orderService: OrderService;
+let stockMovements: StockMovementService;
 
 /**
- * W4: the unit is taken when the customer sends the order to payment, not
- * when the money arrives. The later payment step must not take it again.
+ * W4: stock is taken when the customer goes to payment, not when the payment arrives.
+ * Vendure locks the stock rows and checks the stock in the same transaction, so of two
+ * customers after the last piece only one passes.
  */
-export class AllocateOnPaymentStartStrategy implements StockAllocationStrategy {
-    shouldAllocateStock(_ctx: RequestContext, fromState: OrderState, toState: OrderState) {
+export class HoldStockAtPaymentStrategy implements StockAllocationStrategy {
+    shouldAllocateStock(_ctx: unknown, fromState: OrderState, toState: OrderState) {
         return fromState === 'AddingItems' && toState === 'ArrangingPayment';
     }
 }
 
-/**
- * Gives back the units of an order that waited too long for payment.
- * Vendure refuses to cancel an order it still counts as a cart, so the order
- * is closed first. A payment that arrives later is handled in stage 5.
- */
-async function cancelUnpaidOrder(ctx: RequestContext, orderId: ID): Promise<boolean> {
-    return connection.withTransaction(ctx, async txCtx => {
-        const orders = connection.getRepository(txCtx, Order);
-        const order = await orders.findOne({ where: { id: orderId }, lock: { mode: 'pessimistic_write' } });
-        // Paid or cancelled while we waited for the lock.
-        if (!order || order.state !== 'ArrangingPayment') return false;
-        await orders.update(order.id, { active: false });
-        const result = await orderService.cancelOrder(txCtx, {
-            orderId: order.id,
-            reason: `Brak wpłaty przez ${UNPAID_ORDER_HOURS} godziny`,
-        });
-        if ('errorCode' in result) throw new Error(`${result.errorCode}: ${result.message}`);
-        return true;
-    });
+async function isPickupOrder(order: Order, ctx: Parameters<typeof connection.getRepository>[0]) {
+    const methodId = order.shippingLines?.[0]?.shippingMethodId;
+    if (!methodId) return false;
+    const method = await connection.getRepository(ctx, ShippingMethod).findOne({ where: { id: methodId } });
+    return method?.code === PICKUP_METHOD_CODE;
 }
 
-/** W4, W13: orders left unpaid for 48 hours become "cancelled" and free their units. */
+/** W4, W13: hold the stock on the way to payment, give it back when the order leaves payment unpaid. */
+export const orderLifecycleProcess: OrderProcess<'ReadyForPickup'> = {
+    transitions: {
+        PaymentSettled: { to: ['ReadyForPickup'], mergeStrategy: 'merge' },
+        ReadyForPickup: { to: ['Delivered', 'Cancelled'] },
+    },
+    init(injector: Injector) {
+        connection = injector.get(TransactionalConnection);
+        stockMovements = injector.get(StockMovementService);
+    },
+    async onTransitionStart(fromState, toState, { ctx, order }) {
+        if (!['ReadyForPickup', 'Shipped', 'PartiallyShipped', 'Delivered'].includes(toState)) return;
+        return fulfilmentProblem(toState, { fromState, isPickup: await isPickupOrder(order, ctx) });
+    },
+    async onTransitionEnd(fromState, toState, { ctx, order }) {
+        if (toState === 'ArrangingPayment' && fromState === 'AddingItems') {
+            order.customFields.stockHeldAt = new Date();
+        }
+        if (fromState === 'ArrangingPayment' && (toState === 'AddingItems' || toState === 'Cancelled')) {
+            await stockMovements.createReleasesForOrderLines(
+                ctx,
+                order.lines.map(line => ({ orderLineId: line.id, quantity: line.quantity })),
+            );
+            order.customFields.stockHeldAt = null;
+        }
+    },
+};
+
+/** W4, W13: an order that reached payment and got no payment in 48 hours is cancelled and its stock freed. */
 export const cancelUnpaidOrdersTask = new ScheduledTask({
     id: 'cancel-unpaid-orders',
-    description: `Anuluje zamówienia bez wpłaty po ${UNPAID_ORDER_HOURS} godzinach`,
+    description: `Cancels unpaid orders after ${HOLD_HOURS} hours and releases the stock`,
     schedule: cron => cron.every(10).minutes(),
-    preventOverlap: true,
-    async execute({ scheduledContext: ctx }) {
-        const limit = new Date(Date.now() - UNPAID_ORDER_HOURS * 60 * 60 * 1000);
-        const expired = await connection.getRepository(ctx, Order).find({
-            select: { id: true },
-            where: { state: 'ArrangingPayment', customFields: { awaitingPaymentSince: LessThanOrEqual(limit) } },
+    async execute({ injector }) {
+        const ctx = await injector.get(RequestContextService).create({ apiType: 'admin' });
+        const db = injector.get(TransactionalConnection);
+        const orders = injector.get(OrderService);
+        const cutoff = new Date(Date.now() - HOLD_HOURS * 60 * 60 * 1000);
+        const expired = await db.getRepository(ctx, Order).find({
+            where: { state: 'ArrangingPayment', customFields: { stockHeldAt: LessThanOrEqual(cutoff) } },
+            select: { id: true, code: true },
         });
         let cancelled = 0;
-        for (const { id } of expired) {
-            try {
-                if (await cancelUnpaidOrder(ctx, id)) cancelled++;
-            } catch (error) {
-                // One bad order must not stop the others. It is tried again on the next run.
-                Logger.error(`Order ${id} not cancelled: ${(error as Error).message}`, LOG_CONTEXT);
+        for (const { id, code } of expired) {
+            // One transaction per order, so a failure leaves the others untouched.
+            const result = await db.withTransaction(ctx, txCtx => orders.transitionToState(txCtx, id, 'Cancelled'));
+            if (isGraphQlErrorResult(result)) {
+                Logger.error(`Order ${code} was not cancelled: ${result.message}`, loggerCtx);
+            } else {
+                cancelled++;
             }
         }
         return { cancelled };
     },
 });
 
-async function stockDemandOf(ctx: RequestContext, order: Order): Promise<StockDemand[]> {
-    const variantIds = order.lines.map(line => line.productVariantId);
-    if (!variantIds.length) return [];
-    // Lock first, so two orders for the last unit are checked one after the other.
-    await stockLevelService.lockStockLevelsForVariants(ctx, variantIds);
-    const variants = await connection.getRepository(ctx, ProductVariant).find({ where: { id: In(variantIds) } });
-    const byId = new Map(variants.map(variant => [String(variant.id), variant]));
-    const demand: StockDemand[] = [];
-    for (const line of order.lines) {
-        const variant = byId.get(String(line.productVariantId));
-        if (!variant) continue;
-        demand.push({
-            variantId: String(variant.id),
-            name: variant.name,
-            quantity: line.quantity,
-            saleable: await productVariantService.getSaleableStockLevel(ctx, variant),
-        });
-    }
-    return demand;
-}
-
-/** W4, W13, W14: states around payment, the unit and fulfilment. */
-export const orderLifecycleProcess: OrderProcess<keyof CustomOrderStates> = {
-    transitions: {
-        // W14: after the order goes to payment its lines and prices stay as they are.
-        ArrangingPayment: { to: ['PaymentAuthorized', 'PaymentSettled', 'Cancelled'], mergeStrategy: 'replace' },
-        PaymentSettled: { to: ['ReadyForPickup'] },
-        ReadyForPickup: { to: ['Delivered', 'Cancelled'] },
-    },
-    init(injector: Injector) {
-        connection = injector.get(TransactionalConnection);
-        stockLevelService = injector.get(StockLevelService);
-        productVariantService = injector.get(ProductVariantService);
-        orderService = injector.get(OrderService);
-    },
-    async onTransitionStart(fromState, toState, { ctx, order }) {
-        if (fromState === 'AddingItems' && toState === 'ArrangingPayment') {
-            return stockProblem(await stockDemandOf(ctx, order));
-        }
-        if (toState !== 'Shipped' && toState !== 'PartiallyShipped' && toState !== 'ReadyForPickup') return;
-        const methodId = order.shippingLines?.[0]?.shippingMethodId;
-        const method = methodId
-            ? await connection.getRepository(ctx, ShippingMethod).findOne({ where: { id: methodId } })
-            : null;
-        const settled = await connection
-            .getRepository(ctx, Payment)
-            .count({ where: { order: { id: order.id }, state: 'Settled' } });
-        return fulfilmentProblem({ toState, isPickup: method?.code === PICKUP_METHOD_CODE, isPaid: settled > 0 });
-    },
-    onTransitionEnd(fromState, toState, { order }) {
-        // Saved by Vendure together with the new state.
-        if (fromState === 'AddingItems' && toState === 'ArrangingPayment') {
-            order.customFields.awaitingPaymentSince = new Date();
-        }
-    },
-};
-
-const pl = (value: string) => [{ languageCode: LanguageCode.pl, value }];
-
 @VendurePlugin({
     imports: [PluginCommonModule],
     configuration: config => {
         config.customFields.Order.push({
-            name: 'awaitingPaymentSince',
+            name: 'stockHeldAt',
             type: 'datetime',
             nullable: true,
-            public: false,
             readonly: true,
-            label: pl('Czeka na wpłatę od'),
+            label: pl('Sztuki zajęte od'),
+            description: pl('Od tej chwili liczy się 48 godzin na wpłatę.'),
         });
-        config.orderOptions.stockAllocationStrategy = new AllocateOnPaymentStartStrategy();
+        config.orderOptions.stockAllocationStrategy = new HoldStockAtPaymentStrategy();
         config.orderOptions.process.push(orderLifecycleProcess);
         config.schedulerOptions.tasks.push(cancelUnpaidOrdersTask);
         return config;

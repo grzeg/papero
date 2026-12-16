@@ -1,6 +1,6 @@
 import type {CollectionConfig} from 'payload';
 
-// Konta do panelu treści (/admin). To nie są konta klientów sklepu.
+// Accounts for the content admin (/admin). These are not shop customer accounts.
 export const Users: CollectionConfig = {
     slug: 'users',
     admin: {

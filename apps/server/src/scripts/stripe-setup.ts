@@ -11,15 +11,15 @@ import {
 import { config } from '../vendure-config';
 
 /**
- * Tworzy albo aktualizuje metodę płatności "stripe" na kanale domyślnym,
- * z kluczami z .env. Ustawia też kanał domyślny na PLN i polski, bo BLIK i
- * Przelewy24 działają tylko w PLN. Można uruchamiać wielokrotnie.
+ * Creates or updates the "stripe" payment method on the default channel,
+ * with the keys from .env. Also sets the default channel to PLN and Polish,
+ * because BLIK and Przelewy24 work only in PLN. Safe to rerun.
  */
 async function setupStripe() {
     const apiKey = process.env.STRIPE_SECRET_KEY;
     const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
     if (!apiKey?.startsWith('sk_test_') || !webhookSecret?.startsWith('whsec_')) {
-        throw new Error('Ustaw w apps/server/.env testowy STRIPE_SECRET_KEY (sk_test_...) i STRIPE_WEBHOOK_SECRET (whsec_...)');
+        throw new Error('Set a test STRIPE_SECRET_KEY (sk_test_...) and STRIPE_WEBHOOK_SECRET (whsec_...) in apps/server/.env');
     }
 
     const { app } = await bootstrapWorker(config);
@@ -42,7 +42,7 @@ async function setupStripe() {
             code: 'stripe',
             enabled: true,
             handler: {
-                code: 'stripe', // kod handlera z wtyczki Stripe
+                code: 'stripe', // handler code from the Stripe plugin
                 arguments: [
                     { name: 'apiKey', value: apiKey },
                     { name: 'webhookSecret', value: webhookSecret },
@@ -60,7 +60,7 @@ async function setupStripe() {
         } else {
             await paymentMethods.create(ctx, input);
         }
-        console.log('Metoda płatności "stripe" zapisana.');
+        console.log('Payment method "stripe" saved.');
     } finally {
         await app.close();
     }

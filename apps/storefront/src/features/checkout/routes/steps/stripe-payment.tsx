@@ -82,7 +82,7 @@ function StripeForm({clientSecret}: {clientSecret: string}) {
                 return;
             }
             const returnPath = getPathname({href: `/order-confirmation/${order.code}`, locale});
-            // Przy powodzeniu przeglądarka przechodzi na return_url.
+            // On success the browser goes to return_url.
             const result = await stripe.confirmPayment({
                 elements,
                 confirmParams: {return_url: new URL(returnPath, window.location.origin).href},
