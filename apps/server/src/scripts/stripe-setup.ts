@@ -18,8 +18,11 @@ import { config } from '../vendure-config';
 async function setupStripe() {
     const apiKey = process.env.STRIPE_SECRET_KEY;
     const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
-    if (!apiKey?.startsWith('sk_test_') || !webhookSecret?.startsWith('whsec_')) {
-        throw new Error('Set a test STRIPE_SECRET_KEY (sk_test_...) and STRIPE_WEBHOOK_SECRET (whsec_...) in apps/server/.env');
+    // Locally only test keys, so a live key never ends up in a dev database. On the server only live keys.
+    const isDev = process.env.APP_ENV === 'dev';
+    const keyPrefix = isDev ? 'sk_test_' : 'sk_live_';
+    if (!apiKey?.startsWith(keyPrefix) || !webhookSecret?.startsWith('whsec_')) {
+        throw new Error(`Set STRIPE_SECRET_KEY (${keyPrefix}...) and STRIPE_WEBHOOK_SECRET (whsec_...) in the environment`);
     }
 
     const { app } = await bootstrapWorker(config);

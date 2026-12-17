@@ -1,0 +1,102 @@
+# Production stack on one VPS. Run from this directory with the .env next to it:
+#   docker compose --env-file .env up -d
+# Images come from GHCR (built by .github/workflows/deploy.yml).
+name: papero
+
+x-restart: &restart
+    restart: unless-stopped
+
+x-server-env: &server-env
+    APP_ENV: production
+    PUBLIC_URL: ${PUBLIC_URL:?}
+    STOREFRONT_URL: ${PUBLIC_URL:?}
+    CORS_ORIGINS: ${PUBLIC_URL:?}
+    COOKIE_SECRET: ${COOKIE_SECRET:?}
+    SUPERADMIN_USERNAME: ${SUPERADMIN_USERNAME:?}
+    SUPERADMIN_PASSWORD: ${SUPERADMIN_PASSWORD:?}
+    DB_HOST: postgres_db
+    DB_PORT: 5432
+    DB_NAME: vendure
+    DB_USERNAME: vendure
+    DB_PASSWORD: ${DB_PASSWORD:?}
+    DB_SCHEMA: public
+    RESEND_API_KEY: ${RESEND_API_KEY:?}
+    MAIL_FROM: ${MAIL_FROM:?}
+    STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:?}
+    STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:?}
+
+services:
+    postgres_db:
+        <<: *restart
+        image: postgres:16-alpine
+        volumes:
+            - postgres_data:/var/lib/postgresql/data
+            - ../docker/postgres:/docker-entrypoint-initdb.d:ro
+        environment:
+            POSTGRES_DB: vendure
+            POSTGRES_USER: vendure
+            POSTGRES_PASSWORD: ${DB_PASSWORD:?}
+            PAYLOAD_DB_NAME: payload
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U vendure -d vendure"]
+            interval: 5s
+            retries: 10
+
+    server:
+        <<: *restart
+        image: ghcr.io/${GHCR_OWNER:?}/papero-server:${TAG:-latest}
+        depends_on:
+            postgres_db: {condition: service_healthy}
+        environment: *server-env
+        volumes:
+            - assets:/usr/src/app/apps/server/static/assets
+
+    worker:
+        <<: *restart
+        image: ghcr.io/${GHCR_OWNER:?}/papero-server:${TAG:-latest}
+        command: ["npm", "run", "start:worker"]
+        depends_on:
+            postgres_db: {condition: service_healthy}
+            server: {condition: service_started}
+        environment: *server-env
+        volumes:
+            - assets:/usr/src/app/apps/server/static/assets
+
+    storefront:
+        <<: *restart
+        image: ghcr.io/${GHCR_OWNER:?}/papero-storefront:${TAG:-latest}
+        depends_on:
+            postgres_db: {condition: service_healthy}
+            server: {condition: service_started}
+        environment:
+            VENDURE_SHOP_API_URL: http://server:3000/shop-api
+            NEXT_PUBLIC_SITE_URL: ${PUBLIC_URL:?}
+            PAYLOAD_SECRET: ${PAYLOAD_SECRET:?}
+            PAYLOAD_DATABASE_URL: postgres://vendure:${DB_PASSWORD:?}@postgres_db:5432/payload
+            REVALIDATION_SECRET: ${REVALIDATION_SECRET:?}
+            STRIPE_PUBLISHABLE_KEY: ${STRIPE_PUBLISHABLE_KEY:?}
+            RESEND_API_KEY: ${RESEND_API_KEY:?}
+            MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:?}
+            OWNER_EMAIL: ${OWNER_EMAIL:?}
+
+    caddy:
+        <<: *restart
+        image: caddy:2-alpine
+        ports:
+            - "80:80"
+            - "443:443"
+        environment:
+            DOMAIN: ${DOMAIN:?}
+        volumes:
+            - ./Caddyfile:/etc/caddy/Caddyfile:ro
+            - caddy_data:/data
+            - caddy_config:/config
+        depends_on:
+            - server
+            - storefront
+
+volumes:
+    postgres_data:
+    assets:
+    caddy_data:
+    caddy_config:
