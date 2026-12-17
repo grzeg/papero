@@ -1,0 +1,15 @@
+{
+  "Withdrawal": {
+    "title": "Odstąpienie od umowy",
+    "intro": "Wypełnij formularz, aby odstąpić od umowy. Nie potrzebujesz konta. Odpowiemy mailem.",
+    "orderCode": "Numer zamówienia",
+    "fullName": "Imię i nazwisko",
+    "email": "Adres e-mail",
+    "note": "Uwagi (np. których produktów dotyczy odstąpienie)",
+    "submit": "Wyślij oświadczenie",
+    "sending": "Wysyłanie...",
+    "sent": "Dziękujemy. Oświadczenie dotarło do sklepu. Odpowiemy na podany adres e-mail.",
+    "invalid": "Podaj numer zamówienia, imię i nazwisko oraz poprawny adres e-mail.",
+    "failed": "Nie udało się wysłać formularza. Spróbuj ponownie lub napisz do nas mailem."
+  }
+}

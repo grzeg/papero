@@ -1,0 +1,15 @@
+{
+  "Withdrawal": {
+    "title": "Withdrawal from the contract",
+    "intro": "Fill in the form to withdraw from the contract. You do not need an account. We will reply by email.",
+    "orderCode": "Order number",
+    "fullName": "Full name",
+    "email": "Email address",
+    "note": "Notes (for example which products the withdrawal covers)",
+    "submit": "Send statement",
+    "sending": "Sending...",
+    "sent": "Thank you. The shop has received your statement. We will reply to the email address you gave.",
+    "invalid": "Enter the order number, your name and a valid email address.",
+    "failed": "The form could not be sent. Try again or write to us by email."
+  }
+}

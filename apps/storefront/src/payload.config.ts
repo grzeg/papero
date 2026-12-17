@@ -5,7 +5,9 @@ import path from 'path';
 import {buildConfig} from 'payload';
 import {fileURLToPath} from 'url';
 
+import {Pages} from './platform/payload/pages';
 import {Users} from './platform/payload/users';
+import {Withdrawals} from './platform/payload/withdrawals';
 import {migrations} from './migrations';
 
 const filename = fileURLToPath(import.meta.url);
@@ -18,7 +20,12 @@ export default buildConfig({
             baseDir: path.resolve(dirname),
         },
     },
-    collections: [Users],
+    collections: [Users, Pages, Withdrawals],
+    localization: {
+        locales: ['pl', 'en', 'de'],
+        defaultLocale: 'pl',
+        fallback: true,
+    },
     editor: lexicalEditor(),
     i18n: {
         supportedLanguages: {pl},

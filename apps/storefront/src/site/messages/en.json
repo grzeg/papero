@@ -16,6 +16,12 @@
     "documentation": "Documentation",
     "sourceCode": "Source Code",
     "copyright": "Vendure Store. All rights reserved.",
-    "poweredBy": "Powered by"
+    "poweredBy": "Powered by",
+    "about": "About us",
+    "contact": "Contact",
+    "terms": "Terms and conditions",
+    "privacy": "Privacy policy",
+    "returns": "Returns and complaints",
+    "withdrawal": "Withdrawal from the contract"
   }
 }

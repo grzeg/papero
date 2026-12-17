@@ -2,6 +2,7 @@
   "cart",
   "checkout",
   "collections",
+  "content",
   "currency",
   "orders",
   "pricing",

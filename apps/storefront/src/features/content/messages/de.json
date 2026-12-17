@@ -1,0 +1,15 @@
+{
+  "Withdrawal": {
+    "title": "Widerruf des Vertrags",
+    "intro": "Füllen Sie das Formular aus, um den Vertrag zu widerrufen. Sie brauchen kein Konto. Wir antworten per E-Mail.",
+    "orderCode": "Bestellnummer",
+    "fullName": "Vor- und Nachname",
+    "email": "E-Mail-Adresse",
+    "note": "Hinweise (zum Beispiel welche Produkte der Widerruf betrifft)",
+    "submit": "Erklärung senden",
+    "sending": "Wird gesendet...",
+    "sent": "Danke. Der Shop hat Ihre Erklärung erhalten. Wir antworten an die angegebene E-Mail-Adresse.",
+    "invalid": "Geben Sie Bestellnummer, Namen und eine gültige E-Mail-Adresse an.",
+    "failed": "Das Formular konnte nicht gesendet werden. Versuchen Sie es erneut oder schreiben Sie uns eine E-Mail."
+  }
+}
