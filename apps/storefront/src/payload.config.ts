@@ -1,4 +1,5 @@
 import {postgresAdapter} from '@payloadcms/db-postgres';
+import {resendAdapter} from '@payloadcms/email-resend';
 import {lexicalEditor} from '@payloadcms/richtext-lexical';
 import {pl} from '@payloadcms/translations/languages/pl';
 import path from 'path';
@@ -27,6 +28,14 @@ export default buildConfig({
         fallback: true,
     },
     editor: lexicalEditor(),
+    // Without RESEND_API_KEY Payload only logs mail to the console, as Vendure writes it to files.
+    ...(process.env.RESEND_API_KEY && {
+        email: resendAdapter({
+            apiKey: process.env.RESEND_API_KEY,
+            defaultFromAddress: process.env.MAIL_FROM_ADDRESS || 'noreply@example.com',
+            defaultFromName: 'Papero',
+        }),
+    }),
     i18n: {
         supportedLanguages: {pl},
         fallbackLanguage: 'pl',
