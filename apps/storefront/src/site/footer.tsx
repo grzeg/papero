@@ -8,6 +8,16 @@ import {getTranslations} from 'next-intl/server';
 
 const COPYRIGHT_YEAR = 2026;
 
+// Every shop page links to these pages (W19) and to the withdrawal form (W16).
+const FOOTER_LINKS = [
+    {href: '/info/about', key: 'about'},
+    {href: '/info/contact', key: 'contact'},
+    {href: '/info/terms', key: 'terms'},
+    {href: '/info/privacy', key: 'privacy'},
+    {href: '/info/returns', key: 'returns'},
+    {href: '/withdrawal', key: 'withdrawal'},
+] as const;
+
 async function Copyright() {
     'use cache'
     cacheLife('days');
@@ -72,6 +82,13 @@ export async function Footer() {
                                     {t('shopAll')}
                                 </NavigationLink>
                             </li>
+                            {FOOTER_LINKS.map(({href, key}) => (
+                                <li key={href}>
+                                    <NavigationLink href={href} className="hover:text-foreground transition-colors">
+                                        {t(key)}
+                                    </NavigationLink>
+                                </li>
+                            ))}
                         </ul>
                     </div>
 

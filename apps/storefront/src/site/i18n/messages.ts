@@ -1,5 +1,6 @@
 import {cartMessageLoaders} from '@/features/cart/messages';
 import {checkoutMessageLoaders} from '@/features/checkout/messages';
+import {contentMessageLoaders} from '@/features/content/messages';
 import {collectionsMessageLoaders} from '@/features/collections/messages';
 import {ordersMessageLoaders} from '@/features/orders/messages';
 import {productsMessageLoaders} from '@/features/products/messages';
@@ -18,6 +19,7 @@ const registrations: MessageLoaders[] = [
     cartMessageLoaders,
     checkoutMessageLoaders,
     collectionsMessageLoaders,
+    contentMessageLoaders,
     ordersMessageLoaders,
     productsMessageLoaders,
     searchMessageLoaders,

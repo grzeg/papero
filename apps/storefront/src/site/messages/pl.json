@@ -16,6 +16,12 @@
     "documentation": "Dokumentacja",
     "sourceCode": "Kod źródłowy",
     "copyright": "Wszelkie prawa zastrzeżone.",
-    "poweredBy": "Działa na"
+    "poweredBy": "Działa na",
+    "about": "O firmie",
+    "contact": "Kontakt",
+    "terms": "Regulamin",
+    "privacy": "Polityka prywatności",
+    "returns": "Zwroty i reklamacje",
+    "withdrawal": "Odstąpienie od umowy"
   }
 }
