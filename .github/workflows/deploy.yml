@@ -2,7 +2,7 @@ name: Deploy
 
 # Builds the images and, once the server is configured, rolls them out.
 # Needs repository variables DEPLOY_HOST, DEPLOY_USER, SITE_URL and the secret DEPLOY_SSH_KEY.
-# Without DEPLOY_HOST only the images are pushed. See docs/wdrozenie.md.
+# Without DEPLOY_HOST only the images are pushed. See docs/deployment.md.
 # Runs only after CI is green on main.
 on:
   workflow_run:

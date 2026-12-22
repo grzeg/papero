@@ -1,232 +1,232 @@
 # PRD: Papero, MVP
 
-Źródło: [shape-notes.md](shape-notes.md)
-Data: 2026-12-03
-Status: szkic do przeglądu
+Source: [shape-notes.md](shape-notes.md)
+Date: 2026-12-03
+Status: draft for review
 
-Dokument opisuje, co ma robić produkt. Wybór CMS, silnika sprzedażowego, frontendu i hostingu jest poza nim. Kwoty i liczby w przykładach są zmyślone, o ile nie napisano inaczej.
+This document describes what the product has to do. The choice of CMS, commerce engine, frontend and hosting is out of its scope. Amounts and numbers in examples are made up unless stated otherwise.
 
-## 1. Cel
+## 1. Goal
 
-Papero to sklep z meblami warsztatowymi i wizytówka firmy. Właściciel sam zmienia treść i ofertę w panelu.
+Papero is a workshop furniture shop and the company's web presence. The owner changes the content and the offer in a panel without help.
 
-- Cel właściciela: dotrzeć do większej grupy klientów niż dziś. Obecne zamówienia są nieregularne i pochodzą z powiatu.
-- Miara sukcesu: 10 opłaconych zamówień w miesiącu spoza powiatu, w 6 miesięcy od startu. Liczby czekają na potwierdzenie właściciela (P1).
-- Do celu liczą się tylko zamówienia z dostawą na adres spoza powiatu. Nie liczą się odbiory osobiste, zamówienia anulowane i w pełni zwrócone. Częściowo zwrócone liczą się normalnie. Właściciel liczy ręcznie, raportu w panelu nie ma.
-- Przykład: 14 opłaconych, z tego 8 z dostawą poza powiat, 3 w powiecie, 3 z odbiorem. Do celu liczy się 8.
+- Owner's goal: reach more customers than today. Current orders are irregular and come from the local county.
+- Success measure: 10 paid orders a month from outside the county, within 6 months of launch. The numbers wait for the owner's confirmation (P1).
+- Only orders delivered to an address outside the county count. Personal pickups, cancelled and fully returned orders do not count. Partially returned orders count as usual. The owner counts by hand; there is no report in the panel.
+- Example: 14 paid orders, of which 8 delivered outside the county, 3 inside it, 3 picked up. 8 count towards the goal.
 
-## 2. Użytkownicy
+## 2. Users
 
-| Kto | Czego potrzebuje |
+| Who | What they need |
 |---|---|
-| Hobbysta (główny) | Wiedzieć przed zakupem, czy mebel wytrzyma i się zmieści, i kupić bez konta |
-| Mała firma (druga) | Kupić tą samą drogą i podać dane do faktury |
-| Właściciel | Samodzielnie prowadzić ofertę, treść i zamówienia |
+| Hobbyist (primary) | To know before buying whether the furniture will hold the load and fit, and to buy without an account |
+| Small business (secondary) | To buy the same way and give invoice details |
+| Owner | To run the offer, content and orders alone |
 
-Gdy potrzeby hobbysty i firmy się kłócą, wygrywa hobbysta.
+When the needs of the hobbyist and the business conflict, the hobbyist wins.
 
-Problem hobbysty to hipoteza: szuka w marketach i na Allegro albo robi meble sam, kupuje raz na kilka lat, nie wie, czy mebel wytrzyma i się zmieści. Można ją sprawdzić z obecnymi klientami właściciela.
+The hobbyist's problem is a hypothesis: they search in DIY stores and on Allegro or build furniture themselves, buy once every few years, and do not know whether a piece will hold the load and fit. It can be checked with the owner's current customers.
 
-## 3. Główna droga
+## 3. Main flow
 
-1. Hobbysta wchodzi z Google lub reklamy na kategorię albo produkt.
-2. Sprawdza wymiar, nośność, zdjęcia, cenę, koszt i czas dostawy.
-3. Dodaje produkt do koszyka.
-4. Podaje dane i wybiera dostawę albo odbiór osobisty, bez zakładania konta.
-5. Płaci online i dostaje mail z potwierdzeniem.
-6. Właściciel widzi zamówienie i wysyła mebel albo wydaje go przy odbiorze.
+1. The hobbyist arrives from Google or an ad at a category or a product.
+2. They check dimensions, load capacity, photos, price, delivery cost and time.
+3. They add the product to the cart.
+4. They enter their details and choose delivery or personal pickup, without creating an account.
+5. They pay online and get a confirmation mail.
+6. The owner sees the order and ships the furniture or hands it over at pickup.
 
-## 4. Wymagania
+## 4. Requirements
 
-Każde wymaganie ma warunek, czyli to, po czym widać, że działa. Słowo "odbiór" znaczy tu zawsze odbiór mebla.
+Each requirement has a condition: how you can tell that it works. "Pickup" here always means the customer collecting the furniture.
 
-### Katalog i produkt
+### Catalogue and product
 
-**W1. Katalog i kategorie.** Klient przegląda produkty według kategorii. Na start 5 do 10 modeli.
-- Warunek: produkt dodany w panelu i dopuszczony do sprzedaży widać w jego kategorii.
+**W1. Catalogue and categories.** The customer browses products by category. 5 to 10 models at launch.
+- Condition: a product added in the panel and allowed on sale appears in its category.
 
-**W2. Karta produktu.** Pokazuje wymiar, nośność, zdjęcia, cenę brutto, koszt i czas dostawy, oznaczenie "od ręki" lub "na zamówienie" oraz informację, czy mebel trzeba złożyć.
-- Warunek: wszystkie te dane widać przed dodaniem do koszyka.
+**W2. Product card.** Shows dimensions, load capacity, photos, gross price, delivery cost and time, an "in stock" or "made to order" mark, and whether the furniture needs assembly.
+- Condition: all of this is visible before adding to the cart.
 
-**W3. Blokada niepełnego produktu.** Produkt bez wymiaru lub nośności nie wchodzi do sprzedaży.
-- Warunek: takiego produktu nie da się wystawić ani kupić.
+**W3. Incomplete products are blocked.** A product without dimensions or load capacity does not go on sale.
+- Condition: such a product can be neither listed nor bought.
 
-**W4. Stan produktów "od ręki".** Sklep sam prowadzi liczbę sztuk. Sztuka jest zajęta od złożenia zamówienia.
-- Warunek: gdy dwie osoby zamawiają ostatnią sztukę, udaje się to tylko jednej.
-- Warunek: anulowanie zamówienia, po 48 godzinach bez wpłaty albo przez właściciela, zwalnia sztukę.
-- Warunek: zwrócona sztuka nie wraca do oferty sama. Dodaje ją właściciel, gdy mebel jest jak nowy.
+**W4. Stock of "in stock" products.** The shop keeps the unit count itself. A unit is reserved from the moment the order is placed.
+- Condition: when two people order the last unit, only one succeeds.
+- Condition: cancelling an order, after 48 hours without payment or by the owner, releases the unit.
+- Condition: a returned unit does not go back on sale by itself. The owner adds it when the furniture is as new.
 
-**W5. Produkty "na zamówienie".** Nie mają liczby sztuk. Mają czas wykonania.
-- Warunek: karta pokazuje czas wykonania podany w panelu.
+**W5. "Made to order" products.** They have no unit count. They have a lead time.
+- Condition: the card shows the lead time set in the panel.
 
-### Koszyk i zamówienie
+### Cart and order
 
-**W6. Zakup bez konta.**
-- Warunek: klient przechodzi całą drogę od karty produktu do opłacenia bez rejestracji.
+**W6. Buying without an account.**
+- Condition: the customer gets from the product card to payment without registering.
 
-**W7. Koszt dostawy.** Każdy produkt ma klasę: paczka lub paleta. Zamówienie płaci raz, za najdroższą klasę w koszyku.
-- Warunek: szafka 400 zł (paczka 30 zł) + stół 1500 zł (paleta 200 zł) = 2100 zł.
+**W7. Delivery cost.** Every product has a class: parcel or pallet. An order pays once, for the most expensive class in the cart.
+- Condition: a cabinet 400 PLN (parcel 30 PLN) + a table 1500 PLN (pallet 200 PLN) = 2100 PLN.
 
-**W8. Odbiór osobisty.** Kosztuje 0 zł i jest płatny online z góry.
-- Warunek: ten sam koszyk przy odbiorze kosztuje 1900 zł.
-- Warunek: sklep nie pyta wtedy o adres. Wystarczą imię, mail i telefon, a do faktury dane z W11.
+**W8. Personal pickup.** Costs 0 PLN and is paid online in advance.
+- Condition: the same cart costs 1900 PLN with pickup.
+- Condition: the shop then does not ask for an address. Name, mail and phone are enough, plus the W11 data for an invoice.
 
-**W9. Dwa limity sztuk.** Niższy dotyczy dostawy. Wyższy dotyczy całego zamówienia, bez względu na sposób dostawy. Liczby poda właściciel (P3).
-- Warunek: przy limicie dostawy 3 koszyk z 5 stołami nie przechodzi do płatności z dostawą. Klient widzi "napisz do nas albo wybierz odbiór osobisty".
-- Warunek: ten sam koszyk z odbiorem osobistym przechodzi, 5 × 1500 = 7500 zł, o ile mieści się w wyższym limicie i w stanie "od ręki".
-- Warunek: koszyk powyżej wyższego limitu nie przechodzi do płatności w żadnym sposobie.
+**W9. Two unit limits.** The lower one applies to delivery. The higher one applies to the whole order, whatever the delivery method. The owner will provide the numbers (P3).
+- Condition: with a delivery limit of 3, a cart with 5 tables cannot proceed to payment with delivery. The customer sees "write to us or choose personal pickup".
+- Condition: the same cart with pickup goes through, 5 × 1500 = 7500 PLN, as long as it fits the higher limit and the "in stock" count.
+- Condition: a cart above the higher limit cannot proceed to payment with any method.
 
-**W10. Mieszany koszyk.** Jedna wysyłka, gdy gotowe jest wszystko.
-- Warunek: szafka "od ręki" i stół z czasem 14 dni pokazują czas 14 dni dla całości.
+**W10. Mixed cart.** One shipment, when everything is ready.
+- Condition: an "in stock" cabinet and a table with a 14 day lead time show 14 days for the whole order.
 
-**W11. Dane do faktury.** Klient może zaznaczyć "chcę fakturę" i podać NIP oraz nazwę firmy. Dokument wystawia właściciel poza Papero.
-- Warunek: NIP ze złym formatem lub złą cyfrą kontrolną zatrzymuje zamówienie do poprawy.
-- Warunek: właściciel widzi NIP i nazwę firmy przy zamówieniu.
+**W11. Invoice data.** The customer can tick "I want an invoice" and give the NIP (Polish tax ID) and company name. The owner issues the document outside Papero.
+- Condition: a NIP with a wrong format or check digit stops the order until corrected.
+- Condition: the owner sees the NIP and company name on the order.
 
-### Płatność i stany
+### Payment and states
 
-**W12. Płatność online.** Klient płaci całość z góry. Zamówienie jest opłacone dopiero po potwierdzeniu przez operatora płatności.
-- Warunek: sam powrót klienta na stronę nie zmienia stanu na "opłacone".
-- Warunek: podwójne potwierdzenie tej samej wpłaty daje jedno opłacone zamówienie.
-- Warunek: po zamknięciu okna płatności zamówienie zostaje "nowe", a klient dostaje link do zapłaty.
-- Warunek: link do zapłaty przestaje działać, gdy zamówienie jest anulowane.
-- Warunek: wpłata, która dojdzie po anulowaniu, nie przywraca zamówienia, nawet gdy sztuka jest wolna. Klient dostaje mail i całość z powrotem, a właściciel widzi "zwrot do wykonania".
+**W12. Online payment.** The customer pays everything in advance. An order is paid only after the payment provider confirms it.
+- Condition: the customer's return to the site alone does not change the state to "paid".
+- Condition: a double confirmation of the same payment gives one paid order.
+- Condition: after closing the payment window the order stays "new" and the customer gets a payment link.
+- Condition: the payment link stops working once the order is cancelled.
+- Condition: a payment that arrives after cancellation does not bring the order back, even when the unit is free. The customer gets a mail and a full refund, and the owner sees "refund due".
 
-**W13. Stany zamówienia.**
+**W13. Order states.**
 
-| Sposób | Stany |
+| Method | States |
 |---|---|
-| Dostawa | nowe → opłacone → wysłane → zakończone |
-| Odbiór osobisty | nowe → opłacone → gotowe do odbioru → zakończone |
-| W obu | z boku: anulowane i zwrócone |
+| Delivery | new → paid → shipped → completed |
+| Personal pickup | new → paid → ready for pickup → completed |
+| Both | aside: cancelled and returned |
 
-- Warunek: zamówienia bez potwierdzonej wpłaty nie da się oznaczyć jako "wysłane" ani "gotowe do odbioru".
-- Warunek: zamówienie bez wpłaty przez 48 godzin przechodzi na "anulowane".
-- Warunek: "zakończone" klika właściciel: przy dostawie po doręczeniu, z datą doręczenia, przy odbiorze w chwili wydania.
-- "Zakończone" nie zamyka praw klienta do zwrotu i reklamacji.
+- Condition: an order without a confirmed payment cannot be marked "shipped" or "ready for pickup".
+- Condition: an order unpaid for 48 hours becomes "cancelled".
+- Condition: the owner clicks "completed": for delivery after it arrives, with the delivery date; for pickup at handover.
+- "Completed" does not end the customer's right to return and complain.
 
-**W13a. Anulowanie opłaconego zamówienia.** Robi to właściciel w panelu, tylko przed wysyłką lub wydaniem. Klient prosi mailem, telefonem albo formularzem z W16. Potem działa zwrot.
-- Warunek: zamówienia "wysłane" nie da się anulować.
+**W13a. Cancelling a paid order.** The owner does it in the panel, only before shipping or handover. The customer asks by mail, phone or the W16 form. Then the refund applies.
+- Condition: a "shipped" order cannot be cancelled.
 
-**W13b. Zwrot pieniędzy.** Właściciel zwraca pieniądze w panelu operatora płatności, a w Papero oznacza "zwrot wykonany".
-- Warunek: lista zamówień pokazuje "zwrot do wykonania", aż właściciel go oznaczy.
+**W13b. Refund.** The owner refunds the money in the payment provider's panel and marks "refund done" in Papero.
+- Condition: the order list shows "refund due" until the owner marks it.
 
-**W14. Stała cena zamówienia.**
-- Warunek: zmiana ceny produktu po zakupie nie zmienia złożonego zamówienia.
+**W14. Fixed order price.**
+- Condition: changing a product price after purchase does not change the placed order.
 
-**W15. Maile.** Klient dostaje potwierdzenie zamówienia, a potem mail "wysłane" z linkiem do śledzenia albo mail "gotowe do odbioru". Dostaje też mail o spóźnionej wpłacie (W12).
-- Warunek: każdy mail dochodzi przy właściwym zdarzeniu. Link do zamówienia jest trudny do zgadnięcia.
+**W15. Mails.** The customer gets an order confirmation, then a "shipped" mail with a tracking link or a "ready for pickup" mail. They also get a late payment mail (W12).
+- Condition: each mail arrives at the right event. The order link is hard to guess.
 
-### Zwroty
+### Returns
 
-**W16. Formularz odstąpienia od umowy.** Działa bez konta.
-- Warunek: klient składa odstąpienie na stronie sklepu, a właściciel je widzi.
-- Warunek: formularz działa w każdym stanie opłaconego zamówienia, także przed wysyłką. Czy termin minął, ocenia właściciel.
-- Kształt formularza czeka na prawnika (P7).
+**W16. Withdrawal form.** Works without an account.
+- Condition: the customer submits a withdrawal on the shop site and the owner sees it.
+- Condition: the form works in every state of a paid order, also before shipping. The owner judges whether the deadline has passed.
+- The shape of the form waits for the lawyer (P7).
 
-Zasady zwrotu, do sprawdzenia przez prawnika (P6):
+Return rules, to be checked by a lawyer (P6):
 
-- Konsument ma 14 dni od odbioru, bez podania powodu.
-- Sklep oddaje cenę i koszt najtańszej zwykłej dostawy z oferty.
-- Klient płaci za odesłanie, o ile sklep go o tym uprzedził.
-- Sklep może wstrzymać zwrot pieniędzy, aż dostanie mebel lub dowód nadania.
-- Przykład dla zamówienia 2100 zł: całość = 2100 zł, sama szafka = 400 zł, sam stół = 1500 zł plus część dostawy do ustalenia.
+- A consumer has 14 days from receipt, without giving a reason.
+- The shop refunds the price and the cost of the cheapest standard delivery offered.
+- The customer pays for sending it back if the shop told them so beforehand.
+- The shop may hold the refund until it gets the furniture or proof of sending.
+- Example for a 2100 PLN order: everything = 2100 PLN, the cabinet alone = 400 PLN, the table alone = 1500 PLN plus a share of delivery to be decided.
 
-**W16a. Częściowy zwrot.** Stan "zwrócone" jest tylko wtedy, gdy wróciło wszystko. Przy części zamówienie zostaje w swoim stanie, a zwrot jest zapisany przy pozycji: co, ile sztuk i jaka kwota.
-- Warunek: po zwrocie szafki z zamówienia za 2100 zł zamówienie zostaje "zakończone", a przy szafce jest "zwrócona, 400 zł".
+**W16a. Partial return.** The "returned" state applies only when everything came back. For a part, the order keeps its state and the return is recorded on the line: what, how many units and what amount.
+- Condition: after returning the cabinet from a 2100 PLN order the order stays "completed" and the cabinet shows "returned, 400 PLN".
 
-**W16b. Reklamacje.** Klient pisze mailem na adres ze strony "Zwroty i reklamacje". Podaje numer zamówienia, opis i zdjęcia. Formularza nie ma.
-- Warunek: właściciel zapisuje przy zamówieniu notatkę z datą wpływu i wynikiem. Stan się nie zmienia.
-- Termin odpowiedzi i zakres odpowiedzialności czekają na prawnika (P6).
+**W16b. Complaints.** The customer writes to the address on the "Returns and complaints" page, giving the order number, a description and photos. There is no form.
+- Condition: the owner adds a note to the order with the date received and the outcome. The state does not change.
+- The response deadline and scope of liability wait for the lawyer (P6).
 
-### Panel właściciela
+### Owner panel
 
-**W17. Oferta i treść.** Właściciel sam zmienia produkty, ceny, stany, klasy i stawki dostawy, oba limity sztuk oraz treść stron.
-- Warunek: każdą z tych zmian robi bez pomocy twórcy i widać ją w sklepie.
+**W17. Offer and content.** The owner changes products, prices, stock, delivery classes and rates, both unit limits and page content.
+- Condition: they make each of these changes without the developer's help and it shows in the shop.
 
-**W18. Zamówienia.** Właściciel widzi listę zamówień, zmienia ich stan, wpisuje numer przesyłki i link do śledzenia i dodaje notatki.
-- Warunek: opłacone zamówienie jest na liście z danymi klienta, produktami, kwotą i sposobem dostawy.
+**W18. Orders.** The owner sees the order list, changes states, enters the shipment number and tracking link, and adds notes.
+- Condition: a paid order is on the list with customer data, products, amount and delivery method.
 
-### Strony i SEO
+### Pages and SEO
 
-**W19. Strony.** Kontakt, regulamin, prywatność, "Zwroty i reklamacje" i "O firmie".
-- Warunek: do każdej prowadzi link z każdej strony sklepu. Treść prawną sprawdził prawnik.
+**W19. Pages.** Contact, terms, privacy, "Returns and complaints" and "About us".
+- Condition: every page of the shop links to each of them. A lawyer checked the legal text.
 
-**W20. Podstawy SEO.**
-- Warunek: wyszukiwarka może zaindeksować kategorie i produkty, a każda taka strona ma własny adres, tytuł i opis.
+**W20. SEO basics.**
+- Condition: a search engine can index categories and products, and each such page has its own address, title and description.
 
-**W20a. Skąd przyszedł klient.** Przy zamówieniu jest nieobowiązkowe pole "Skąd o nas wiesz?": Google, reklama, polecenie, inne. Sklep nie używa śledzących cookies.
-- Warunek: zamówienie przechodzi bez odpowiedzi, a podana odpowiedź jest widoczna przy zamówieniu.
+**W20a. Where the customer came from.** The order has an optional field "How did you hear about us?": Google, ad, recommendation, other. The shop uses no tracking cookies.
+- Condition: an order goes through without an answer, and a given answer is visible on the order.
 
-## 5. Dostęp i dane
+## 5. Access and data
 
-**W21. Dwie role.** Klient bez konta kupuje i widzi tylko swoje zamówienie. Właściciel prowadzi ofertę, treść i zamówienia.
-- Warunek: bez dostępu właściciela nie da się otworzyć panelu ani cudzego zamówienia.
+**W21. Two roles.** A customer without an account buys and sees only their own order. The owner runs the offer, content and orders.
+- Condition: without owner access, neither the panel nor someone else's order can be opened.
 
-**W22. Ochrona danych.** Imię, adres, telefon, mail i historia zamówień nie mogą wyciec. Danych karty sklep nie trzyma, robi to operator płatności.
-- Warunek: w danych sklepu nie ma numerów kart.
+**W22. Data protection.** Name, address, phone, mail and order history must not leak. The shop does not store card data; the payment provider does.
+- Condition: there are no card numbers in the shop's data.
 
-**W23. Poprawne dane.** Cena, koszt dostawy, kwota wpłaty, nośność i wymiar nie mogą być błędne.
-- Warunek: kwota wpłaty równa się kwocie zamówienia. Inna kwota nie daje stanu "opłacone".
-- Nośność podaje właściciel z danych producenta lub testu. Nośność komponentów to nie nośność całego mebla.
+**W23. Correct data.** Price, delivery cost, payment amount, load capacity and dimensions must not be wrong.
+- Condition: the payment amount equals the order amount. Another amount does not give the "paid" state.
+- The owner provides load capacity from manufacturer data or a test. The capacity of components is not the capacity of the whole piece.
 
-Poza produktem: umowa powierzenia danych między właścicielem a twórcą. Prawdziwych zamówień nie pokazujemy w portfolio.
+Outside the product: a data processing agreement between the owner and the developer. Real orders are not shown in the portfolio.
 
-## 6. Poza zakresem MVP
+## 6. Out of MVP scope
 
-- Kampanie w Papero, blog i kody rabatowe. Płatne reklamy ruszają razem z MVP, ale poza Papero.
-- Konto klienta, historia zamówień w koncie i opinie.
-- Wyceny i ceny hurtowe dla firm.
-- Konfigurator: meble na wymiar i planer 3D.
-- Sprzedaż za granicę. Tylko Polska, po polsku, w złotówkach.
-- Integracje z Allegro, magazynem i księgowością.
-- Integracja z kurierem. Pierwszy kandydat po MVP, gdy znamy kuriera i stawki, a ręczne nadawanie męczy.
-- Zwrot pieniędzy z panelu Papero, formularz reklamacji, raport celu i śledzące cookies.
-- Montaż u klienta.
-- Instrukcja składania na stronie (PDF). Drukowana jest w paczce.
-- Zaliczki i płatność przy odbiorze.
-- Wystawianie faktur w Papero.
+- Campaigns in Papero, a blog and discount codes. Paid ads start with the MVP but outside Papero.
+- Customer accounts, order history in an account and reviews.
+- Quotes and wholesale prices for businesses.
+- A configurator: made-to-measure furniture and a 3D planner.
+- Selling abroad. Poland only, in Polish, in złoty.
+- Integrations with Allegro, a warehouse and accounting.
+- Courier integration. The first candidate after the MVP, once the courier and rates are known and manual shipping gets tiring.
+- Refunds from the Papero panel, a complaint form, a goal report and tracking cookies.
+- Assembly at the customer's.
+- Assembly instructions on the site (PDF). They are printed in the parcel.
+- Deposits and cash on delivery.
+- Issuing invoices in Papero.
 
-## 7. Ograniczenia
+## 7. Constraints
 
-- Headless CMS (z README).
-- Projekt dla realnego klienta, a zarazem portfolio autora.
+- Headless CMS (from README).
+- A project for a real client and also the author's portfolio.
 
-## 8. Ryzyka
+## 8. Risks
 
-1. Problem hobbysty to hipoteza, a o dostawie, czasie wykonania i danych produktów wiemy mało.
-2. Może brakować zdjęć, wymiarów i nośności, a bez nich katalog będzie pusty.
-3. Ruch zależy od Google i płatnych reklam. Hobbysta kupuje rzadko, więc trzeba wciąż łapać nowych ludzi.
-4. Zła stawka dostawy lub uszkodzona paleta zjada zysk.
-5. Właściciel może być w świetle prawa producentem i odpowiadać za nośność, instrukcję i dokumenty (GPSR).
-6. Źle złożony mebel może nie utrzymać podanej nośności.
-7. Klient może oddać mebel zrobiony na zamówienie.
-8. Pełna wpłata z góry przy długim czekaniu może odstraszać.
-9. Sklep zależy od operatora płatności i kuriera. Kurier może nie brać dużych mebli.
-10. Ręczne faktury to praca i ryzyko pomyłki.
-11. Portfolio kusi, by dodać rzeczy, których właściciel nie potrzebuje.
-12. Właściciel może przeoczyć zwrot pieniędzy, reklamację w skrzynce albo status paczki, bo robi to ręcznie.
-13. Bez pomiaru zakupów reklamy są oceniane tylko z grubsza.
-14. Zwroty, RODO, regulamin i VAT wymagają prawnika i księgowego.
+1. The hobbyist's problem is a hypothesis, and we know little about delivery, lead times and product data.
+2. Photos, dimensions and load capacity may be missing, and without them the catalogue will be empty.
+3. Traffic depends on Google and paid ads. A hobbyist buys rarely, so new people must be reached all the time.
+4. A wrong delivery rate or a damaged pallet eats the profit.
+5. In law the owner may be the manufacturer and be liable for load capacity, instructions and documents (GPSR).
+6. Badly assembled furniture may not hold the stated load.
+7. A customer may return made-to-order furniture.
+8. Full payment up front with a long wait may put people off.
+9. The shop depends on the payment provider and the courier. The courier may refuse large furniture.
+10. Manual invoices mean work and a risk of mistakes.
+11. The portfolio tempts adding things the owner does not need.
+12. The owner may miss a refund, a complaint in the inbox or a parcel status, because it is all manual.
+13. Without purchase tracking, ads are only judged roughly.
+14. Returns, GDPR, terms and VAT need a lawyer and an accountant.
 
-## 9. Otwarte pytania
+## 9. Open questions
 
-### Z notatek, blokują start sklepu
+### From the notes, blocking the shop launch
 
-- **P2.** Czy są zdjęcia, wymiary i nośność każdego produktu? (właściciel)
-- **P3.** Jakie są wagi i wymiary paczek, stawki i oba limity sztuk, i czy kurier bierze te meble? (właściciel)
-- **P4.** Ile dni mija od zamówienia do wysyłki? (właściciel)
-- **P5.** Gdzie i kiedy klient odbiera mebel? (właściciel)
-- **P6.** Czy zasady zwrotu są poprawne, w tym częściowy zwrot dostawy, meble na zamówienie, jednoosobowe firmy, potrącenie za zużycie i odstąpienie przed wysyłką? Jakie są terminy i zasady reklamacji? Czy potrzebna jest informacja o cookies, np. od operatora płatności? (prawnik)
-- **P7.** Jak Polska wdrożyła funkcję odstąpienia (dyrektywa 2023/2673)? Niesprawdzone. (prawnik)
-- **P8.** Czy właściciel jest producentem w świetle GPSR i co musi mieć? (prawnik)
-- **P9.** Czy właściciel jest płatnikiem VAT i co go dotyczy: KSeF, kasa fiskalna? (księgowy)
+- **P2.** Are there photos, dimensions and load capacity for every product? (owner)
+- **P3.** What are the parcel weights and sizes, rates and both unit limits, and does the courier take this furniture? (owner)
+- **P4.** How many days pass between order and shipping? (owner)
+- **P5.** Where and when does the customer pick up the furniture? (owner)
+- **P6.** Are the return rules correct, including partial delivery refund, made-to-order furniture, sole traders, deduction for wear and withdrawal before shipping? What are the complaint deadlines and rules? Is cookie information needed, e.g. because of the payment provider? (lawyer)
+- **P7.** How did Poland implement the withdrawal function (directive 2023/2673)? Unverified. (lawyer)
+- **P8.** Is the owner a manufacturer under GPSR and what must they have? (lawyer)
+- **P9.** Is the owner a VAT payer and what applies to them: KSeF, cash register? (accountant)
 
-### Z notatek, niczego nie blokują
+### From the notes, blocking nothing
 
-- **P1.** Czy właściciel potwierdza cel 10 zamówień w miesiącu i czy da radę tyle zrobić?
-- **P10.** W jakiej chwili hobbysta szuka mebli?
-- **P11.** Kto prowadzi płatne reklamy, gdzie i za jaki budżet?
-- **P12.** Ile zamówień miesięcznie jest dziś?
-- **P13.** Czy 48 godzin na wpłatę pasuje właścicielowi?
-- **P14.** Czy ktoś poza właścicielem potrzebuje dostępu?
+- **P1.** Does the owner confirm the goal of 10 orders a month, and can they produce that many?
+- **P10.** When does a hobbyist look for furniture?
+- **P11.** Who runs the paid ads, where and on what budget?
+- **P12.** How many orders a month are there today?
+- **P13.** Do 48 hours for payment suit the owner?
+- **P14.** Does anyone besides the owner need access?

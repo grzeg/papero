@@ -19,7 +19,6 @@ This project was generated with `@vendure/create`.
 
 - Write everything in the repo and on GitHub in English: code, comments, logs, CI job names, commit messages, branch names, PRs.
 - Exception: shop copy for customers and the shop owner (i18n messages, Dashboard labels, validation messages) stays localized.
-- Exception: `docs/` stays in Polish.
 
 ## Vendure Development
 
