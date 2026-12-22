@@ -11,7 +11,7 @@ import {createStripePaymentIntentForOrder} from './pay-order-actions';
 
 let stripePromise: Promise<Stripe | null> | undefined;
 
-/** Płatność zamówienia, które czeka na wpłatę, po zamknięciu okna albo z linku w mailu (W12). */
+/** Payment of an order that waits for it, after the window was closed or from the mail link (W12). */
 export function PayOrder({code, publishableKey}: {code: string; publishableKey: string}) {
     const t = useTranslations('OrderConfirmation');
     const locale = useLocale() as StripeElementLocale;
@@ -66,7 +66,7 @@ function PayForm({code}: {code: string}) {
                 return;
             }
             const returnPath = getPathname({href: `/order-confirmation/${code}`, locale});
-            // Przy powodzeniu przeglądarka przechodzi na return_url.
+            // On success the browser goes to return_url.
             const result = await stripe.confirmPayment({
                 elements,
                 confirmParams: {return_url: new URL(returnPath, window.location.origin).href},

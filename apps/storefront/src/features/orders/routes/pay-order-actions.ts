@@ -9,7 +9,7 @@ const CreateStripePaymentIntentForOrderMutation = graphql(`
     }
 `);
 
-/** Link do zapłaty (W12): PaymentIntent dla zamówienia, które czeka na wpłatę. */
+/** Payment link (W12): PaymentIntent for an order that waits for payment. */
 export async function createStripePaymentIntentForOrder(orderCode: string) {
     const result = await mutate(CreateStripePaymentIntentForOrderMutation, {orderCode}, {useAuthToken: true});
     return result.data.createStripePaymentIntentForOrder;

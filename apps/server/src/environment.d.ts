@@ -12,6 +12,7 @@ declare global {
             SUPERADMIN_USERNAME: string;
             SUPERADMIN_PASSWORD: string;
             CORS_ORIGINS?: string;
+            PUBLIC_URL?: string;
             DB_HOST: string;
             DB_PORT: number;
             DB_NAME: string;

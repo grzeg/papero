@@ -70,13 +70,14 @@ export const config: VendureConfig = {
         process: [configureDefaultOrderProcess({ checkFulfillmentStates: false })],
     },
     paymentOptions: {
-        paymentMethodHandlers: [dummyPaymentHandler],
+        // The dummy handler marks a payment as paid with no money. Never on a live server.
+        paymentMethodHandlers: IS_DEV ? [dummyPaymentHandler] : [],
     },
     // When adding or altering custom field definitions, the database will
     // need to be updated. See the "Migrations" section in README.md.
     customFields: {},
     plugins: [
-        GraphiqlPlugin.init(),
+        ...(IS_DEV ? [GraphiqlPlugin.init()] : []),
         CatalogPlugin,
         OrderRulesPlugin,
         OrderLifecyclePlugin,
@@ -86,7 +87,7 @@ export const config: VendureConfig = {
             // For local dev, the correct value for assetUrlPrefix should
             // be guessed correctly, but for production it will usually need
             // to be set manually to match your production url.
-            assetUrlPrefix: IS_DEV ? undefined : 'https://www.my-shop.com/assets/',
+            assetUrlPrefix: IS_DEV ? undefined : `${process.env.PUBLIC_URL}/assets/`,
         }),
         // The plugin keeps the API key and webhook secret on the payment method in the database.
         // Copy them there from .env: npm run stripe:setup -w server
@@ -135,7 +136,9 @@ export const config: VendureConfig = {
                 // Base of the links in mails. Locally the storefront runs on port 3001.
                 storefrontUrl: process.env.STOREFRONT_URL ?? 'http://localhost:3001',
                 // The URL of the password reset page of the Vendure Dashboard.
-                adminPasswordResetUrl: `http://localhost:${serverPort}/dashboard/reset-password`
+                adminPasswordResetUrl: IS_DEV
+                    ? `http://localhost:${serverPort}/dashboard/reset-password`
+                    : `${process.env.PUBLIC_URL}/dashboard/reset-password`
             },
         }),
         DashboardPlugin.init({
