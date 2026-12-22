@@ -1,149 +1,149 @@
-# Plan prac: Papero, MVP
+# Work plan: Papero, MVP
 
-Źródła: [prd.md](prd.md), [stack.md](stack.md)
-Data: 2026-12-03
-Status: szkic do przeglądu
+Sources: [prd.md](prd.md), [stack.md](stack.md)
+Date: 2026-12-03
+Status: draft for review
 
-Każdy etap kończy się czymś, co działa i co da się sprawdzić. Numery W to wymagania z PRD, a ich warunki są tam. Etapy idą po kolei, bo każdy korzysta z poprzedniego.
+Each stage ends with something that works and can be checked. W numbers are PRD requirements; their conditions are there. Stages go in order, because each builds on the previous one.
 
-## Co wiemy o starterze Next.js
+## What we know about the Next.js starter
 
-Sprawdzone 2026-12-03 w repozytorium `vendurehq/nextjs-starter-vendure` (licencja MIT, ostatnia zmiana 2026-08-19).
+Checked 2026-12-03 in the `vendurehq/nextjs-starter-vendure` repository (MIT licence, last change 2026-08-19).
 
-- **Płatność:** starter używa testowej metody `standard-payment` przez `addPaymentToOrder`. Stripe w nim nie ma. Formularz Stripe Elements, `createStripePaymentIntent` i powrót z płatności trzeba dopisać.
-- **Języki:** teksty są tylko po niemiecku i angielsku. Polskie trzeba dodać.
-- **Konta klientów:** starter ma konto, adresy i historię zamówień. W MVP ich nie ma, więc trzeba je usunąć.
-- **Checkout:** kroki kontakt, adres, dostawa, płatność, podsumowanie. To dobra baza pod W6, W8 i W11.
+- **Payment:** the starter uses the test method `standard-payment` through `addPaymentToOrder`. It has no Stripe. The Stripe Elements form, `createStripePaymentIntent` and the return from payment have to be written.
+- **Languages:** texts exist only in German and English. Polish has to be added.
+- **Customer accounts:** the starter has accounts, addresses and order history. The MVP has none, so they have to be removed.
+- **Checkout:** contact, address, delivery, payment, summary steps. A good base for W6, W8 and W11.
 
-## Etap 0. Fundament
+## Stage 0. Foundation
 
-Cel: wszystko działa lokalnie i buduje się w CI.
+Goal: everything works locally and builds in CI.
 
-- Projekt z `@vendure/create`, ze starterem Next.js, w jednym repozytorium.
-- Postgres w Dockerze.
-- Payload dodany do aplikacji Next.js, z osobną grupą tras na panel.
-- Polskie teksty w starterze, usunięte konta klientów.
-- CI: lint, typy, testy, budowa obrazów Dockera.
+- Project from `@vendure/create`, with the Next.js starter, in one repository.
+- Postgres in Docker.
+- Payload added to the Next.js app, with a separate route group for its panel.
+- Polish texts in the starter, customer accounts removed.
+- CI: lint, types, tests, Docker image build.
 
-Gotowe, gdy: sklep, panel Vendure i panel Payload działają lokalnie, a CI przechodzi na czysto.
+Done when: the shop, the Vendure panel and the Payload panel work locally, and CI passes cleanly.
 
-## Etap 1. Próba Stripe
+## Stage 1. Stripe spike
 
-Cel: zdjąć największe ryzyko wcześnie. Płatność to najbardziej wrażliwa część PRD (W12).
+Goal: remove the biggest risk early. Payment is the most sensitive part of the PRD (W12).
 
-- Wtyczka `@vendure-community/stripe-plugin` w trybie testowym.
-- Najprostszy formularz Stripe Elements z BLIK i Przelewy24.
-- Webhook lokalnie przez Stripe CLI.
+- The `@vendure-community/stripe-plugin` plugin in test mode.
+- The simplest Stripe Elements form with BLIK and Przelewy24.
+- A local webhook through the Stripe CLI.
 
-Gotowe, gdy: testowa wpłata BLIK i Przelewy24 zmienia zamówienie na opłacone tylko po webhooku, a ponowny webhook nie tworzy drugiej wpłaty.
+Done when: a BLIK and a Przelewy24 test payment change the order to paid only after the webhook, and a repeated webhook does not create a second payment.
 
-Jeśli wtyczka nie działa z aktualnym Vendure, wracamy do decyzji o operatorze, zanim powstanie reszta.
+If the plugin does not work with the current Vendure, we go back to the provider decision before the rest is built.
 
-## Etap 2. Katalog i karta produktu
+## Stage 2. Catalogue and product card
 
-Wymagania: W1, W2, W3, W5, W17 (część produktowa), W23 (nośność i wymiar).
+Requirements: W1, W2, W3, W5, W17 (product part), W23 (load capacity and dimensions).
 
-- Własne pola produktu: wymiar, nośność, "od ręki" lub "na zamówienie", czas wykonania, "do złożenia", klasa dostawy.
-- Blokada sprzedaży produktu bez wymiaru lub nośności.
-- Karta produktu z tymi danymi i ceną brutto.
+- Product custom fields: dimensions, load capacity, "in stock" or "made to order", lead time, "needs assembly", delivery class.
+- Sale blocked for a product without dimensions or load capacity.
+- Product card with this data and the gross price.
 
-Gotowe, gdy: warunki W1, W2, W3 i W5 są spełnione na danych testowych.
+Done when: the W1, W2, W3 and W5 conditions are met on test data.
 
-## Etap 3. Koszyk i dostawa
+## Stage 3. Cart and delivery
 
-Wymagania: W6, W7, W8, W9, W10, W11, W20a.
+Requirements: W6, W7, W8, W9, W10, W11, W20a.
 
-- Zakup bez konta.
-- Kalkulator dostawy: najdroższa klasa w koszyku, odbiór osobisty za 0 zł.
-- Dwa limity sztuk.
-- Czas całości równy najdłuższemu czasowi w koszyku.
-- Pole "chcę fakturę" z kontrolą NIP.
-- Pole "Skąd o nas wiesz?".
+- Buying without an account.
+- Delivery calculator: the most expensive class in the cart, personal pickup for 0 PLN.
+- Two unit limits.
+- The order's time equals the longest time in the cart.
+- "I want an invoice" field with NIP check.
+- "How did you hear about us?" field.
 
-Gotowe, gdy: przykłady z W7, W8, W9 i W10 dają w testach te same kwoty i wyniki co w PRD.
+Done when: the W7, W8, W9 and W10 examples give the same amounts and results in tests as in the PRD.
 
-Zależy od: stawek i limitów od właściciela (P3). Do tego czasu używamy wartości testowych, które właściciel zmieni w panelu.
+Depends on: rates and limits from the owner (P3). Until then we use test values that the owner changes in the panel.
 
-## Etap 4. Stany zamówienia i zajęcie sztuki
+## Stage 4. Order states and unit reservation
 
-Wymagania: W4, W13, W14.
+Requirements: W4, W13, W14.
 
-- Zajęcie sztuki od złożenia zamówienia, czyli przed płatnością.
-- Stany dla dostawy i odbioru, w tym "gotowe do odbioru".
-- Anulowanie po 48 godzinach bez wpłaty, ze zwolnieniem sztuki.
-- Stała cena złożonego zamówienia.
+- Unit reserved from the moment of ordering, i.e. before payment.
+- States for delivery and pickup, including "ready for pickup".
+- Cancellation after 48 hours without payment, releasing the unit.
+- Fixed price of a placed order.
 
-Gotowe, gdy: dwie osoby nie kupią ostatniej sztuki, a zamówienie bez wpłaty przechodzi na "anulowane" po 48 godzinach.
+Done when: two people cannot buy the last unit, and an unpaid order becomes "cancelled" after 48 hours.
 
-## Etap 5. Pełna płatność
+## Stage 5. Full payment
 
-Wymagania: W12, W23 (kwota wpłaty).
+Requirements: W12, W23 (payment amount).
 
-- Płatność w checkoutcie, na bazie etapu 1.
-- Link do zapłaty po zamknięciu okna, który gaśnie przy anulowaniu.
-- Spóźniona wpłata: zamówienie zostaje anulowane, właściciel widzi "zwrot do wykonania".
-- Wpłata o innej kwocie nie daje stanu "opłacone".
+- Payment in checkout, based on stage 1.
+- A payment link after closing the window, which expires on cancellation.
+- Late payment: the order stays cancelled, the owner sees "refund due".
+- A payment of a different amount does not give the "paid" state.
 
-Gotowe, gdy: wszystkie warunki W12 przechodzą w trybie testowym Stripe.
+Done when: all W12 conditions pass in Stripe test mode.
 
-## Etap 6. Maile
+## Stage 6. Mails
 
-Wymagania: W15.
+Requirements: W15.
 
-- Wysyłka przez Resend.
-- Potwierdzenie, "wysłane" z linkiem do śledzenia, "gotowe do odbioru", spóźniona wpłata.
-- Link do zamówienia trudny do zgadnięcia.
+- Sending through Resend.
+- Confirmation, "shipped" with a tracking link, "ready for pickup", late payment.
+- A hard to guess order link.
 
-Gotowe, gdy: każdy mail dochodzi przy właściwym zdarzeniu, na testowej skrzynce.
+Done when: each mail arrives at the right event, in a test inbox.
 
-## Etap 7. Panel właściciela
+## Stage 7. Owner panel
 
-Wymagania: W13a, W13b, W16a, W16b, W18, W17 (stawki i limity).
+Requirements: W13a, W13b, W16a, W16b, W18, W17 (rates and limits).
 
-- Anulowanie opłaconego zamówienia przed wysyłką.
-- Znak "zwrot do wykonania" i "zwrot wykonany".
-- Częściowy zwrot przy pozycji i ręczny powrót sztuki do oferty.
-- Notatki przy zamówieniu, numer przesyłki, link do śledzenia, data doręczenia.
+- Cancelling a paid order before shipping.
+- "Refund due" and "refund done" marks.
+- Partial return on a line and manual return of a unit to the offer.
+- Order notes, shipment number, tracking link, delivery date.
 
-Gotowe, gdy: właściciel przechodzi te czynności w panelu bez pomocy twórcy.
+Done when: the owner does these actions in the panel without the developer's help.
 
-## Etap 8. Treści, strony i SEO
+## Stage 8. Content, pages and SEO
 
-Wymagania: W16, W19, W20, W17 (treść).
+Requirements: W16, W19, W20, W17 (content).
 
-- Strony w Payload: kontakt, regulamin, prywatność, "Zwroty i reklamacje", "O firmie".
-- Formularz odstąpienia od umowy, bez konta.
-- Własny adres, tytuł i opis każdej kategorii i produktu.
+- Pages in Payload: contact, terms, privacy, "Returns and complaints", "About us".
+- Withdrawal form, without an account.
+- Own address, title and description for every category and product.
 
-Gotowe, gdy: warunki W16, W19 i W20 są spełnione.
+Done when: the W16, W19 and W20 conditions are met.
 
-Zależy od: prawnika (P6, P7). Bez niego formularz i treść prawna nie są gotowe do startu.
+Depends on: a lawyer (P6, P7). Without them the form and the legal text are not ready for launch.
 
-## Etap 9. Wdrożenie
+## Stage 9. Deployment
 
-Wymagania: W21, W22, start sklepu.
+Requirements: W21, W22, shop launch.
 
-- VPS, Docker, wdrożenia z CI.
-- Codzienne kopie bazy i zdjęć poza serwerem. **Próba przywrócenia kopii.**
-- HTTPS i domena.
-- Stripe i Resend w trybie produkcyjnym.
-- Przegląd dostępu: panel tylko dla właściciela, cudze zamówienie niedostępne, brak numerów kart w danych.
+- VPS, Docker, deployments from CI.
+- Daily copies of the database and images off the server. **A restore rehearsal.**
+- HTTPS and a domain.
+- Stripe and Resend in production mode.
+- Access review: panel only for the owner, other people's orders unreachable, no card numbers in the data.
 
-Gotowe, gdy: kopia przywraca się w godzinę, a pełne zamówienie testowe przechodzi na produkcji.
+Done when: a backup restores within an hour, and a full test order goes through on production.
 
-## Przed startem sklepu
+## Before the shop launches
 
-Poza kodem, a blokuje start (PRD, sekcja 9):
+Outside the code, but blocking the launch (PRD, section 9):
 
-- **Właściciel:** dane produktów (P2), paczki, stawki i limity (P3), czas wykonania (P4), miejsce odbioru (P5).
-- **Prawnik:** zwroty i reklamacje (P6), formularz odstąpienia (P7), GPSR (P8).
-- **Księgowy:** VAT, KSeF, kasa fiskalna (P9).
-- **Umowy:** powierzenie danych z właścicielem i z dostawcą maili.
-- **Prowizje Stripe:** porównanie cennika przez właściciela.
+- **Owner:** product data (P2), parcels, rates and limits (P3), lead time (P4), pickup place (P5).
+- **Lawyer:** returns and complaints (P6), withdrawal form (P7), GPSR (P8).
+- **Accountant:** VAT, KSeF, cash register (P9).
+- **Agreements:** data processing with the owner and with the mail provider.
+- **Stripe fees:** the owner compares the price list.
 
-## Ryzyka planu
+## Plan risks
 
-1. **Etap 1 może się nie udać.** Wtedy zmienia się operator, a może i część planu.
-2. **Starter jest z sierpnia 2026.** Może nie pasować do najnowszego Vendure i trzeba go będzie podnieść.
-3. **Panel Vendure:** funkcje z etapu 7 wymagają rozszerzeń panelu. Ich koszt jest jeszcze nieznany.
-4. **Anulowanie po 48 godzinach:** wymaga zadania w tle. Nie sprawdzono jeszcze, jak Vendure je planuje.
+1. **Stage 1 may fail.** Then the provider changes, and maybe part of the plan.
+2. **The starter is from August 2026.** It may not match the newest Vendure and will need upgrading.
+3. **Vendure panel:** stage 7 features need panel extensions. Their cost is not known yet.
+4. **Cancellation after 48 hours:** needs a background job. How Vendure schedules it has not been checked.

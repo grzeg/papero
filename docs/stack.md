@@ -1,131 +1,131 @@
 # Stack: Papero
 
-Źródło: [prd.md](prd.md)
-Data: 2026-12-03
-Status: przyjęte
+Source: [prd.md](prd.md)
+Date: 2026-12-03
+Status: accepted
 
-## Decyzja
+## Decision
 
-- **Silnik sklepu:** Vendure (TypeScript, Node.js), na własnym serwerze.
-- **CMS:** Payload, na treść i strony.
-- **Frontend sklepu:** Next.js (App Router), z oficjalnym starterem Vendure. Payload działa w tej samej aplikacji.
-- **Operator płatności:** Stripe, z wtyczką `@vendure-community/stripe-plugin`. Metody: BLIK i Przelewy24.
-- **Hosting:** jeden VPS w UE, wszystko w Dockerze: Vendure (serwer i worker), Next.js z Payload, Postgres.
-- **Utrzymanie:** autor projektu.
+- **Commerce engine:** Vendure (TypeScript, Node.js), self-hosted.
+- **CMS:** Payload, for content and pages.
+- **Shop frontend:** Next.js (App Router), with the official Vendure starter. Payload runs in the same app.
+- **Payment provider:** Stripe, with the `@vendure-community/stripe-plugin` plugin. Methods: BLIK and Przelewy24.
+- **Hosting:** one VPS in the EU, everything in Docker: Vendure (server and worker), Next.js with Payload, Postgres.
+- **Maintenance:** the project author.
 
-## Dlaczego
+## Why
 
-Porównane: Vendure, Medusa i Payload jako silnik. Sprawdzone w aktualnej dokumentacji, 2026-12-03.
+Compared: Vendure, Medusa and Payload as the engine. Checked in current documentation, 2026-12-03.
 
-| Reguła z PRD | Vendure | Medusa | Payload (plugin sklepu) |
+| PRD rule | Vendure | Medusa | Payload (ecommerce plugin) |
 |---|---|---|---|
-| Zamówienie "nowe" przed wpłatą, anulowanie po 48 godzinach (W12, W13) | Stan zamówienia przed płatnością | Zamówienie powstaje przy płatności | Zamówienie powstaje dopiero po wpłacie |
-| Zajęcie sztuki od złożenia zamówienia (W4) | Własna reguła, kiedy zająć sztukę (`StockAllocationStrategy`) | Rezerwacja przy złożeniu zamówienia | Nie sprawdzono |
-| Stan "gotowe do odbioru" (W13) | Własne stany i przejścia (`OrderProcess`) | Stały status, trzeba trzymać własny obok | Stała lista: processing, completed, cancelled, refunded |
-| Dostawa za najdroższą klasę (W7) | Własny kalkulator (`ShippingCalculator`) | Własny dostawca z ceną | Brak dostawy w pluginie |
+| "New" order before payment, cancellation after 48 hours (W12, W13) | Order state before payment | Order is created at payment | Order is created only after payment |
+| Unit reserved from ordering (W4) | Own rule for when to allocate (`StockAllocationStrategy`) | Reservation when the order is placed | Not checked |
+| "Ready for pickup" state (W13) | Own states and transitions (`OrderProcess`) | Fixed status, an own one must be kept alongside | Fixed list: processing, completed, cancelled, refunded |
+| Delivery by the most expensive class (W7) | Own calculator (`ShippingCalculator`) | Own provider with a price | No delivery in the plugin |
 
-- **Vendure:** reguły z PRD robi się konfiguracją, bez obchodzenia silnika.
-- **Medusa:** mocna, ale nasze stany trzeba by trzymać obok jej statusów.
-- **Payload:** dokumentacja mówi, że plugin sklepu nie obsługuje dostawy ani podatków. Dobry jako CMS.
+- **Vendure:** the PRD rules are configuration, without working around the engine.
+- **Medusa:** strong, but our states would have to be kept next to its statuses.
+- **Payload:** the documentation says the ecommerce plugin handles neither delivery nor taxes. Good as a CMS.
 
-## Operator płatności
+## Payment provider
 
-Porównane 2026-12-03: Stripe, Mollie oraz PayU, Tpay i Przelewy24 bezpośrednio.
+Compared 2026-12-03: Stripe, Mollie, and PayU, Tpay and Przelewy24 directly.
 
 | | Stripe | Mollie | PayU, Tpay, Przelewy24 |
 |---|---|---|---|
-| BLIK i Przelewy24 w PLN | tak | tak | tak |
-| Wtyczka do Vendure | v2.0.0, zmiany 2026-11-09 | v1.0.3, zmiany 2026-11-11 | brak, trzeba napisać własną |
-| Podwójne potwierdzenie wpłaty (W12) | README opisuje ochronę | nie opisuje | własny kod |
-| Opóźnione powiadomienia | nie zgłasza | README ostrzega, jest ręczne sprawdzenie | własny kod |
-| Formularz płatności | na stronie sklepu (Stripe Elements) | strona Mollie | zależy |
+| BLIK and Przelewy24 in PLN | yes | yes | yes |
+| Vendure plugin | v2.0.0, changes 2026-11-09 | v1.0.3, changes 2026-11-11 | none, would have to be written |
+| Double payment confirmation (W12) | README describes protection | not described | own code |
+| Delayed notifications | none reported | README warns, there is a manual check | own code |
+| Payment form | on the shop site (Stripe Elements) | Mollie page | depends |
 
-- **Czemu Stripe:** W12 to najbardziej ryzykowna część PRD, a wtyczka Stripe najlepiej opisuje ponowne i podwójne powiadomienia. Wiadomo to z README, kodu nie testowano.
-- **Wyścig o ostatnią sztukę:** README wtyczki ostrzega przed nim przy pobraniu pieniędzy od razu. U nas sztuka jest zajęta od złożenia zamówienia (W4), więc go nie ma.
-- **Pobranie pieniędzy:** od razu (`captureMethod: 'automatic'`). Tryb ręczny nie obsługuje m.in. płatności bankowych, a BLIK jest płatnością bankową.
+- **Why Stripe:** W12 is the riskiest part of the PRD, and the Stripe plugin describes repeated and double notifications best. This is from the README; the code was not tested.
+- **Race for the last unit:** the plugin README warns about it when money is captured immediately. Here the unit is reserved from ordering (W4), so it does not exist.
+- **Capture:** immediate (`captureMethod: 'automatic'`). Manual mode does not support bank payments among others, and BLIK is a bank payment.
 
-## Frontend sklepu
+## Shop frontend
 
-Porównane 2026-12-03: Next.js i TanStack Start. Oba mają oficjalny starter Vendure z tym samym wyglądem.
+Compared 2026-12-03: Next.js and TanStack Start. Both have an official Vendure starter with the same look.
 
 | | Next.js | TanStack Start |
 |---|---|---|
-| Starter Vendure | jest (App Router, next-intl, Tailwind) | jest |
-| Payload w tej samej aplikacji | podstawowa droga w dokumentacji | możliwe, osobny pakiet `@payloadcms/tanstack-start` |
-| SEO (W20) | strony renderowane na serwerze | też, mniej sprawdzonych przykładów |
-| Stripe Elements (W12) | komponenty React | komponenty React |
+| Vendure starter | yes (App Router, next-intl, Tailwind) | yes |
+| Payload in the same app | the primary way in the documentation | possible, separate `@payloadcms/tanstack-start` package |
+| SEO (W20) | server-rendered pages | also, fewer proven examples |
+| Stripe Elements (W12) | React components | React components |
 
-- **Czemu Next.js:** sklep i panel treści w jednej aplikacji to jeden proces mniej, a dla Payload to podstawowa droga.
+- **Why Next.js:** shop and content panel in one app is one process fewer, and it is the primary way for Payload.
 
 ## Hosting
 
-Wybrane: jeden VPS, bo jest najtańszy, a skala to ok. 10 zamówień w miesiącu. Odrzucone: PaaS (ok. 80–200 zł/mies.) i Vercel z VPS (darmowy plan Vercel jest tylko do użytku niekomercyjnego).
+Chosen: one VPS, because it is cheapest and the scale is about 10 orders a month. Rejected: PaaS (about 80–200 PLN/month) and Vercel with a VPS (Vercel's free plan is for non-commercial use only).
 
-Ceny z 2026-12-03, ze stron porównawczych, bez VAT. Źródła się różnią, a ceny w 2026 rosły. Sprawdzić u dostawcy przed zakupem.
+Prices from 2026-12-03, from comparison sites, without VAT. Sources differ and prices rose in 2026. Check with the provider before buying.
 
-| Dostawca | Plan, 8 GB RAM | Cena / mies. | Uwagi |
+| Provider | Plan, 8 GB RAM | Price / month | Notes |
 |---|---|---|---|
-| Hetzner | CX33, 4 vCPU, 80 GB | ok. 8,99 € z IPv4 | Bywa niedostępny. Magazyn plików w tej samej sieci |
-| netcup | VPS Lite 2 G12.5s, 4 vCPU, 160 GB | ok. 7,98 € | Umowa na 3 miesiące |
-| netcup | VPS 1000 G12.5, 4 vCPU, 128 GB | ok. 10,35–14,01 € | Zależy od długości umowy |
-| OVHcloud | VPS-1 lub VPS-2 | ok. 6,49–9,99 € | Źródła podają różne parametry planów |
+| Hetzner | CX33, 4 vCPU, 80 GB | about €8.99 with IPv4 | Sometimes unavailable. File storage in the same network |
+| netcup | VPS Lite 2 G12.5s, 4 vCPU, 160 GB | about €7.98 | 3 month contract |
+| netcup | VPS 1000 G12.5, 4 vCPU, 128 GB | about €10.35–14.01 | Depends on contract length |
+| OVHcloud | VPS-1 or VPS-2 | about €6.49–9.99 | Sources give different plan specs |
 
-- **Rekomendacja:** Hetzner CX33. 8 GB daje zapas na Vendure z workerem, Next.js z Payload i Postgres na jednym serwerze.
-- **Budowanie:** obrazy budowane w CI, nie na serwerze. Budowa Next.js na małym serwerze może zabraknąć pamięci.
-- **Kopie bazy:** codziennie, poza serwerem. Hetzner Object Storage kosztuje ok. 6,49 €/mies. za 1 TB. Tańsza opcja jest do sprawdzenia.
-- **Zdjęcia produktów:** na dysku serwera, objęte kopiami.
+- **Recommendation:** Hetzner CX33. 8 GB leaves headroom for Vendure with the worker, Next.js with Payload and Postgres on one server.
+- **Builds:** images are built in CI, not on the server. A Next.js build on a small server may run out of memory.
+- **Database backups:** daily, off the server. Hetzner Object Storage costs about €6.49/month per 1 TB. A cheaper option is to be checked.
+- **Product images:** on the server disk, included in backups.
 
-### Maile (W15)
+### Mails (W15)
 
-Ceny darmowych planów z 2026-12-03, ze stron porównawczych.
+Free plan prices from 2026-12-03, from comparison sites.
 
-| Dostawca | Darmowy plan |
+| Provider | Free plan |
 |---|---|
-| Resend | 3000 maili/mies., do 100 dziennie |
-| Brevo | 300 maili dziennie, ze stopką Brevo |
-| Postmark | 100 maili/mies. |
+| Resend | 3000 mails/month, up to 100 a day |
+| Brevo | 300 mails a day, with a Brevo footer |
+| Postmark | 100 mails/month |
 
-- **Rekomendacja:** Resend. Przy kilkudziesięciu zamówieniach w miesiącu darmowy plan wystarcza, bez obcej stopki w mailach.
-- **RODO:** dostawca maili przetwarza dane klientów. Trzeba sprawdzić, gdzie trzyma dane, i zawrzeć umowę powierzenia.
+- **Recommendation:** Resend. With a few dozen orders a month the free plan is enough, without a foreign footer in mails.
+- **GDPR:** the mail provider processes customer data. Check where it stores data and sign a processing agreement.
 
-### Koszt
+### Cost
 
-| Pozycja | Netto / mies. |
+| Item | Net / month |
 |---|---|
-| Serwer Hetzner CX33 | ok. 9 € |
-| Kopie w Hetzner Object Storage | ok. 6,49 € |
-| Maile Resend | 0 € |
-| Razem | ok. 15,5 €, czyli ok. 65–70 zł |
+| Hetzner CX33 server | about €9 |
+| Backups in Hetzner Object Storage | about €6.49 |
+| Resend mails | €0 |
+| Total | about €15.5, i.e. about 65–70 PLN |
 
-Do tego domena .pl, ok. 50–100 zł rocznie (z pamięci, niesprawdzone).
+Plus a .pl domain, about 50–100 PLN a year (from memory, unverified).
 
-## Sprawdzone po decyzji
+## Checked after the decision
 
-- **Licencja:** Vendure jest na GPLv3, z wyjątkiem dla wtyczek. Jest też płatna wersja (Vendure Platform), której nie potrzebujemy.
-- **Panel po polsku:** nowy panel Vendure (Dashboard) ma polskie tłumaczenie (`pl.po`).
-- **Wersja:** najnowsze wydanie to v3.8.2 z 2026-11-12.
-- **Płatności:** wtyczki Stripe, Braintree i Mollie są wtyczkami społeczności, nie częścią rdzenia. Obie sprawdzone wymagają `@vendure/core` ^3.6.
+- **Licence:** Vendure is GPLv3 with an exception for plugins. There is also a paid version (Vendure Platform), which we do not need.
+- **Panel in Polish:** the new Vendure panel (Dashboard) has a Polish translation (`pl.po`).
+- **Version:** the latest release is v3.8.2 from 2026-11-12.
+- **Payments:** the Stripe, Braintree and Mollie plugins are community plugins, not part of the core. Both checked ones require `@vendure/core` ^3.6.
 
-## Ryzyka
+## Risks
 
-1. **Dwa panele:** właściciel ma osobny panel sklepu (Vendure) i panel treści (Payload).
-2. **GPLv3:** przy sklepie na własnym serwerze zwykle to nie problem. Gdyby kod sklepu miał być rozdawany lub sprzedawany innym, trzeba to sprawdzić.
-3. **Płatności:** wtyczki utrzymuje społeczność. Mogą nie nadążać za wersjami Vendure.
-4. **Formularz płatności:** Stripe Elements trzeba zbudować we froncie sklepu, w tym link do zapłaty po zamknięciu okna (W12).
-5. **Prowizje:** niesprawdzone. Polscy operatorzy mogą być tańsi, ale nie mają wtyczki.
-6. **Przelewy24:** wpłata może przyjść później niż przy BLIK. Wtedy działa zwrot całości (W12, P15 z PRD).
-7. **Starter ma za dużo:** zawiera konta klientów, a te są poza MVP. Trzeba je usunąć.
-8. **Złożoność Next.js:** cache i renderowanie na serwerze łatwo źle ustawić.
-9. **Jedna aplikacja:** sklep i panel treści padają razem.
-10. **Jeden serwer:** gdy padnie, nie działa ani sklep, ani panel. Kopie muszą dać się przywrócić w godzinę.
-11. **Ceny hostingu:** w 2026 rosły kilka razy. Szacunek może się zdezaktualizować.
-12. **Utrzymanie:** łatki, kopie i awarie serwera są po stronie autora, także po starcie.
+1. **Two panels:** the owner has a separate shop panel (Vendure) and content panel (Payload).
+2. **GPLv3:** for a self-hosted shop this is usually not a problem. If the shop code were to be given or sold to others, it has to be checked.
+3. **Payments:** the plugins are community maintained. They may lag behind Vendure versions.
+4. **Payment form:** Stripe Elements has to be built in the shop frontend, including the payment link after closing the window (W12).
+5. **Fees:** unverified. Polish providers may be cheaper, but have no plugin.
+6. **Przelewy24:** a payment may arrive later than with BLIK. Then the full refund applies (W12, P15 in the PRD).
+7. **The starter has too much:** it includes customer accounts, which are outside the MVP. They have to be removed.
+8. **Next.js complexity:** caching and server rendering are easy to configure wrongly.
+9. **One app:** shop and content panel go down together.
+10. **One server:** when it goes down, neither shop nor panel works. Backups must restore within an hour.
+11. **Hosting prices:** they rose several times in 2026. The estimate may go out of date.
+12. **Maintenance:** patches, backups and server failures are on the author, also after launch.
 
-## Otwarte
+## Open
 
-- **Prowizje Stripe:** właściciel porównuje cennik na swoich kwotach, przed startem.
-- **Starter a płatność:** nie sprawdzono, jak starter obsługuje płatność i czy pasuje do wtyczki Stripe.
-- **Aktualne ceny:** sprawdzić u dostawcy serwera i magazynu przed zakupem.
-- **Tańsze kopie:** czy jest tańszy magazyn niż Hetzner Object Storage przy małej bazie.
-- **Maile a RODO:** gdzie Resend trzyma dane i czy ma umowę powierzenia.
-- **Jakość polskiego tłumaczenia panelu:** plik jest, kompletności nie sprawdzono.
+- **Stripe fees:** the owner compares the price list on their own amounts, before launch.
+- **Starter and payment:** not checked how the starter handles payment and whether it fits the Stripe plugin.
+- **Current prices:** check with the server and storage provider before buying.
+- **Cheaper backups:** is there cheaper storage than Hetzner Object Storage for a small database.
+- **Mails and GDPR:** where Resend stores data and whether it has a processing agreement.
+- **Quality of the Polish panel translation:** the file exists, completeness not checked.

@@ -1,188 +1,188 @@
 # Shape notes: Papero
 
 Source: README.md
-Date: 2026-12-02, uzupełnione 2026-12-03
+Date: 2026-12-02, extended 2026-12-03
 
 ## Summary
 
-Papero jest dla przedsiębiorcy, który chce sprzedawać meble warsztatowe w sieci, i dla jego klientów: głównie hobbystów, a w drugiej kolejności małych firm. Przedsiębiorca nie ma dziś miejsca w sieci, gdzie sam pokaże markę, poprowadzi ofertę i przyjmie zamówienie (hipoteza). Papero łączy sklep (katalog, koszyk, zamówienia) z wizytówką firmy, a właściciel sam zmienia treść i ofertę w panelu.
+Papero is for a business owner who wants to sell workshop furniture online, and for their customers: mainly hobbyists and, secondly, small businesses. Today the owner has no place online where they can show the brand, run the offer and take orders themselves (hypothesis). Papero combines a shop (catalogue, cart, orders) with the company's web presence, and the owner changes content and offer in a panel.
 
 ## User
 
-- Główny użytkownik: hobbysta, który urządza garaż lub warsztat w domu.
-- Drugi użytkownik: mała firma, np. mechanik lub stolarz. Kupuje tą samą drogą co hobbysta.
-- Gdy potrzeby się kłócą, wygrywa hobbysta.
-- Właściciel sklepu prowadzi ofertę i obsługuje zamówienia. Ma zarejestrowaną działalność.
-- Dziś właściciel ma nieregularne zamówienia z powiatu, od hobbystów i firm.
-- Cel właściciela: dotrzeć do większej grupy klientów. Miara: 10 opłaconych zamówień w miesiącu spoza powiatu, w 6 miesięcy od startu (liczby do potwierdzenia z właścicielem).
-- Chwila, w której hobbysta sięga po Papero: nieustalona, patrz Open questions.
+- Primary user: a hobbyist fitting out a garage or home workshop.
+- Secondary user: a small business, e.g. a mechanic or a carpenter. Buys the same way as the hobbyist.
+- When needs conflict, the hobbyist wins.
+- The shop owner runs the offer and handles orders. They have a registered business.
+- Today the owner has irregular orders from the county, from hobbyists and businesses.
+- Owner's goal: reach more customers. Measure: 10 paid orders a month from outside the county, within 6 months of launch (numbers to be confirmed with the owner).
+- The moment a hobbyist reaches for Papero: not established, see Open questions.
 
 ## Problem
 
-Całość to hipoteza. Można ją sprawdzić z obecnymi klientami właściciela.
+All of this is a hypothesis. It can be checked with the owner's current customers.
 
-- Dziś hobbysta szuka w marketach i na Allegro albo robi meble sam.
-- Kupuje rzadko, raz na kilka lat.
-- Nie wie, czy mebel wytrzyma i czy się zmieści.
+- Today the hobbyist searches in DIY stores and on Allegro or builds furniture themselves.
+- Buys rarely, once every few years.
+- Does not know whether the furniture will hold the load and fit.
 
 ## Main flow
 
-1. Hobbysta wchodzi z Google lub reklamy na kategorię albo produkt.
-2. Sprawdza wymiar, nośność, zdjęcia, cenę, koszt i czas dostawy.
-3. Dodaje produkt do koszyka.
-4. Podaje dane i wybiera dostawę albo odbiór osobisty, bez zakładania konta.
-5. Płaci online i dostaje mail z potwierdzeniem.
-6. Właściciel widzi zamówienie i wysyła mebel albo wydaje go przy odbiorze.
+1. The hobbyist arrives from Google or an ad at a category or a product.
+2. They check dimensions, load capacity, photos, price, delivery cost and time.
+3. They add the product to the cart.
+4. They enter their details and choose delivery or personal pickup, without creating an account.
+5. They pay online and get a confirmation mail.
+6. The owner sees the order and ships the furniture or hands it over at pickup.
 
 ## MVP scope
 
-- Katalog produktów i kategorie. Na start 5 do 10 modeli.
-- Karta produktu: wymiar, nośność, zdjęcia, cena, koszt i czas dostawy, oznaczenie "od ręki" lub "na zamówienie", informacja, czy mebel trzeba złożyć.
-- Koszyk i zamówienie bez konta, z polem "chcę fakturę" (NIP i nazwa firmy).
-- Płatność online, dostawa i odbiór osobisty.
-- Mail z potwierdzeniem zamówienia oraz maile "wysłane" (z linkiem do śledzenia), "gotowe do odbioru" i o spóźnionej wpłacie.
-- Panel właściciela: oferta, treść, lista i obsługa zamówień.
-- Podstawy SEO.
-- Strony: kontakt, regulamin, prywatność, zwroty.
+- Product catalogue and categories. 5 to 10 models at launch.
+- Product card: dimensions, load capacity, photos, price, delivery cost and time, "in stock" or "made to order" mark, whether the furniture needs assembly.
+- Cart and order without an account, with an "I want an invoice" field (NIP and company name).
+- Online payment, delivery and personal pickup.
+- Order confirmation mail and "shipped" (with tracking link), "ready for pickup" and late payment mails.
+- Owner panel: offer, content, order list and handling.
+- SEO basics.
+- Pages: contact, terms, privacy, returns.
 
-Świadome wyjątki od testu "czy droga działa bez tego":
+Deliberate exceptions to the "does the flow work without it" test:
 
-- Strona "O firmie": buduje zaufanie do nieznanej marki.
-- Formularz odstąpienia od umowy bez konta: ze względu na prawo, do potwierdzenia z prawnikiem.
+- An "About us" page: builds trust in an unknown brand.
+- A withdrawal form without an account: because of the law, to be confirmed with a lawyer.
 
 ## Non-goals
 
-- Kampanie w Papero, blog i kody rabatowe. Płatne reklamy ruszają razem z MVP, ale prowadzi się je poza Papero.
-- Konto klienta, historia zamówień w koncie i opinie.
-- Wyceny i ceny hurtowe dla firm.
-- Konfigurator: meble na wymiar i planer 3D.
-- Sprzedaż za granicę. Tylko Polska, po polsku, w złotówkach.
-- Integracja z kurierem. Pierwszy kandydat po MVP.
-- Śledzące cookies, formularz reklamacji i zwrot pieniędzy z panelu Papero.
-- Integracje z Allegro, magazynem i księgowością. Liczbę sztuk "od ręki" sklep prowadzi sam.
-- Usługa montażu u klienta.
-- Instrukcja składania na stronie (PDF). Drukowana jest w paczce.
-- Zaliczki.
-- Płatność przy odbiorze.
-- Wystawianie faktur w Papero.
+- Campaigns in Papero, a blog and discount codes. Paid ads start with the MVP but are run outside Papero.
+- Customer accounts, order history in an account and reviews.
+- Quotes and wholesale prices for businesses.
+- A configurator: made-to-measure furniture and a 3D planner.
+- Selling abroad. Poland only, in Polish, in złoty.
+- Courier integration. The first candidate after the MVP.
+- Tracking cookies, a complaint form and refunds from the Papero panel.
+- Integrations with Allegro, a warehouse and accounting. The shop keeps the "in stock" count itself.
+- Assembly service at the customer's.
+- Assembly instructions on the site (PDF). They are printed in the parcel.
+- Deposits.
+- Cash on delivery.
+- Issuing invoices in Papero.
 
 ## Business rules
 
-Kwoty w przykładach są zmyślone.
+Amounts in examples are made up.
 
-### Produkty i stan
+### Products and stock
 
-- Właściciel składa meble, częściowo z gotowych elementów.
-- Każdy produkt jest "od ręki" (z liczbą sztuk) albo "na zamówienie" (z czasem wykonania).
-- Sztuka "od ręki" jest zajęta od złożenia zamówienia. Anulowanie po 48 godzinach ją zwalnia.
-- Przykład: została 1 szafka od ręki. Anna zamawia ją ze stołem na zamówienie (14 dni). Szafka znika z oferty, a całość jedzie po 14 dniach. Brak wpłaty w 48 godzin: szafka wraca.
+- The owner builds the furniture, partly from ready-made parts.
+- Each product is either "in stock" (with a unit count) or "made to order" (with a lead time).
+- An "in stock" unit is reserved from the moment of ordering. Cancellation after 48 hours releases it.
+- Example: 1 cabinet left in stock. Anna orders it with a made-to-order table (14 days). The cabinet leaves the offer and everything ships after 14 days. No payment within 48 hours: the cabinet comes back.
 
-### Dostawa
+### Delivery
 
-- Każdy produkt ma klasę dostawy: paczka lub paleta.
-- Odbiór osobisty kosztuje 0 zł i też jest płatny online z góry.
-- Mieszany koszyk: jedna wysyłka, gdy gotowe jest wszystko.
-- Meble jadą w częściach, gdzie się da, z drukowaną instrukcją w paczce.
-- Zamówienie płaci za dostawę raz, według najdroższej klasy w koszyku.
-- Koszt dostawy widać już na karcie produktu.
-- Są dwa limity sztuk: niższy dla dostawy i wyższy dla całego zamówienia. Powyżej niższego klient pisze do sklepu albo wybiera odbiór osobisty.
-- Przy odbiorze osobistym sklep nie pyta o adres.
-- Przykład: szafka 400 zł (dostawa 30 zł) + stół 1500 zł (dostawa 200 zł) = 1900 + 200 = 2100 zł. Przy odbiorze osobistym: 1900 zł.
+- Each product has a delivery class: parcel or pallet.
+- Personal pickup costs 0 PLN and is also paid online in advance.
+- Mixed cart: one shipment, when everything is ready.
+- Furniture travels in parts where possible, with printed instructions in the parcel.
+- An order pays for delivery once, by the most expensive class in the cart.
+- The delivery cost is visible on the product card.
+- There are two unit limits: a lower one for delivery and a higher one for the whole order. Above the lower one the customer writes to the shop or chooses pickup.
+- For personal pickup the shop does not ask for an address.
+- Example: cabinet 400 PLN (delivery 30 PLN) + table 1500 PLN (delivery 200 PLN) = 1900 + 200 = 2100 PLN. With pickup: 1900 PLN.
 
-### Zamówienie i płatność
+### Order and payment
 
-- Stany przy dostawie: nowe → opłacone → wysłane → zakończone.
-- Stany przy odbiorze osobistym: nowe → opłacone → gotowe do odbioru → zakończone.
-- Z boku w obu: anulowane i zwrócone.
-- Przy "gotowe do odbioru" klient dostaje mail. Po odbiorze właściciel klika "zakończone".
-- Klient płaci całość z góry.
-- Wysyłka rusza dopiero po potwierdzeniu wpłaty przez operatora płatności. Powrót klienta na stronę niczego nie dowodzi.
-- Klient zamyka okno płatności: zamówienie zostaje nowe, klient dostaje link do zapłaty.
-- Brak wpłaty przez 48 godzin: zamówienie anulowane.
-- Spóźniona wpłata wraca w całości, zamówienie zostaje anulowane.
-- Opłacone zamówienie anuluje właściciel, tylko przed wysyłką lub wydaniem.
-- Pieniądze właściciel zwraca w panelu operatora płatności. Lista pokazuje "zwrot do wykonania", aż to oznaczy.
-- Numer przesyłki i link wpisuje właściciel. "Zakończone" klika po doręczeniu, z datą, albo przy wydaniu.
-- Operator potwierdza tę samą wpłatę dwa razy: nadal jedno opłacone zamówienie.
-- Właściciel zmienia cenę po zakupie: zamówienie trzyma starą cenę.
+- States with delivery: new → paid → shipped → completed.
+- States with personal pickup: new → paid → ready for pickup → completed.
+- Aside in both: cancelled and returned.
+- On "ready for pickup" the customer gets a mail. After pickup the owner clicks "completed".
+- The customer pays everything in advance.
+- Shipping starts only after the payment provider confirms the payment. The customer's return to the site proves nothing.
+- The customer closes the payment window: the order stays new and the customer gets a payment link.
+- No payment within 48 hours: the order is cancelled.
+- A late payment is returned in full and the order stays cancelled.
+- The owner cancels a paid order, only before shipping or handover.
+- The owner returns money in the payment provider's panel. The list shows "refund due" until they mark it.
+- The owner enters the shipment number and link. They click "completed" after delivery, with the date, or at handover.
+- The provider confirms the same payment twice: still one paid order.
+- The owner changes a price after purchase: the order keeps the old price.
 
-### Zwroty
+### Returns
 
-Do sprawdzenia przez prawnika.
+To be checked by a lawyer.
 
-- Konsument ma 14 dni od odbioru na odstąpienie, bez podania powodu.
-- Sklep oddaje cenę i koszt najtańszej zwykłej dostawy z oferty.
-- Klient płaci za odesłanie, o ile sklep go o tym uprzedził.
-- Sklep może wstrzymać zwrot pieniędzy, aż dostanie mebel lub dowód nadania.
-- Przykład dla zamówienia 2100 zł: zwrot całości = 2100 zł, zwrot samej szafki = 400 zł, zwrot samego stołu = 1500 zł plus część dostawy do ustalenia.
+- A consumer has 14 days from receipt to withdraw, without giving a reason.
+- The shop refunds the price and the cost of the cheapest standard delivery offered.
+- The customer pays for sending it back if the shop told them so beforehand.
+- The shop may hold the refund until it gets the furniture or proof of sending.
+- Example for a 2100 PLN order: full return = 2100 PLN, cabinet only = 400 PLN, table only = 1500 PLN plus a share of delivery to be decided.
 
-- "Zwrócone" jest tylko przy pełnym zwrocie. Część jest zapisana przy pozycji.
-- Zwrócona sztuka wraca do oferty ręcznie.
-- Reklamacje idą mailem. Właściciel dodaje notatkę z datą i wynikiem przy zamówieniu.
+- "Returned" applies only to a full return. A partial one is recorded on the line.
+- A returned unit goes back to the offer manually.
+- Complaints go by mail. The owner adds a note with the date and outcome to the order.
 
-### Reklamy i cel
+### Ads and goal
 
-- Pole "Skąd o nas wiesz?" przy zamówieniu jest nieobowiązkowe.
-- Do celu liczy się tylko dostawa poza powiat, bez anulowanych i w pełni zwróconych.
+- The "How did you hear about us?" field on the order is optional.
+- Only delivery outside the county counts towards the goal, without cancelled and fully returned orders.
 
-### Faktury
+### Invoices
 
-- Właściciel wystawia dokument w swoim programie księgowym, poza Papero.
-- Klient widzi cenę brutto, z VAT.
-- Sklep sprawdza format i cyfrę kontrolną NIP. Błędny NIP zatrzymuje zamówienie do poprawy.
-- Przykład przy VAT 23%: 1500 zł brutto = 1219,51 zł netto + 280,49 zł VAT.
+- The owner issues the document in their accounting software, outside Papero.
+- The customer sees the gross price, VAT included.
+- The shop checks the NIP format and check digit. A wrong NIP stops the order until corrected.
+- Example at 23% VAT: 1500 PLN gross = 1219.51 PLN net + 280.49 PLN VAT.
 
-### Dostęp i dane
+### Access and data
 
-- Klient (bez konta) może kupić i dostać mail o swoim zamówieniu.
-- Właściciel zmienia ofertę i treść, widzi i obsługuje zamówienia.
-- Nie może być błędne: cena, koszt dostawy, kwota wpłaty, nośność, wymiar.
-- Nośność podaje właściciel z danych producenta lub testu. Nośność samych komponentów to nie nośność całego mebla.
-- Bez nośności i wymiaru produkt nie wchodzi do sprzedaży.
-- Nie może wyciec: imię, adres, telefon, mail, historia zamówień.
-- Danych karty sklep nie trzyma, robi to operator płatności.
-- Link do zamówienia z maila musi być trudny do zgadnięcia.
-- Dostęp twórcy do danych klientów trzeba ustalić z właścicielem na piśmie (umowa powierzenia danych).
-- Prawdziwych zamówień nie pokazujemy w portfolio.
+- A customer (without an account) can buy and get mail about their order.
+- The owner changes offer and content, sees and handles orders.
+- Must never be wrong: price, delivery cost, payment amount, load capacity, dimensions.
+- The owner provides load capacity from manufacturer data or a test. The capacity of components alone is not the capacity of the whole piece.
+- Without load capacity and dimensions a product does not go on sale.
+- Must not leak: name, address, phone, mail, order history.
+- The shop does not store card data; the payment provider does.
+- The order link in mails must be hard to guess.
+- The developer's access to customer data has to be agreed with the owner in writing (data processing agreement).
+- Real orders are not shown in the portfolio.
 
 ## Constraints
 
-- Headless CMS (z README). Wybór CMS i silnika sprzedażowego jest otwarty.
-- Projekt dla realnego klienta, a zarazem portfolio autora (z README).
+- Headless CMS (from README). The choice of CMS and commerce engine is open.
+- A project for a real client and also the author's portfolio (from README).
 
 ## Risks
 
-1. Najważniejsze: problem hobbysty to nadal hipoteza, a o dostawie, czasie wykonania i danych produktów właściciela wiemy mało. Odpowiedzi mogą zmienić resztę.
-2. Może nie być zdjęć, wymiarów ani nośności, a bez wymiaru i nośności produkt nie wchodzi do sprzedaży.
-3. Bez Allegro sklep żyje z Google i płatnych reklam. Google trwa, a reklamy kosztują. Hobbysta kupuje rzadko, więc trzeba wciąż łapać nowych ludzi.
-4. Zła stawka dostawy lub uszkodzona paleta zjada zysk.
-5. Zwroty, RODO, regulamin, bezpieczeństwo produktu (GPSR) i VAT wymagają prawnika i księgowego.
-6. Sklep stoi, gdy stoi operator płatności. Kurier może nie brać dużych mebli.
-7. Portfolio kusi, by dodać efektowne rzeczy, których właściciel nie potrzebuje.
-8. Ręczna faktura przy każdym zamówieniu to praca i ryzyko pomyłki.
-9. Kto składa mebel i sprzedaje go pod swoją marką, może być w świetle prawa producentem i odpowiadać za nośność i dokumenty (GPSR).
-10. Źle złożony mebel może nie utrzymać podanej nośności. Błąd w instrukcji może obciążyć sprzedawcę.
-11. Klient może oddać mebel zrobiony na zamówienie. Stały model z katalogu raczej nie jest wyjątkiem od prawa do zwrotu.
-12. Pełna wpłata z góry przy długim czekaniu może odstraszać.
+1. Most important: the hobbyist's problem is still a hypothesis, and we know little about delivery, lead times and the owner's product data. The answers may change the rest.
+2. There may be no photos, dimensions or load capacity, and without dimensions and load capacity a product does not go on sale.
+3. Without Allegro the shop lives off Google and paid ads. Google takes time and ads cost money. A hobbyist buys rarely, so new people must be reached all the time.
+4. A wrong delivery rate or a damaged pallet eats the profit.
+5. Returns, GDPR, terms, product safety (GPSR) and VAT need a lawyer and an accountant.
+6. The shop stops when the payment provider stops. The courier may refuse large furniture.
+7. The portfolio tempts adding flashy things the owner does not need.
+8. A manual invoice for every order means work and a risk of mistakes.
+9. Someone who assembles furniture and sells it under their own brand may in law be the manufacturer, liable for load capacity and documents (GPSR).
+10. Badly assembled furniture may not hold the stated load. An error in the instructions may be blamed on the seller.
+11. A customer may return made-to-order furniture. A fixed catalogue model is probably not an exception to the right of return.
+12. Full payment up front with a long wait may put people off.
 
 ## Open questions
 
-Blokują PRD: None
+Blocking the PRD: None
 
-Nie blokują PRD:
+Not blocking the PRD:
 
-- Czy właściciel ma zdjęcia, wymiary i nośność każdego produktu? Bez wymiaru i nośności produkt nie wchodzi do sprzedaży. Nie blokuje PRD, ale blokuje start sklepu.
-- Jakie są wagi i wymiary paczek, stawki i oba limity sztuk, i czy kurier bierze te meble? Reguła dostawy jest ustalona, brakuje liczb. Nie blokuje PRD, ale blokuje start sklepu.
-- Ile dni mija od zamówienia do wysyłki? Karta produktu musi to podać. Nie blokuje PRD, ale blokuje start sklepu.
-- Gdzie i kiedy klient odbiera mebel osobiście? Klient musi to wiedzieć przed zakupem. Nie blokuje PRD, ale blokuje start sklepu.
-- Czy właściciel jest producentem w świetle GPSR i co musi mieć: testy, dokumenty, treść instrukcji? Pytanie do prawnika. Nie blokuje PRD, ale blokuje start sklepu.
-- Czy właściciel potwierdza cel 10 zamówień w miesiącu, w 6 miesięcy od startu, i czy da radę tyle zrobić? Liczby są nasze. Nie blokuje.
-- W jakiej chwili hobbysta szuka mebli? Pomaga dobrać treść i SEO. Nie blokuje.
-- Kto prowadzi płatne reklamy, gdzie i za jaki budżet? Od tego zależy ruch na starcie. Nie blokuje.
-- Czy prawnik potwierdza zasady zwrotu, w tym częściowy zwrot dostawy, meble na zamówienie, jednoosobowe firmy, potrącenie za zużycie, odstąpienie przed wysyłką, reklamacje i informację o cookies? Ma wpływ na regulamin. Nie blokuje PRD, ale blokuje start sklepu.
-- Jak Polska wdrożyła funkcję odstąpienia od umowy (dyrektywa 2023/2673, stosowana od 19 czerwca 2026)? Decyduje o kształcie formularza. Niesprawdzone. Nie blokuje PRD, ale blokuje start sklepu.
-- Czy właściciel jest płatnikiem VAT i co go dotyczy: KSeF, kasa fiskalna? Ma wpływ na ceny i dokumenty. Pytanie do księgowego. Nie blokuje PRD, ale blokuje start sklepu.
-- Ile zamówień miesięcznie jest dziś? Wiemy tylko, że nieregularnie. Pokaże, czy ręczne faktury wystarczą. Nie blokuje.
-- Czy 48 godzin na wpłatę pasuje właścicielowi? To strzał. Nie blokuje.
-- Czy ktoś poza właścicielem, np. pracownik, potrzebuje dostępu? Na razie zakładamy, że nie. Nie blokuje.
-- Wybór CMS, silnika sprzedażowego, frontendu i hostingu (z README)? Decyzja techniczna, poza tymi notatkami. Nie blokuje.
+- Does the owner have photos, dimensions and load capacity for every product? Without dimensions and load capacity a product does not go on sale. Does not block the PRD, but blocks the launch.
+- What are the parcel weights and sizes, rates and both unit limits, and does the courier take this furniture? The delivery rule is settled, the numbers are missing. Does not block the PRD, but blocks the launch.
+- How many days pass between order and shipping? The product card must say. Does not block the PRD, but blocks the launch.
+- Where and when does the customer pick up furniture? The customer must know before buying. Does not block the PRD, but blocks the launch.
+- Is the owner a manufacturer under GPSR and what must they have: tests, documents, instruction content? A question for a lawyer. Does not block the PRD, but blocks the launch.
+- Does the owner confirm the goal of 10 orders a month within 6 months of launch, and can they produce that many? The numbers are ours. Not blocking.
+- When does a hobbyist look for furniture? Helps choose content and SEO. Not blocking.
+- Who runs the paid ads, where and on what budget? Early traffic depends on it. Not blocking.
+- Does a lawyer confirm the return rules, including partial delivery refund, made-to-order furniture, sole traders, deduction for wear, withdrawal before shipping, complaints and cookie information? Affects the terms. Does not block the PRD, but blocks the launch.
+- How did Poland implement the withdrawal function (directive 2023/2673, applied from 19 June 2026)? Decides the shape of the form. Unverified. Does not block the PRD, but blocks the launch.
+- Is the owner a VAT payer and what applies to them: KSeF, cash register? Affects prices and documents. A question for an accountant. Does not block the PRD, but blocks the launch.
+- How many orders a month are there today? We only know they are irregular. Will show whether manual invoices are enough. Not blocking.
+- Do 48 hours for payment suit the owner? It is a guess. Not blocking.
+- Does anyone besides the owner, e.g. an employee, need access? For now we assume not. Not blocking.
+- The choice of CMS, commerce engine, frontend and hosting (from README)? A technical decision, outside these notes. Not blocking.
