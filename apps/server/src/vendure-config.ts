@@ -136,7 +136,9 @@ export const config: VendureConfig = {
                 // Base of the links in mails. Locally the storefront runs on port 3001.
                 storefrontUrl: process.env.STOREFRONT_URL ?? 'http://localhost:3001',
                 // The URL of the password reset page of the Vendure Dashboard.
-                adminPasswordResetUrl: `http://localhost:${serverPort}/dashboard/reset-password`
+                adminPasswordResetUrl: IS_DEV
+                    ? `http://localhost:${serverPort}/dashboard/reset-password`
+                    : `${process.env.PUBLIC_URL}/dashboard/reset-password`
             },
         }),
         DashboardPlugin.init({

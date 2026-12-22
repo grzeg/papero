@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Daily backup: both databases and the product images go to the S3 bucket.
-# Cron on the server, for example:  15 3 * * * /opt/papero/deploy/backup.sh >> /var/log/papero-backup.log 2>&1
+# Cron on the server, for example:  15 3 * * * /opt/papero/deploy/backup.sh >> /opt/papero/deploy/backup.log 2>&1
 . "$(dirname "$0")/lib.sh"
 
 STAMP=$(date -u +%Y%m%dT%H%M%SZ)

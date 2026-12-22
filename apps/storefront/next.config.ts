@@ -18,7 +18,11 @@ const nextConfig: NextConfig = {
             },
             {
                 hostname: 'localhost'
-            }
+            },
+            // Production product images come from the shop's own domain. Read at build time.
+            ...(process.env.NEXT_PUBLIC_SITE_URL
+                ? [{hostname: new URL(process.env.NEXT_PUBLIC_SITE_URL).hostname}]
+                : []),
         ],
     }
 };

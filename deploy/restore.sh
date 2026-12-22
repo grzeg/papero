@@ -32,13 +32,27 @@ test)
 live)
     read -r -p "This REPLACES the live data with backup $STAMP. Type the domain to continue: " answer
     [ "$answer" = "$DOMAIN" ] || { echo "Cancelled"; exit 1; }
-    compose stop server worker storefront
+    # Load everything next to the live data first. A failure here leaves the shop running and untouched.
     for db in vendure payload; do
-        compose exec -T postgres_db pg_restore -U vendure -d "$db" --clean --if-exists --no-owner < "$BACKUP_TMP/$db-$STAMP.dump"
+        psql_run -c "DROP DATABASE IF EXISTS ${db}_new" -c "CREATE DATABASE ${db}_new"
+        compose exec -T postgres_db pg_restore -U vendure -d "${db}_new" --no-owner --single-transaction \
+            < "$BACKUP_TMP/$db-$STAMP.dump"
     done
     docker run --rm -v papero_assets:/assets -v "$BACKUP_TMP:/in:ro" alpine \
-        sh -c "rm -rf /assets/* && tar -xzf /in/assets-$STAMP.tar.gz -C /assets"
+        sh -ec "rm -rf /assets/.restore; mkdir /assets/.restore; tar -xzf /in/assets-$STAMP.tar.gz -C /assets/.restore"
+
+    # Swap. The replaced databases are kept.
+    compose stop server worker storefront
+    old=old_$(date -u +%Y%m%d%H%M%S)
+    for db in vendure payload; do
+        psql_run -c "ALTER DATABASE $db RENAME TO ${db}_$old" -c "ALTER DATABASE ${db}_new RENAME TO $db"
+    done
+    docker run --rm -v papero_assets:/assets alpine sh -ec '
+        find /assets -mindepth 1 -maxdepth 1 ! -name .restore -exec rm -rf {} +
+        find /assets/.restore -mindepth 1 -maxdepth 1 -exec mv {} /assets/ \;
+        rmdir /assets/.restore'
     compose up -d
+    echo "The previous databases are kept as vendure_$old and payload_$old. Drop them once the shop checks out."
     echo "Restored $STAMP"
     ;;
 *)

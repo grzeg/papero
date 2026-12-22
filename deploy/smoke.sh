@@ -18,7 +18,9 @@ check "content admin users list is closed"      "$(status "$BASE/api/users")" 40
 check "withdrawals cannot be read anonymously"  "$(status "$BASE/api/withdrawals")" 403
 check "withdrawals cannot be created over API"  "$(status "$BASE/api/withdrawals" POST '{"orderCode":"X","fullName":"a","email":"a@b.co"}')" 403
 check "Payload GraphQL playground is off"       "$(status "$BASE/api/graphql-playground")" 404
-check "Vendure GraphiQL is off"                 "$(status "$VENDURE/graphiql/admin")" 404
+# Behind Caddy this path goes to the storefront (a redirect), so anything but a served page is fine.
+graphiql=$(status "$VENDURE/graphiql/admin")
+if [ "$graphiql" != 200 ]; then echo "ok    Vendure GraphiQL is not served"; else echo "FAIL  Vendure GraphiQL is served"; fail=1; fi
 
 body=$(gql admin-api 'query{orders{items{id}}}')
 case "$body" in *FORBIDDEN*) echo "ok    admin API refuses the order list";; *) echo "FAIL  admin API order list: $body"; fail=1;; esac

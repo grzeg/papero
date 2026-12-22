@@ -23,7 +23,7 @@ Jeden VPS, wszystko w Dockerze: Postgres, Vendure (serwer i worker), sklep z Pay
 sudo mkdir -p /opt/papero && sudo chown $USER /opt/papero
 git clone https://github.com/<owner>/papero.git /opt/papero
 cd /opt/papero/deploy
-cp .env.example .env && chmod 600 .env && $EDITOR .env      # wszystkie pola
+cp .env.example .env && chmod 600 .env && $EDITOR .env      # wszystkie pola; sekrety: openssl rand -hex 24
 echo <PAT z read:packages> | docker login ghcr.io -u <login> --password-stdin
 docker compose --env-file .env up -d
 docker compose --env-file .env exec server npm run stripe:setup     # metoda płatności, kanał PLN
@@ -32,14 +32,14 @@ docker compose --env-file .env exec server npm run shipping:setup   # kurier i o
 
 Potem w Dashboardzie (`https://<domena>/dashboard`) właściciel wpisuje swoje stawki dostawy, produkty i dane sprzedażowe, a w `https://<domena>/admin` tworzy konto Payload i treść stron. Pierwsze konto Payload zakłada się na stronie `/admin`, więc zrób to od razu po starcie.
 
-Od tej chwili każdy zielony `main` sam trafia na serwer (workflow Deploy). Ręcznie: `./deploy.sh [tag]` na serwerze.
+Od tej chwili każdy zielony `main` sam trafia na serwer (workflow Deploy). Ręcznie: `./deploy.sh [sha]` na serwerze, bez argumentu najnowszy `main`. Skrypt przełącza `/opt/papero` na ten sam commit co obrazy (nie edytuj tam plików z repo) i zapisuje `TAG` w `.env`. `SITE_URL` musi być ustawione przed zbudowaniem obrazów, bo sklep dopuszcza zdjęcia tylko z tej domeny.
 
 ## Kopie zapasowe
 
 `deploy/backup.sh` zapisuje obie bazy (`pg_dump`) i zdjęcia produktów, wysyła je do bucketu i kasuje kopie starsze niż `BACKUP_KEEP_DAYS`. Pusty plik przerywa skrypt. Cron na serwerze:
 
 ```
-15 3 * * * /opt/papero/deploy/backup.sh >> /var/log/papero-backup.log 2>&1
+15 3 * * * /opt/papero/deploy/backup.sh >> /opt/papero/deploy/backup.log 2>&1
 ```
 
 **Próba przywrócenia (wymagana przed startem):**
@@ -49,7 +49,7 @@ Od tej chwili każdy zielony `main` sam trafia na serwer (workflow Deploy). Ręc
 ./restore.sh test      # ładuje kopię do tymczasowych baz, liczy zamówienia, kasuje bazy
 ```
 
-Pełne przywrócenie na czysty serwer: kroki z "Pierwsze uruchomienie" bez `stripe:setup`, potem `./restore.sh live`. Cel: do godziny. Zmierz czas przy pierwszej próbie i wpisz go tutaj.
+Pełne przywrócenie na czysty serwer: kroki z "Pierwsze uruchomienie" bez `stripe:setup`, potem `./restore.sh live`. Skrypt najpierw ładuje kopię obok żywych danych i dopiero potem je podmienia. Poprzednie bazy zostają pod nazwami `*_old_<data>`, usuń je po sprawdzeniu sklepu. Cel: do godziny. Zmierz czas przy pierwszej próbie i wpisz go tutaj.
 
 ## Przegląd dostępu
 
