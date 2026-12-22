@@ -16,6 +16,8 @@
     "start": "vendure start all",
     "stripe:setup": "ts-node src/scripts/stripe-setup.ts",
     "shipping:setup": "ts-node src/scripts/shipping-setup.ts",
+    "shop:setup": "ts-node src/scripts/shop-setup.ts",
+    "demo:products": "ts-node src/scripts/demo-products.ts",
     "check-types": "tsc --noEmit",
     "test": "node --test \"src/**/*.test.ts\""
   },

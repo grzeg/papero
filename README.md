@@ -84,6 +84,23 @@ npm run shipping:setup -w server
 
 The script does not change a method that already exists, so it does not overwrite rates set in the panel. The parcel rate (30 PLN) and pallet rate (200 PLN) are test values. The owner changes them in the shop panel, in the settings of the "Dostawa" method. Both quantity limits (for testing: 3 with delivery and 10 per order) are changed in the channel settings.
 
+### Base settings (once per new database)
+
+```bash
+npm run shop:setup -w server
+```
+
+Creates Poland, its tax zone and a 23% VAT rate, and sets the default channel to PLN with gross prices. Without them nothing can be added to the cart.
+
+### Demo products (local only)
+
+```bash
+npm run demo:products -w server
+npm run dev   # the worker fills the categories and the search index
+```
+
+Adds three categories and five made-up products without images, after the same base settings as `shop:setup`. It needs `APP_ENV=dev` and leaves existing records alone.
+
 ### Stripe payments (test mode)
 
 You need: a Stripe account with BLIK and Przelewy24 enabled, [Stripe CLI](https://docs.stripe.com/stripe-cli), a Vendure channel with the PLN currency, a product and a shipping method.
@@ -123,7 +140,7 @@ npm test
 - `apps/server`: Vendure, that is the shop API, the worker and the shop panel.
 - `apps/storefront`: Next.js with the storefront (`src/app/(shop)`) and the Payload panel (`src/app/(payload)`, configuration in `src/payload.config.ts`).
 - `docker-compose.yml`: Postgres for local work, with the `vendure` and `payload` databases.
-- `docs`: requirements, technology choice and work plan (in Polish).
+- `docs`: requirements, technology choice, work plan and deployment guide.
 
 ## Author
 
