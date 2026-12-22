@@ -75,12 +75,12 @@ export async function OrderConfirmation({paramsPromise, searchParamsPromise}: Or
         notFound();
     }
 
-    // Sam powrót z płatności niczego nie opłaca (W12): czekamy na webhook.
+    // Returning from payment alone pays nothing (W12): wait for the webhook.
     if (order.state === 'ArrangingPayment' && returnedFromPayment) {
         return <PaymentPending code={code}/>;
     }
 
-    // Okno płatności zamknięte albo link z maila (W12).
+    // Payment window closed, or the link from the mail (W12).
     if (order.state === 'ArrangingPayment') {
         const publishableKey = process.env.STRIPE_PUBLISHABLE_KEY;
         return (
@@ -99,7 +99,7 @@ export async function OrderConfirmation({paramsPromise, searchParamsPromise}: Or
         );
     }
 
-    // Link do zapłaty nie działa po anulowaniu (W12).
+    // The payment link stops working after cancellation (W12).
     if (order.state === 'Cancelled') {
         return (
             <div className="container mx-auto px-4 py-16 max-w-xl text-center space-y-6">

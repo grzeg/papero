@@ -203,7 +203,7 @@ export interface OrderDetailsInput {
 }
 
 /**
- * W11 and W20a: invoice data and "Skąd o nas wiesz?". The server checks the NIP;
+ * W11 and W20a: invoice data and "how did you hear about us?". The server checks the NIP;
  * an error is returned for the form to show.
  */
 export async function setOrderDetails(input: OrderDetailsInput): Promise<{success: true} | {success: false; message: string}> {

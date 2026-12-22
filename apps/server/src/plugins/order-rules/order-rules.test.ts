@@ -5,7 +5,7 @@ import { checkoutProblem, isValidNip, normalizeNip, shippingRate, type CheckoutS
 const rates = { parcel: 3000, pallet: 20000 };
 
 test('W7: the order pays once, for the most expensive class', () => {
-    // cabinet 400 zł (parcel 30 zł) + table 1500 zł (pallet 200 zł) = 2100 zł
+    // cabinet 400 PLN (parcel 30 PLN) + table 1500 PLN (pallet 200 PLN) = 2100 PLN
     const shipping = shippingRate(['parcel', 'pallet'], rates);
     assert.equal(shipping, 20000);
     assert.equal(40000 + 150000 + shipping, 210000);

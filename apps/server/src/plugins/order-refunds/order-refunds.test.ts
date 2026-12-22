@@ -21,7 +21,7 @@ test('W13b: cancelling a paid order leaves a refund, cancelling an unpaid one do
     assert.equal(cancelLeavesRefund('ArrangingPayment'), false);
 });
 
-test('W16a: the cabinet is returned for 400 zł, the order stays as it is', () => {
+test('W16a: the cabinet is returned for 400 PLN, the order stays as it is', () => {
     assert.equal(lineRefundProblem({ ...cabinet, quantity: 1, amount: 40000 }), undefined);
 });
 
